@@ -8,9 +8,15 @@ export default defineConfig({
   build: {
     inlineStylesheets: 'never',
   },
+  vite: {
+    build: {
+      assetsInlineLimit: 0,
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/data/'),
+      lastmod: new Date(),
     }),
   ],
 });

@@ -1,0 +1,15 @@
+{
+  "name": "UratNadi — Kesehatan Menyeluruh",
+  "short_name": "UratNadi",
+  "description": "Alat bantu & panduan kesehatan menyeluruh gratis: peta otot interaktif, 25 gerakan standar, kalkulator TDEE, 1RM, pace lari, napas & tidur.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1d4ed8",
+  "lang": "id",
+  "icons": [
+    { "src": "/favicon-96x96.png", "sizes": "96x96", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

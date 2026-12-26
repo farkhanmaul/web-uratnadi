@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Panduan Napas Interaktif · UratNadi',
-  url: 'https://uratnadi.id/tools/breathing/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Panduan Napas Interaktif · UratNadi',
+      url: 'https://uratnadi.id/tools/breathing/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'Panduan Napas', item: 'https://uratnadi.id/tools/breathing/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title="Panduan Napas Interaktif — Box Breathing & 4-7-8 · UratNadi"
-  description="Timer pernapasan visual gratis tanpa iklan untuk menurunkan stres, meningkatkan fokus kerja (Box Breathing 4-4-4-4), Physiological Sigh, dan relaksasi tidur (4-7-8)."
+  title="Panduan Napas Interaktif: Box Breathing & 4-7-8 · UratNadi"
+  description="Timer pernapasan visual gratis untuk meredakan stres (Physiological Sigh), fokus kerja (Box Breathing 4-4-4-4), dan relaksasi tidur (4-7-8)."
   path="/tools/breathing/"
   activeNav="tools"
   schema={schema}
@@ -58,6 +70,32 @@ const schema = {
         <button type="button" class="btn btn-primary" id="br-toggle">Mulai</button>
         <button type="button" class="btn" id="br-reset">Reset</button>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="br-guide-heading">
+    <div class="section-head">
+      <h2 id="br-guide-heading">Kapan Memakai Tiap Protokol?</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <h3>Physiological Sigh</h3>
+        <p class="desc mt-xs">
+          Dua tarikan napas beruntun lewat hidung diikuti hembusan panjang lewat mulut. Cukup <strong>3–5 siklus</strong> untuk langsung mengaktifkan saraf parasimpatis saat panik, cemas, atau lelah di tengah kerja.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Box Breathing (4-4-4-4)</h3>
+        <p class="desc mt-xs">
+          Ritme simetris 4 detik yang melatih kontrol napas dan menurunkan detak jantung tanpa membuat mengantuk. Ideal dilakukan <strong>2–4 menit</strong> sebelum rapat penting, ujian, atau set angkatan berat.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Teknik 4-7-8</h3>
+        <p class="desc mt-xs">
+          Fase hembusan yang dua kali lebih panjang dari tarikan memberi sinyal relaksasi mendalam. Lakukan <strong>4–6 siklus</strong> saat lampu kamar sudah redup untuk membantu tubuh lebih cepat terlelap.
+        </p>
+      </article>
     </div>
   </section>
 

@@ -11,25 +11,45 @@ export function getStaticPaths() {
 }
 
 const { exercise } = Astro.props;
-const related = exData.exercises
-  .filter((e) => e.id !== exercise.id && (e.category === exercise.category || e.muscleRegions.some((m) => exercise.muscleRegions.includes(m))))
+const allEx = exData.exercises;
+const curIdx = allEx.findIndex((e) => e.id === exercise.id);
+const rotated = [...allEx.slice(curIdx + 1), ...allEx.slice(0, curIdx)];
+const related = rotated
+  .filter((e) => e.category === exercise.category || e.muscleRegions.some((m) => exercise.muscleRegions.includes(m)))
   .slice(0, 4);
+
+const rawDesc = `${exercise.name} (${exercise.category}, ${exercise.difficulty}): ${exercise.description}`;
+const metaDesc = rawDesc.length < 110
+  ? `${rawDesc} Lengkap dengan langkah eksekusi, target otot, form cues, dan alternatif alat.`
+  : rawDesc.slice(0, 158);
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'HowTo',
-  name: `Cara Melakukan ${exercise.name}`,
-  description: exercise.description,
-  step: exercise.instructions.map((text, idx) => ({
-    '@type': 'HowToStep',
-    position: idx + 1,
-    text,
-  })),
+  '@graph': [
+    {
+      '@type': 'HowTo',
+      name: `Cara Melakukan ${exercise.name}`,
+      description: exercise.description,
+      step: exercise.instructions.map((text, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text,
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Exercises', item: 'https://uratnadi.id/exercises/' },
+        { '@type': 'ListItem', position: 3, name: exercise.name, item: `https://uratnadi.id/exercises/${exercise.id}/` },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title={`${exercise.name} — Teknik, Form Cues & Otot · UratNadi`}
-  description={`${exercise.name} (${exercise.category}, ${exercise.difficulty}): ${exercise.description}`}
+  title={`${exercise.name} — Teknik, Otot & Form Cues · UratNadi`}
+  description={metaDesc}
   path={`/exercises/${exercise.id}/`}
   activeNav="exercises"
   schema={schema}

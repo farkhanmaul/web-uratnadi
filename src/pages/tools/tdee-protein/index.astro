@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Kalkulator TDEE & Protein Harian · UratNadi',
-  url: 'https://uratnadi.id/tools/tdee-protein/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Kalkulator TDEE & Protein Harian · UratNadi',
+      url: 'https://uratnadi.id/tools/tdee-protein/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'TDEE & Protein', item: 'https://uratnadi.id/tools/tdee-protein/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title="Kalkulator Kalori (TDEE) & Protein Harian Gratis · UratNadi"
-  description="Hitung kebutuhan kalori harian (BMR & TDEE Mifflin-St Jeor), target defisit kalori untuk turun berat badan, lean bulk, serta kebutuhan protein harian gratis tanpa iklan."
+  title="Kalkulator Kalori (TDEE) & Protein Harian · UratNadi"
+  description="Hitung BMR & TDEE (Mifflin-St Jeor), target defisit kalori cutting, lean bulk, serta kebutuhan protein harian 1,6–2,2 g/kg gratis tanpa iklan."
   path="/tools/tdee-protein/"
   activeNav="tools"
   schema={schema}

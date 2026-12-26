@@ -5,12 +5,28 @@ import { difficultyTone, guideMuscleRegions } from '../../lib/guide.js';
 
 const exercises = exData.exercises;
 const categories = [...new Set(exercises.map((e) => e.category))];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Exercise Library — 25 Panduan Gerakan Gym · UratNadi',
+  url: 'https://uratnadi.id/exercises/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: exercises.map((ex, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: ex.name,
+      url: `https://uratnadi.id/exercises/${ex.id}/`,
+    })),
+  },
+};
 ---
 <BaseLayout
-  title="Exercise Library — 25 Panduan Gerakan & Form Cues · UratNadi"
-  description="Daftar lengkap 25 gerakan latihan dengan penamaan Inggris standar, kategori pola gerak, target otot, instruksi langkah demi langkah, form cues, dan alternatif alat."
+  title="Exercise Library — 25 Panduan Gerakan Gym · UratNadi"
+  description="25 panduan gerakan latihan standar Inggris: kategori pola gerak, target otot utama, langkah eksekusi, form cues, kesalahan umum, dan alternatif alat."
   path="/exercises/"
   activeNav="exercises"
+  schema={schema}
 >
   <header class="page-head">
     <div>

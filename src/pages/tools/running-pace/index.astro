@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Kalkulator Pace Lari & Heart Rate Zone 2 · UratNadi',
-  url: 'https://uratnadi.id/tools/running-pace/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Kalkulator Pace Lari & Heart Rate Zone 2 · UratNadi',
+      url: 'https://uratnadi.id/tools/running-pace/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'Pace Lari & Zone 2', item: 'https://uratnadi.id/tools/running-pace/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
   title="Kalkulator Pace Lari & Heart Rate Zone 2 · UratNadi"
-  description="Hitung pace lari per km, kecepatan km/jam, prediksi waktu 5K, 10K, Half Marathon, serta zona detak jantung aerobik (Zone 2) dengan rumus Tanaka dan Karvonen."
+  description="Hitung pace lari per km, kecepatan km/jam, prediksi waktu 5K/10K/HM, serta zona detak jantung aerobik (Zone 2) metode Tanaka dan Karvonen."
   path="/tools/running-pace/"
   activeNav="tools"
   schema={schema}

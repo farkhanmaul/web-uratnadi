@@ -2,12 +2,22 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import guide from '../../data/guide.json';
 import { difficultyTone } from '../../lib/guide.js';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Panduan 4 Pilar Kesehatan: Tubuh, Makanan, Pikiran & Kebiasaan',
+  description: 'Panduan kesehatan berbasis sains bebas mitos: latihan kekuatan & kardio Zone 2, nutrisi protein harian Indonesia, tidur, stres, dan 4 template program.',
+  inLanguage: 'id',
+  mainEntityOfPage: 'https://uratnadi.id/guide/',
+  publisher: { '@type': 'Organization', name: 'UratNadi', url: 'https://uratnadi.id/' },
+};
 ---
 <BaseLayout
   title="Panduan 4 Pilar Kesehatan: Tubuh, Makanan, Pikiran · UratNadi"
-  description="Panduan kesehatan berbasis sains bebas mitos: latihan kekuatan & kardio Zone 2, nutrisi protein harian konteks Indonesia, tidur & stres, kebiasaan konsisten, serta 4 template program praktis."
+  description="Panduan kesehatan berbasis sains bebas mitos: latihan kekuatan & kardio Zone 2, nutrisi protein harian Indonesia, tidur, stres, dan 4 template program."
   path="/guide/"
   activeNav="guide"
+  schema={schema}
 >
   <header class="page-head">
     <div>

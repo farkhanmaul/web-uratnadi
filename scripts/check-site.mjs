@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -28,9 +29,14 @@ const robotsTxt = assertExists('robots.txt');
 const sitemapIndex = assertExists('sitemap-index.xml');
 const sitemap0 = assertExists('sitemap-0.xml');
 const securityTxt = assertExists('.well-known/security.txt');
-assertExists('_headers');
+const headersTxt = assertExists('_headers');
 assertExists('_redirects');
+assertExists('manifest.webmanifest');
 assertExists('data/exercises.json');
+
+const allowedCspHashes = new Set(
+  headersTxt ? [...headersTxt.matchAll(/'(sha256-[A-Za-z0-9+/=]+)'/g)].map((m) => m[1]) : []
+);
 
 if (robotsTxt !== null) {
   if (!/^User-agent:\s*\*/m.test(robotsTxt)) errors.push('robots.txt: missing User-agent: *');
@@ -111,6 +117,15 @@ for (const file of htmlFiles) {
 
   for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     try { JSON.parse(m[1]); } catch (err) { errors.push(`${rel}: invalid JSON-LD (${err.message})`); }
+  }
+
+  for (const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const [, attrs, body] = m;
+    if (/\bsrc=/i.test(attrs) || /application\/ld\+json/i.test(attrs)) continue;
+    const hash = 'sha256-' + crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+    if (!allowedCspHashes.has(hash)) {
+      errors.push(`${rel}: inline <script> (${body.length}B, ${hash}) is not allowed by CSP in public/_headers`);
+    }
   }
 
   for (const m of html.matchAll(/\bhref=["'](\/[^"'#?]*)["']/gi)) {

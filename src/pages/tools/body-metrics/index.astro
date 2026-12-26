@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Kalkulator WHtR, BMI, FFMI & Body Fat · UratNadi',
-  url: 'https://uratnadi.id/tools/body-metrics/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Kalkulator WHtR, BMI, FFMI & Body Fat · UratNadi',
+      url: 'https://uratnadi.id/tools/body-metrics/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'Komposisi Tubuh', item: 'https://uratnadi.id/tools/body-metrics/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title="Kalkulator WHtR, Body Fat (US Navy), BMI & FFMI Gratis · UratNadi"
-  description="Ukur rasio lingkar pinggang terhadap tinggi badan (WHtR), estimasi persen lemak tubuh metode US Navy, massa otot bebas lemak, dan FFMI tanpa alat khusus."
+  title="Kalkulator WHtR, Body Fat (US Navy) & FFMI · UratNadi"
+  description="Ukur rasio pinggang-tinggi (WHtR), estimasi persen lemak tubuh metode US Navy, massa otot bebas lemak, BMI, dan FFMI gratis tanpa alat khusus."
   path="/tools/body-metrics/"
   activeNav="tools"
   schema={schema}

@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Kalkulator Siklus Tidur & Batas Kafein · UratNadi',
-  url: 'https://uratnadi.id/tools/sleep-recovery/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Kalkulator Siklus Tidur & Batas Kafein · UratNadi',
+      url: 'https://uratnadi.id/tools/sleep-recovery/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'Siklus Tidur & Kafein', item: 'https://uratnadi.id/tools/sleep-recovery/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title="Kalkulator Siklus Tidur & Batas Jam Minum Kopi (Kafein) · UratNadi"
-  description="Hitung jam tidur optimal berbasis siklus tidur 90 menit, jam mulai wind-down tanpa layar, serta batas jam terakhir aman minum kopi/kafein agar deep sleep tidak terganggu."
+  title="Kalkulator Siklus Tidur & Batas Jam Kopi · UratNadi"
+  description="Hitung jam tidur optimal berbasis siklus 90 menit, jadwal wind-down tanpa layar, serta batas jam aman minum kopi agar kualitas deep sleep terjaga."
   path="/tools/sleep-recovery/"
   activeNav="tools"
   schema={schema}

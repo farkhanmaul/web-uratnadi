@@ -39,12 +39,28 @@ const tools = [
     desc: 'Hitung jam tidur ideal berdasarkan siklus tidur 90 menit, waktu mulai wind-down, dan jam terakhir aman minum kopi.',
   },
 ];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Tools & Kalkulator Kesehatan Gratis · UratNadi',
+  url: 'https://uratnadi.id/tools/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: tools.map((t, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: t.title,
+      url: `https://uratnadi.id${t.href}`,
+    })),
+  },
+};
 ---
 <BaseLayout
   title="Tools & Kalkulator Kesehatan Gratis · UratNadi"
-  description="Kumpulan 6 alat bantu dan kalkulator kesehatan gratis berbasis bukti tanpa iklan dan tanpa login: TDEE & protein, 1RM gym, pace lari & Zone 2, WHtR/FFMI, panduan napas, dan siklus tidur."
+  description="6 kalkulator kesehatan gratis tanpa iklan & login: TDEE & protein, 1RM gym, pace lari Zone 2, WHtR/FFMI, panduan napas interaktif, dan siklus tidur."
   path="/tools/"
   activeNav="tools"
+  schema={schema}
 >
   <header class="page-head">
     <div>

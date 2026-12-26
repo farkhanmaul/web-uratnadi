@@ -3,17 +3,29 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: 'Kalkulator 1RM & Beban Kerja Gym · UratNadi',
-  url: 'https://uratnadi.id/tools/one-rm/',
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+  '@graph': [
+    {
+      '@type': 'WebApplication',
+      name: 'Kalkulator 1RM & Beban Kerja Gym · UratNadi',
+      url: 'https://uratnadi.id/tools/one-rm/',
+      applicationCategory: 'HealthApplication',
+      operatingSystem: 'Web',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: 'https://uratnadi.id/tools/' },
+        { '@type': 'ListItem', position: 3, name: 'Kalkulator 1RM', item: 'https://uratnadi.id/tools/one-rm/' },
+      ],
+    },
+  ],
 };
 ---
 <BaseLayout
-  title="Kalkulator 1RM (One-Rep Max) & Beban Kerja Gym Gratis · UratNadi"
-  description="Hitung estimasi 1RM angkat beban (Epley & Brzycki) lengkap dengan tabel persentase beban kerja 60%–95% untuk kekuatan dan hipertrofi."
+  title="Kalkulator 1RM & Beban Kerja Gym Gratis · UratNadi"
+  description="Hitung estimasi 1-Rep Max (Epley & Brzycki) lengkap tabel persentase beban kerja 60%–95% untuk latihan kekuatan dan hipertrofi tanpa risiko angkat maksimal."
   path="/tools/one-rm/"
   activeNav="tools"
   schema={schema}
@@ -81,6 +93,28 @@ const schema = {
           </table>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rm-guide-heading">
+    <div class="section-head">
+      <h2 id="rm-guide-heading">Cara Pakai &amp; Panduan Beban Kerja</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Kapan Estimasi 1RM Paling Akurat?</h3>
+        <p class="desc mt-xs">
+          Rumus Epley dan Brzycki paling akurat ketika kamu memasukkan set kerja berat di rentang <strong>2 hingga 10 repetisi</strong> dengan teknik rapi (sisakan 0–2 repetisi cadangan / RIR). Di atas 12 repetisi, faktor daya tahan otot mulai menggeser estimasi.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Memilih Persentase Sesuai Target</h3>
+        <ul class="clean-list">
+          <li><strong>85%–95% 1RM (1–5 reps):</strong> Fokus kekuatan maksimal &amp; adaptasi sistem saraf pada latihan majemuk (Squat, Bench Press, Deadlift).</li>
+          <li><strong>70%–82% 1RM (6–12 reps):</strong> Zona paling efisien untuk pertumbuhan otot (hipertrofi) dengan kelelahan sendi terkendali.</li>
+          <li><strong>60%–68% 1RM (12–15+ reps):</strong> Cocok untuk latihan isolasi, pemanasan teknik, atau fase deload pemulihan.</li>
+        </ul>
+      </article>
     </div>
   </section>
 
