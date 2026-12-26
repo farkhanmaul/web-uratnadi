@@ -1,20 +1,13 @@
-export const NUTRITION_LABELS = Object.freeze({
-  'pre-workout': 'Pre-Workout',
-  'post-workout': 'Post-Workout',
-  hydration: 'Hydration',
-  supplements: 'Supplements',
-  general: 'General',
-});
-
 export function normalizeQuery(q) {
   return String(q || '').trim().toLowerCase();
 }
 
-export function filterExercises(exercises, { query = '', category = '', difficulty = '' } = {}) {
+export function filterExercises(exercises, { query = '', category = '', difficulty = '', muscle = '' } = {}) {
   const q = normalizeQuery(query);
   return (exercises || []).filter((ex) => {
     if (category && ex.category !== category) return false;
     if (difficulty && ex.difficulty !== difficulty) return false;
+    if (muscle && !(ex.muscleRegions || []).includes(muscle)) return false;
     if (!q) return true;
     const hay = [
       ex.name,
@@ -24,59 +17,12 @@ export function filterExercises(exercises, { query = '', category = '', difficul
       ...(ex.secondaryMuscles || []),
       ...(ex.equipment || []),
       ...(ex.variations || []),
+      ...(ex.alternatives || []),
     ]
       .join(' ')
       .toLowerCase();
     return hay.includes(q);
   });
-}
-
-export function filterPrograms(programs, { query = '', category = '', difficulty = '' } = {}) {
-  const q = normalizeQuery(query);
-  return (programs || []).filter((prog) => {
-    if (category && prog.category !== category) return false;
-    if (difficulty && prog.difficulty !== difficulty) return false;
-    if (!q) return true;
-    const workoutText = (prog.workouts || []).flatMap((w) => [
-      w.name,
-      w.type,
-      ...(w.exercises || []).map((e) => e.name),
-    ]);
-    const hay = [
-      prog.name,
-      prog.category,
-      prog.description,
-      ...(prog.objectives || []),
-      ...(prog.equipment || []),
-      ...workoutText,
-    ]
-      .join(' ')
-      .toLowerCase();
-    return hay.includes(q);
-  });
-}
-
-export function filterNutritionTips(tips, { query = '', category = '' } = {}) {
-  const q = normalizeQuery(query);
-  return (tips || []).filter((tip) => {
-    if (category && tip.category !== category) return false;
-    if (!q) return true;
-    const hay = [tip.title, tip.description, tip.category, tip.timing || ''].join(' ').toLowerCase();
-    return hay.includes(q);
-  });
-}
-
-export function formatWorkoutExercise(ex) {
-  const parts = [];
-  if (ex.sets) parts.push(`${ex.sets} set`);
-  if (ex.reps) parts.push(`${ex.reps} rep`);
-  if (ex.distance) parts.push(ex.distance);
-  if (ex.duration) parts.push(ex.duration);
-  if (ex.weight) parts.push(ex.weight);
-  if (ex.rest) parts.push(`istirahat ${ex.rest}`);
-  const detail = parts.length ? ` — ${parts.join(' · ')}` : '';
-  const note = ex.notes ? ` (${ex.notes})` : '';
-  return `${ex.name}${detail}${note}`;
 }
 
 export function difficultyTone(level) {
@@ -86,26 +32,19 @@ export function difficultyTone(level) {
   return '';
 }
 
-// Map muscle regions in the interactive SVG Muscle Explorer to exercise text
 export const guideMuscleRegions = [
-  ['chest', 'Chest', /\b(?:dada|chest|pectoral|bench|push-?up|dip)\b/i],
-  ['shoulders', 'Shoulders', /\b(?:bahu|deltoid|shoulder|overhead press|lateral raise|handstand|thruster|clean|snatch)\b/i],
-  ['back', 'Back', /\b(?:punggung|lat|trapez|rhomboid|pull-?up|row|deadlift|muscle-?up|clean|snatch)\b/i],
-  ['arms', 'Arms', /\b(?:bicep|tricep|bisep|trisep|lengan|forearm|curl|dip|carry)\b/i],
-  ['core', 'Core', /\b(?:core|perut|abdom|oblique|plank|bear crawl|mountain climber|carry|burpee)\b/i],
-  ['quads', 'Quads', /\b(?:quad|paha depan|squat|lunge|wall ball|thruster|sled push|burpee)\b/i],
-  ['posterior', 'Glutes & Hamstrings', /\b(?:glute|hamstring|bokong|paha belakang|deadlift|romanian|squat|lunge|sled)\b/i],
-  ['calves', 'Calves', /\b(?:betis|calf|calves|sled|burpee|clean|snatch)\b/i],
+  ['chest', 'Chest'],
+  ['shoulders', 'Shoulders'],
+  ['back', 'Back'],
+  ['arms', 'Arms'],
+  ['core', 'Core'],
+  ['quads', 'Quads'],
+  ['posterior', 'Glutes & Hamstrings'],
+  ['calves', 'Calves'],
 ];
 
 export function exercisesForMuscle(exercises, regionId) {
-  const entry = guideMuscleRegions.find(([id]) => id === regionId);
-  if (!entry) return [];
-  const [, , regex] = entry;
-  return (exercises || []).filter((ex) => {
-    const text = [ex.name, ...(ex.primaryMuscles || []), ...(ex.secondaryMuscles || [])].join(' ');
-    return regex.test(text);
-  });
+  return (exercises || []).filter((ex) => (ex.muscleRegions || []).includes(regionId));
 }
 
 export const svgBodySilhouette =

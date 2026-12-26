@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
-import guide from '../../data/fitness-guide.json';
+import data from '../../data/exercises.json';
 
 export const GET: APIRoute = () =>
-  new Response(JSON.stringify(guide), {
+  new Response(JSON.stringify(data), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });

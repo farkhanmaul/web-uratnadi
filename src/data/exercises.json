@@ -1,0 +1,1526 @@
+{
+  "version": 2,
+  "exercises": [
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "category": "Push",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "chest",
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Latihan dasar dengan berat badan yang memperkuat dada, bahu, dan trisep.",
+      "primaryMuscles": [
+        "Dada",
+        "Trisep",
+        "Deltoid Depan"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Deltoid Belakang"
+      ],
+      "equipment": [
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Mulai dalam posisi plank dengan tangan selebar bahu",
+        "Jaga tubuh dalam garis lurus dari kepala hingga tumit",
+        "Turunkan dada hingga tepat di atas lantai",
+        "Dorong kembali ke posisi awal",
+        "Jaga inti tetap kencang sepanjang gerakan"
+      ],
+      "tips": [
+        "Jaga siku pada sudut 45 derajat terhadap tubuh",
+        "Tarik napas saat turun, hembuskan saat naik",
+        "Aktifkan gluteus untuk menjaga bentuk yang benar"
+      ],
+      "formTips": [
+        {
+          "id": "pushup-1",
+          "title": "Jaga Core Kencang",
+          "description": "Pertahankan garis lurus dari kepala ke tumit dengan mengaktifkan core sepanjang gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-2",
+          "title": "Rentang Gerak Penuh",
+          "description": "Turunkan dada hingga hampir menyentuh lantai, lalu dorong naik hingga lengan fully ekstensi.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-3",
+          "title": "Hindari Pinggul Melorot",
+          "description": "Jangan biarkan pinggul melorot atau terangkat. Ini mengurangi efektivitas dan dapat menegang punggung bawah.",
+          "type": "common-mistake",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Incline Push-up",
+        "Decline Push-up",
+        "Diamond Push-up",
+        "Wide-grip Push-up"
+      ],
+      "alternatives": [
+        "Incline Push-up",
+        "Decline Push-up",
+        "Diamond Push-up"
+      ],
+      "progressions": [
+        {
+          "name": "Push-up Dinding",
+          "description": "Push-up berdiri menghadap dinding untuk pemula",
+          "difficulty": "Pemula",
+          "instructions": [
+            "Berdiri sejauh satu lengan dari dinding",
+            "Letakkan telapak tangan rata di dinding setinggi bahu",
+            "Condongkan tubuh ke depan dan dorong kembali dengan kontrol"
+          ]
+        },
+        {
+          "name": "Push-up Miring",
+          "description": "Push-up dengan tangan di permukaan yang lebih tinggi",
+          "difficulty": "Pemula",
+          "instructions": [
+            "Letakkan tangan pada permukaan yang lebih tinggi",
+            "Ambil posisi plank",
+            "Lakukan push-up dengan beban yang berkurang"
+          ]
+        },
+        {
+          "name": "Push-up Standar",
+          "description": "Push-up penuh dari ujung kaki",
+          "difficulty": "Menengah",
+          "instructions": [
+            "Posisi plank penuh pada ujung kaki",
+            "Turunkan dada ke lantai",
+            "Dorong kembali ke posisi awal"
+          ]
+        },
+        {
+          "name": "Push-up Pemanah",
+          "description": "Variasi push-up dengan fokus satu lengan",
+          "difficulty": "Lanjutan",
+          "instructions": [
+            "Mulai dalam posisi push-up lebar",
+            "Pindahkan berat ke satu sisi saat turun",
+            "Dorong kembali terutama menggunakan satu lengan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overhead-press",
+      "name": "Overhead Press",
+      "category": "Push",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Gerakan gabungan yang membangun kekuatan dan stabilitas bahu sambil melibatkan seluruh otot inti.",
+      "primaryMuscles": [
+        "Bahu",
+        "Trisep"
+      ],
+      "secondaryMuscles": [
+        "Dada Atas",
+        "Inti",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu",
+        "Pegang barbel di tingkat bahu dengan tangan sedikit lebih lebar dari bahu",
+        "Kencangkan inti dan tekan beban langsung ke atas kepala",
+        "Luruskan lengan di bagian atas",
+        "Turunkan dengan kontrol ke posisi awal"
+      ],
+      "tips": [
+        "Jaga inti tetap kencang untuk mencegah ekstensi punggung",
+        "Tekan barbel dalam garis lurus",
+        "Kerutkan gluteus di bagian atas untuk stabilitas"
+      ],
+      "formTips": [],
+      "variations": [
+        "Dumbbell Press",
+        "Single-arm Press",
+        "Push Press",
+        "Seated Press"
+      ],
+      "alternatives": [
+        "Dumbbell Press",
+        "Single-arm Press",
+        "Push Press"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-Up",
+      "category": "Pull",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "back",
+        "arms"
+      ],
+      "description": "Raja latihan tarik tubuh bagian atas, menargetkan latissimus, rhomboid, dan bisep.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Rhomboid",
+        "Trapezius Tengah"
+      ],
+      "secondaryMuscles": [
+        "Bisep",
+        "Deltoid Belakang",
+        "Trapezius Bawah"
+      ],
+      "equipment": [
+        "Palang Pull-up"
+      ],
+      "instructions": [
+        "Bergantung dari palang pull-up dengan cengkeraman overhand",
+        "Mulai dari posisi gantung mati dengan lengan terbentang penuh",
+        "Tarik diri hingga dagu melewati palang",
+        "Turunkan diri perlahan ke posisi awal",
+        "Jaga sedikit condong ke depan"
+      ],
+      "tips": [
+        "Fokus menarik dengan punggung, bukan hanya dengan lengan",
+        "Aktifkan inti untuk mencegah ayunan",
+        "Rentang gerak penuh adalah kunci"
+      ],
+      "formTips": [
+        {
+          "id": "pullup-1",
+          "title": "Posisi Gantung Penuh",
+          "description": "Mulai dari gantung penuh dengan lengan ekstensi dan bahu aktif.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pullup-2",
+          "title": "Tarik dengan Punggung",
+          "description": "Fokus menarik dengan otot punggung, bukan hanya lengan.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "pullup-3",
+          "title": "Turun Terkontrol",
+          "description": "Turunkan diri perlahan dan terkontrol - jangan sekadar jatuh.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Chin-up",
+        "Wide-grip Pull-up",
+        "Neutral-grip Pull-up",
+        "Weighted Pull-up"
+      ],
+      "alternatives": [
+        "Chin-up",
+        "Wide-grip Pull-up",
+        "Neutral-grip Pull-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "row",
+      "name": "Bent-Over Row",
+      "category": "Pull",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "back",
+        "arms"
+      ],
+      "description": "Latihan tarik esensial untuk membangun punggung yang kuat dan tebal serta memperbaiki postur.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Rhomboid",
+        "Trapezius Tengah"
+      ],
+      "secondaryMuscles": [
+        "Deltoid Belakang",
+        "Bisep",
+        "Trapezius Bawah"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kabel"
+      ],
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu, pegang barbel",
+        "Tekuk pinggul dan condong ke depan sekitar 45 derajat",
+        "Jaga punggung lurus dan inti terlibat",
+        "Tarik barbel ke dada bawah/perut atas",
+        "Remas tulang belikat bersama-sama di bagian atas"
+      ],
+      "tips": [
+        "Jaga beban tetap dekat dengan tubuh",
+        "Jangan biarkan punggung bawah melengkung",
+        "Fokus pada meremas tulang belikat"
+      ],
+      "formTips": [],
+      "variations": [
+        "T-Bar Row",
+        "Single-arm Dumbbell Row",
+        "Cable Row",
+        "Inverted Row"
+      ],
+      "alternatives": [
+        "T-Bar Row",
+        "Single-arm Dumbbell Row",
+        "Cable Row"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "squat",
+      "name": "Back Squat",
+      "category": "Squat",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "quads",
+        "posterior",
+        "core"
+      ],
+      "description": "Latihan fundamental tubuh bagian bawah yang membangun kekuatan di kuadrisep, gluteus, dan inti.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Hamstring",
+        "Betis",
+        "Inti",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Rak Squat"
+      ],
+      "instructions": [
+        "Posisikan barbel di punggung atas (high bar) atau trapezius bawah (low bar)",
+        "Berdiri dengan kaki sedikit lebih lebar dari bahu",
+        "Turun dengan mendorong pinggul ke belakang dan menekuk lutut",
+        "Turun hingga paha sejajar dengan lantai",
+        "Dorong melalui tumit untuk kembali ke posisi awal"
+      ],
+      "tips": [
+        "Jaga lutut sejajar dengan jari kaki",
+        "Jaga tulang belakang netral sepanjang gerakan",
+        "Tarik napas di atas, tahan selama turun dan naik"
+      ],
+      "formTips": [
+        {
+          "id": "squat-1",
+          "title": "Lutut Sejajar Jari Kaki",
+          "description": "Jaga lutut sejajar dengan jari kaki sepanjang gerakan untuk mencegah cedera.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "squat-2",
+          "title": "Hip Hinge Terlebih Dahulu",
+          "description": "Mulai gerakan dengan mendorong pinggul ke belakang, bukan menekuk lutut terlebih dahulu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "squat-3",
+          "title": "Dada Tegak, Core Aktif",
+          "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Front Squat",
+        "Goblet Squat",
+        "Bulgarian Split Squat",
+        "Overhead Squat"
+      ],
+      "alternatives": [
+        "Front Squat",
+        "Goblet Squat",
+        "Bulgarian Split Squat"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "air-squat",
+      "name": "Air Squat",
+      "category": "Squat",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "quads",
+        "posterior"
+      ],
+      "description": "Gerakan berat badan yang sempurna untuk membangun kekuatan dan mobilitas tubuh bagian bawah.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Hamstring",
+        "Betis",
+        "Inti"
+      ],
+      "equipment": [
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu",
+        "Lengan dapat direntangkan ke depan untuk keseimbangan",
+        "Turun dengan mendorong pinggul ke belakang dan menekuk lutut",
+        "Turun hingga paha sejajar dengan lantai",
+        "Berdiri kembali dengan mendorong melalui tumit"
+      ],
+      "tips": [
+        "Jaga dada tegak dan inti terlibat",
+        "Berat badan harus di tumit, bukan ujung kaki",
+        "Latih pola gerakan sebelum menambah beban"
+      ],
+      "formTips": [
+        {
+          "id": "squat-1",
+          "title": "Lutut Sejajar Jari Kaki",
+          "description": "Jaga lutut sejajar dengan jari kaki sepanjang gerakan untuk mencegah cedera.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "squat-2",
+          "title": "Hip Hinge Terlebih Dahulu",
+          "description": "Mulai gerakan dengan mendorong pinggul ke belakang, bukan menekuk lutut terlebih dahulu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "squat-3",
+          "title": "Dada Tegak, Core Aktif",
+          "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Jump Squat",
+        "Pistol Squat",
+        "Cossack Squat",
+        "Sumo Squat"
+      ],
+      "alternatives": [
+        "Jump Squat",
+        "Pistol Squat",
+        "Cossack Squat"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "category": "Hinge",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "posterior",
+        "back",
+        "quads",
+        "arms"
+      ],
+      "description": "Latihan rantai posterior utama, membangun kekuatan di hamstring, gluteus, dan punggung.",
+      "primaryMuscles": [
+        "Hamstring",
+        "Gluteus",
+        "Punggung Bawah"
+      ],
+      "secondaryMuscles": [
+        "Latissimus",
+        "Trapezius",
+        "Rhomboid",
+        "Inti",
+        "Lengan Bawah"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban"
+      ],
+      "instructions": [
+        "Berdiri dengan kaki selebar pinggul, barbel di atas pertengahan kaki",
+        "Tekuk pinggul dan lutut untuk memegang barbel dengan tangan di luar kaki",
+        "Jaga punggung lurus, dada tegak, bahu di atas barbel",
+        "Dorong melalui tumit dan ekstensi pinggul untuk mengangkat barbel",
+        "Berdiri tegak dengan bahu ke belakang, kemudian balikkan gerakan"
+      ],
+      "tips": [
+        "Jaga barbel tetap dekat dengan tubuh sepanjang gerakan",
+        "Pimpin dengan pinggul, bukan lutut",
+        "Aktifkan latissimus untuk menjaga barbel tetap dekat"
+      ],
+      "formTips": [
+        {
+          "id": "deadlift-1",
+          "title": "Jaga Bar Dekat",
+          "description": "Bar harus tetap dekat dengan tubuh sepanjang seluruh gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-2",
+          "title": "Tulang Belakang Netral",
+          "description": "Pertahankan posisi tulang belakang netral - hindari membungkukkan punggung.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-3",
+          "title": "Dorong Melalui Tumit",
+          "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Romanian Deadlift",
+        "Sumo Deadlift",
+        "Trap Bar Deadlift",
+        "Single-leg Deadlift"
+      ],
+      "alternatives": [
+        "Romanian Deadlift",
+        "Sumo Deadlift",
+        "Trap Bar Deadlift"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian Deadlift",
+      "category": "Hinge",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "posterior",
+        "back"
+      ],
+      "description": "Gerakan engsel pinggul yang menargetkan hamstring dan gluteus sambil meningkatkan fleksibilitas rantai posterior.",
+      "primaryMuscles": [
+        "Hamstring",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Punggung Bawah",
+        "Inti"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "instructions": [
+        "Mulai berdiri dengan barbel di tingkat pinggul",
+        "Jaga lutut sedikit ditekuk sepanjang gerakan",
+        "Tekuk di pinggul dengan mendorong pinggul ke belakang",
+        "Turunkan barbel sambil menjaganya tetap dekat dengan kaki",
+        "Rasakan regangan di hamstring, kemudian kembali berdiri"
+      ],
+      "tips": [
+        "Ini adalah gerakan pinggul, bukan gerakan lutut",
+        "Jaga bahu ke belakang dan dada bangga",
+        "Turun hanya sejauh fleksibilitas hamstring memungkinkan"
+      ],
+      "formTips": [
+        {
+          "id": "deadlift-1",
+          "title": "Jaga Bar Dekat",
+          "description": "Bar harus tetap dekat dengan tubuh sepanjang seluruh gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-2",
+          "title": "Tulang Belakang Netral",
+          "description": "Pertahankan posisi tulang belakang netral - hindari membungkukkan punggung.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-3",
+          "title": "Dorong Melalui Tumit",
+          "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Single-leg RDL",
+        "Dumbbell RDL",
+        "Kettlebell RDL",
+        "Stiff-leg Deadlift"
+      ],
+      "alternatives": [
+        "Single-leg RDL",
+        "Dumbbell RDL",
+        "Kettlebell RDL"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "category": "Core",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "core",
+        "shoulders"
+      ],
+      "description": "Latihan inti isometrik yang membangun stabilitas dan daya tahan di seluruh muskulatur inti.",
+      "primaryMuscles": [
+        "Inti",
+        "Transverse Abdominis"
+      ],
+      "secondaryMuscles": [
+        "Bahu",
+        "Gluteus",
+        "Kuadrisep"
+      ],
+      "equipment": [
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Mulai dalam posisi push-up pada lengan bawah",
+        "Jaga tubuh dalam garis lurus dari kepala hingga tumit",
+        "Aktifkan inti dan kerutkan gluteus",
+        "Tahan posisi sambil bernapas normal",
+        "Jaga tulang belakang netral sepanjang gerakan"
+      ],
+      "tips": [
+        "Jangan biarkan pinggul turun atau terangkat",
+        "Fokus pada kualitas daripada durasi",
+        "Aktifkan gluteus untuk melindungi punggung bawah"
+      ],
+      "formTips": [
+        {
+          "id": "plank-1",
+          "title": "Garis Lurus",
+          "description": "Pertahankan garis lurus dari kepala hingga tumit.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "plank-2",
+          "title": "Bernapas Normal",
+          "description": "Jangan tahan napas - pertahankan pernapasan stabil sepanjang gerakan.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "plank-3",
+          "title": "Mulai Kecil",
+          "description": "Mulai dengan hold 15-30 detik dan tingkatkan waktu secara bertahap.",
+          "type": "progression",
+          "priority": "low"
+        }
+      ],
+      "variations": [
+        "Side Plank",
+        "Plank Up-Down",
+        "Plank with Leg Lift",
+        "Bear Crawl"
+      ],
+      "alternatives": [
+        "Side Plank",
+        "Plank Up-Down",
+        "Plank with Leg Lift"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "category": "Conditioning",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "quads",
+        "chest",
+        "core",
+        "calves"
+      ],
+      "description": "Latihan kondisioning seluruh tubuh yang menggabungkan squat, plank, push-up, dan lompatan.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Sistem Kardiovaskular"
+      ],
+      "equipment": [
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Mulai berdiri, kemudian squat dan letakkan tangan di lantai",
+        "Lompat atau langkah kaki ke belakang ke posisi plank",
+        "Lakukan push-up (opsional)",
+        "Lompat atau langkah kaki kembali ke posisi squat",
+        "Lompat ke atas dengan lengan di atas kepala"
+      ],
+      "tips": [
+        "Jaga bentuk yang baik meski lelah",
+        "Langkah saja jika perlu, tidak harus lompat",
+        "Fokus pada gerakan yang halus dan efisien"
+      ],
+      "formTips": [
+        {
+          "id": "burpee-1",
+          "title": "Mendarat Lembut",
+          "description": "Mendarat lembut pada ujung kaki saat melompat naik turun.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "burpee-2",
+          "title": "Opsi Melangkah Mundur",
+          "description": "Jika pemula, melangkah mundur alih-alih melompat ke posisi plank.",
+          "type": "progression",
+          "priority": "medium"
+        },
+        {
+          "id": "burpee-3",
+          "title": "Jaga Ritme",
+          "description": "Temukan ritme yang berkelanjutan daripada terburu-buru melakukan gerakan.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Half Burpee",
+        "Burpee Box Jump",
+        "6-count Burpee",
+        "Devil Press"
+      ],
+      "alternatives": [
+        "Half Burpee",
+        "Burpee Box Jump",
+        "6-count Burpee"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "thruster",
+      "name": "Thruster",
+      "category": "Conditioning",
+      "difficulty": "Lanjutan",
+      "muscleRegions": [
+        "quads",
+        "posterior",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Menggabungkan front squat dan overhead press menjadi satu gerakan eksplosif.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Bahu"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Trisep",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "instructions": [
+        "Mulai dengan barbel dalam posisi front rack",
+        "Lakukan front squat penuh",
+        "Saat berdiri, gunakan momentum untuk menekan barbel ke atas kepala",
+        "Turunkan barbel kembali ke posisi front rack",
+        "Ulangi dalam gerakan yang mengalir"
+      ],
+      "tips": [
+        "Gunakan dorongan kaki untuk membantu penekanan",
+        "Jaga inti tetap kencang sepanjang gerakan",
+        "Latih front squat dan overhead press secara terpisah terlebih dahulu"
+      ],
+      "formTips": [],
+      "variations": [
+        "Dumbbell Thruster",
+        "Single-arm Thruster",
+        "Kettlebell Thruster"
+      ],
+      "alternatives": [
+        "Dumbbell Thruster",
+        "Single-arm Thruster",
+        "Kettlebell Thruster"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "wall-ball",
+      "name": "Wall Ball",
+      "category": "Conditioning",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "quads",
+        "posterior",
+        "shoulders"
+      ],
+      "description": "Gerakan fungsional yang menggabungkan squat dan lemparan overhead, umum dalam kompetisi Hyrox.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Bahu"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Betis"
+      ],
+      "equipment": [
+        "Bola Medis",
+        "Dinding"
+      ],
+      "instructions": [
+        "Pegang bola medis di tingkat dada",
+        "Lakukan squat dengan bola di dada",
+        "Berdiri eksplosif dan lempar bola ke target di dinding",
+        "Tangkap bola saat turun",
+        "Langsung masuk ke squat berikutnya"
+      ],
+      "tips": [
+        "Gunakan kaki untuk menghasilkan tenaga, bukan hanya lengan",
+        "Tangkap bola dengan tangan yang lembut",
+        "Jaga ritme yang konsisten"
+      ],
+      "formTips": [],
+      "variations": [
+        "Single-arm Wall Ball",
+        "Wall Ball Sit-up",
+        "Overhead Wall Ball"
+      ],
+      "alternatives": [
+        "Single-arm Wall Ball",
+        "Wall Ball Sit-up",
+        "Overhead Wall Ball"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "sled-push",
+      "name": "Sled Push",
+      "category": "Conditioning",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "quads",
+        "posterior",
+        "calves",
+        "core"
+      ],
+      "description": "Latihan daya dan kondisioning tubuh bagian bawah yang umum dalam kebugaran fungsional dan Hyrox.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Betis"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Trisep"
+      ],
+      "equipment": [
+        "Sled Prowler",
+        "Piringan Beban"
+      ],
+      "instructions": [
+        "Posisikan tangan pada pegangan sled",
+        "Condong ke depan pada sudut 45 derajat",
+        "Dorong dengan kaki, jaga lengan tetap lurus",
+        "Ambil langkah pendek dan cepat",
+        "Dorong melalui seluruh kaki"
+      ],
+      "tips": [
+        "Tetap rendah dan dorong dengan kaki",
+        "Jaga inti tetap terlibat",
+        "Jangan biarkan sled berhenti bergerak"
+      ],
+      "formTips": [],
+      "variations": [
+        "High Handle Push",
+        "Low Handle Push",
+        "Single-arm Push"
+      ],
+      "alternatives": [
+        "High Handle Push",
+        "Low Handle Push",
+        "Single-arm Push"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "farmer-carry",
+      "name": "Farmer’s Carry",
+      "category": "Conditioning",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "arms",
+        "back",
+        "core"
+      ],
+      "description": "Latihan kekuatan fungsional yang membangun cengkeraman, inti, dan stabilitas seluruh tubuh.",
+      "primaryMuscles": [
+        "Lengan Bawah",
+        "Trapezius",
+        "Inti"
+      ],
+      "secondaryMuscles": [
+        "Bahu",
+        "Kaki",
+        "Gluteus"
+      ],
+      "equipment": [
+        "Dumbel",
+        "Kettlebell",
+        "Pegangan Farmer Walk"
+      ],
+      "instructions": [
+        "Angkat beban berat di setiap tangan",
+        "Berdiri tegak dengan bahu ke belakang",
+        "Berjalan maju dengan langkah terkontrol",
+        "Jaga inti terlibat dan hindari bersandar",
+        "Pertahankan cengkeraman sepanjang jarak"
+      ],
+      "tips": [
+        "Mulai dengan jarak yang lebih pendek",
+        "Fokus pada postur daripada kecepatan",
+        "Gunakan kapur untuk cengkeraman yang lebih baik jika diperlukan"
+      ],
+      "formTips": [],
+      "variations": [
+        "Single-arm Carry",
+        "Front-loaded Carry",
+        "Mixed Carry",
+        "Overhead Carry"
+      ],
+      "alternatives": [
+        "Single-arm Carry",
+        "Front-loaded Carry",
+        "Mixed Carry"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bear-crawl",
+      "name": "Bear Crawl",
+      "category": "Conditioning",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "Pola gerakan seluruh tubuh yang membangun kekuatan, koordinasi, dan kondisioning.",
+      "primaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Kuadrisep"
+      ],
+      "secondaryMuscles": [
+        "Trisep",
+        "Gluteus",
+        "Fleksor Pinggul"
+      ],
+      "equipment": [
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Mulai dengan tangan dan kaki dengan lutut sedikit terangkat dari lantai",
+        "Jaga pinggul rata dan inti kencang",
+        "Gerakkan tangan dan kaki yang berlawanan ke depan",
+        "Ambil langkah kecil, jaga bentuk",
+        "Jaga lutut tetap dekat dengan lantai sepanjang gerakan"
+      ],
+      "tips": [
+        "Kualitas lebih penting dari kecepatan",
+        "Jaga pinggul tidak bergoyang ke samping",
+        "Bernapas secara teratur"
+      ],
+      "formTips": [],
+      "variations": [
+        "Lateral Bear Crawl",
+        "Reverse Bear Crawl",
+        "Bear Crawl Hold"
+      ],
+      "alternatives": [
+        "Lateral Bear Crawl",
+        "Reverse Bear Crawl",
+        "Bear Crawl Hold"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk",
+      "category": "Olympic & Skill",
+      "difficulty": "Lanjutan",
+      "muscleRegions": [
+        "posterior",
+        "quads",
+        "shoulders",
+        "back",
+        "calves"
+      ],
+      "description": "Angkatan Olimpiade teknis yang menggabungkan tarikan eksplosif dengan daya tekan overhead.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Daya",
+        "Koordinasi"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban",
+        "Platform"
+      ],
+      "instructions": [
+        "Mulai dengan barbel di atas pertengahan kaki, mirip setup deadlift",
+        "Tarikan pertama: angkat barbel ke tingkat lutut",
+        "Tarikan kedua: ekstensi eksplosif pinggul dan lutut",
+        "Tangkap barbel dalam posisi front rack dalam squat",
+        "Berdiri, kemudian jerk barbel ke atas kepala"
+      ],
+      "tips": [
+        "Ini adalah angkatan yang sangat teknis - dapatkan pelatihan",
+        "Mulai dengan barbel kosong saja",
+        "Latih setiap komponen secara terpisah"
+      ],
+      "formTips": [],
+      "variations": [
+        "Power Clean",
+        "Hang Clean",
+        "Split Jerk",
+        "Push Jerk"
+      ],
+      "alternatives": [
+        "Power Clean",
+        "Hang Clean",
+        "Split Jerk"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "snatch",
+      "name": "Snatch",
+      "category": "Olympic & Skill",
+      "difficulty": "Lanjutan",
+      "muscleRegions": [
+        "posterior",
+        "quads",
+        "shoulders",
+        "back",
+        "calves"
+      ],
+      "description": "Angkatan Olimpiade paling teknis, mengangkat barbel dari lantai ke overhead dalam satu gerakan.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Daya",
+        "Mobilitas",
+        "Koordinasi"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban",
+        "Platform"
+      ],
+      "instructions": [
+        "Cengkeraman lebar pada barbel (snatch grip)",
+        "Tarik barbel secara eksplosif dari lantai",
+        "Tarik diri ke bawah barbel",
+        "Tangkap barbel di atas kepala dalam posisi squat",
+        "Berdiri dengan barbel di atas kepala"
+      ],
+      "tips": [
+        "Sangat teknis - memerlukan pelatihan",
+        "Kerjakan mobilitas terlebih dahulu",
+        "Kuasai overhead squat sebelum mencoba"
+      ],
+      "formTips": [],
+      "variations": [
+        "Power Snatch",
+        "Hang Snatch",
+        "Muscle Snatch"
+      ],
+      "alternatives": [
+        "Power Snatch",
+        "Hang Snatch",
+        "Muscle Snatch"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "muscle-up",
+      "name": "Muscle-Up",
+      "category": "Olympic & Skill",
+      "difficulty": "Lanjutan",
+      "muscleRegions": [
+        "back",
+        "chest",
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Gerakan berat badan tingkat lanjut yang menggabungkan pull-up dan dip dalam satu gerakan yang mengalir.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Trisep",
+        "Dada"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Lengan Bawah"
+      ],
+      "equipment": [
+        "Palang Pull-up",
+        "Ring Senam"
+      ],
+      "instructions": [
+        "Mulai bergantung dari palang atau ring",
+        "Lakukan pull-up eksplosif",
+        "Transisi dengan condong ke depan dan mendorong",
+        "Tekan ke posisi support",
+        "Turun dengan kontrol"
+      ],
+      "tips": [
+        "Kuasai pull-up dan dip terlebih dahulu",
+        "Latih transisi secara terpisah",
+        "Gunakan false grip pada ring"
+      ],
+      "formTips": [],
+      "variations": [
+        "Ring Muscle-up",
+        "Bar Muscle-up",
+        "Strict Muscle-up",
+        "Kipping Muscle-up"
+      ],
+      "alternatives": [
+        "Ring Muscle-up",
+        "Bar Muscle-up",
+        "Strict Muscle-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "handstand-push-up",
+      "name": "Handstand Push-Up",
+      "category": "Olympic & Skill",
+      "difficulty": "Lanjutan",
+      "muscleRegions": [
+        "shoulders",
+        "arms",
+        "core"
+      ],
+      "description": "Gerakan tekan terbalik tingkat lanjut yang memerlukan kekuatan bahu dan keseimbangan yang signifikan.",
+      "primaryMuscles": [
+        "Bahu",
+        "Trisep"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Trapezius Atas"
+      ],
+      "equipment": [
+        "Dinding",
+        "Bodyweight"
+      ],
+      "instructions": [
+        "Mulai dalam posisi handstand menghadap dinding",
+        "Turunkan kepala menuju lantai",
+        "Tekan kembali ke posisi awal",
+        "Jaga garis tubuh tetap lurus",
+        "Kontrol gerakan"
+      ],
+      "tips": [
+        "Kuasai handstand dengan support dinding terlebih dahulu",
+        "Bangun kekuatan bahu dengan pike push-up",
+        "Latih hollow body hold"
+      ],
+      "formTips": [
+        {
+          "id": "pushup-1",
+          "title": "Jaga Core Kencang",
+          "description": "Pertahankan garis lurus dari kepala ke tumit dengan mengaktifkan core sepanjang gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-2",
+          "title": "Rentang Gerak Penuh",
+          "description": "Turunkan dada hingga hampir menyentuh lantai, lalu dorong naik hingga lengan fully ekstensi.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-3",
+          "title": "Hindari Pinggul Melorot",
+          "description": "Jangan biarkan pinggul melorot atau terangkat. Ini mengurangi efektivitas dan dapat menegang punggung bawah.",
+          "type": "common-mistake",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Pike Push-up",
+        "Wall Handstand Push-up",
+        "Freestanding Handstand Push-up"
+      ],
+      "alternatives": [
+        "Pike Push-up",
+        "Wall Handstand Push-up",
+        "Freestanding Handstand Push-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bench-press",
+      "name": "Barbell Bench Press",
+      "category": "Push",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "chest",
+        "shoulders",
+        "arms"
+      ],
+      "description": "Gerakan dorong horizontal utama dengan barbel untuk membangun kekuatan dan massa otot dada, bahu depan, serta trisep.",
+      "primaryMuscles": [
+        "Chest (Pectoralis Major)",
+        "Front Deltoids",
+        "Triceps"
+      ],
+      "secondaryMuscles": [
+        "Upper Back (stabilizer)",
+        "Core"
+      ],
+      "equipment": [
+        "Barbell",
+        "Bench"
+      ],
+      "instructions": [
+        "Berbaring di bench dengan mata tepat di bawah barbel, telapak kaki menapak mantap di lantai.",
+        "Tarik bahu ke belakang dan ke bawah (scapular retraction), bentuk lengkungan punggung bawah yang natural.",
+        "Genggam barbel sedikit lebih lebar dari bahu, angkat dari rack hingga tepat di atas dada.",
+        "Turunkan barbel perlahan ke garis dada bawah dengan siku membentuk sudut sekitar 45° dari tubuh.",
+        "Dorong kembali ke atas hingga lengan lurus terkendali tanpa mengunci bahu ke depan."
+      ],
+      "tips": [
+        "Jaga pergelangan tangan tetap lurus sejajar lengan bawah.",
+        "Tarik napas sebelum menurunkan beban, hembuskan saat melewati titik terberat."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Kaki menapak aktif (leg drive)",
+          "description": "Dorong lantai lewat kaki untuk menjaga tubuh stabil di bench."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Siku melebar 90°",
+          "description": "Siku yang terlalu melebar memberi tekanan berlebih pada sendi bahu; tahan di sudut 45°–60°."
+        }
+      ],
+      "variations": [
+        "Incline Bench Press",
+        "Decline Bench Press",
+        "Dumbbell Bench Press"
+      ],
+      "alternatives": [
+        "Incline Dumbbell Press",
+        "Chest Press Machine",
+        "Push-Up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "lunges",
+      "name": "Walking Lunges",
+      "category": "Squat",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "quads",
+        "posterior",
+        "calves"
+      ],
+      "description": "Gerakan unilateral kaki untuk melatih kekuatan paha depan, bokong, stabilitas panggul, dan keseimbangan kiri-kanan.",
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes"
+      ],
+      "secondaryMuscles": [
+        "Hamstrings",
+        "Calves",
+        "Core"
+      ],
+      "equipment": [],
+      "instructions": [
+        "Berdiri tegak dengan kaki selebar pinggul, dumbbell di samping tubuh atau tanpa beban.",
+        "Langkahkan satu kaki ke depan dan turunkan pinggul hingga kedua lutut membentuk sudut sekitar 90°.",
+        "Pastikan lutut depan sejajar arah jari kaki dan torso tetap tegak.",
+        "Dorong kuat melalui tumit depan untuk melangkah maju ke repetisi berikutnya."
+      ],
+      "tips": [
+        "Ambil langkah cukup panjang agar tumit depan tidak terangkat.",
+        "Mulai dari bodyweight sebelum menambah dumbbell."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Lutut sejajar jari kaki",
+          "description": "Jaga lutut depan tidak roboh ke dalam (knee valgus) saat mendorong naik."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Langkah terlalu sempit seperti berjalan di tali",
+          "description": "Pertahankan jarak kiri-kanan selebar pinggul agar tubuh tidak goyah."
+        }
+      ],
+      "variations": [
+        "Reverse Lunges",
+        "Lateral Lunges",
+        "Weighted Lunges"
+      ],
+      "alternatives": [
+        "Bulgarian Split Squat",
+        "Reverse Lunge",
+        "Step-Up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "lateral-raises",
+      "name": "Lateral Raises",
+      "category": "Push",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "shoulders"
+      ],
+      "description": "Gerakan isolasi untuk membentuk lebar bahu (lateral deltoid) dengan beban ringan hingga sedang dan kontrol ketat.",
+      "primaryMuscles": [
+        "Lateral Deltoids"
+      ],
+      "secondaryMuscles": [
+        "Upper Traps",
+        "Front Deltoids"
+      ],
+      "equipment": [
+        "Dumbbells"
+      ],
+      "instructions": [
+        "Berdiri tegak memegang dumbbell di samping paha dengan siku sedikit menekuk.",
+        "Condongkan badan sedikit ke depan (sekitar 10°) dan kunci core.",
+        "Angkat lengan ke samping sedikit ke arah depan (scapular plane) hingga sejajar bahu.",
+        "Tahan sejenak di puncak, lalu turunkan perlahan 2–3 detik."
+      ],
+      "tips": [
+        "Gunakan beban yang bisa dikontrol tanpa mengayun punggung bawah.",
+        "Pikirkan mendorong dumbbell menjauh ke samping, bukan sekadar mengangkat ke atas."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Scapular plane (~30° ke depan)",
+          "description": "Mengangkat sedikit di depan garis bahu jauh lebih nyaman untuk sendi bahu."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Mengangkat bahu ke telinga (shrugging)",
+          "description": "Beban terlalu berat membuat upper traps mengambil alih kerja deltoid."
+        }
+      ],
+      "variations": [
+        "Front Raises",
+        "Rear Delt Flyes",
+        "Cable Lateral Raises"
+      ],
+      "alternatives": [
+        "Cable Lateral Raise",
+        "Machine Lateral Raise"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bicep-curls",
+      "name": "Bicep Curls",
+      "category": "Pull",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "arms"
+      ],
+      "description": "Gerakan isolasi fleksi siku untuk membangun kekuatan dan ukuran otot bisep serta lengan bawah.",
+      "primaryMuscles": [
+        "Biceps Brachii"
+      ],
+      "secondaryMuscles": [
+        "Brachialis",
+        "Forearms"
+      ],
+      "equipment": [
+        "Dumbbells"
+      ],
+      "instructions": [
+        "Berdiri tegak dengan dumbbell atau barbel, telapak tangan menghadap ke depan.",
+        "Kunci posisi siku di samping tulang rusuk.",
+        "Tekuk siku untuk mengangkat beban ke arah bahu tanpa mengayun tubuh.",
+        "Turunkan beban perlahan hingga lengan kembali lurus penuh."
+      ],
+      "tips": [
+        "Fase menurunkan beban (eksentrik) yang lambat memberi stimulus otot lebih baik.",
+        "Ganti ke Hammer Curl jika ingin menargetkan brachialis dan lengan bawah lebih banyak."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Siku diam di samping tubuh",
+          "description": "Biarkan sendi siku yang bekerja, bukan ayunan punggung."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Tidak meluruskan lengan di bawah",
+          "description": "Range of motion penuh di posisi bawah penting untuk hipertrofi maksimal."
+        }
+      ],
+      "variations": [
+        "Hammer Curls",
+        "Preacher Curls",
+        "Cable Curls"
+      ],
+      "alternatives": [
+        "Hammer Curl",
+        "Preacher Curl Machine",
+        "Cable Curl"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "tricep-dips",
+      "name": "Tricep Dips",
+      "category": "Push",
+      "difficulty": "Pemula",
+      "muscleRegions": [
+        "arms",
+        "chest",
+        "shoulders"
+      ],
+      "description": "Gerakan dorong berat badan (bodyweight) yang efektif melatih trisep, dada bagian bawah, dan bahu depan.",
+      "primaryMuscles": [
+        "Triceps",
+        "Lower Chest"
+      ],
+      "secondaryMuscles": [
+        "Front Deltoids",
+        "Core"
+      ],
+      "equipment": [
+        "Bench"
+      ],
+      "instructions": [
+        "Pegang palang sejajar (parallel bars) dengan lengan lurus dan bahu ditekan ke bawah (depressed).",
+        "Jaga tubuh relatif tegak untuk penekanan trisep, atau sedikit condong ke depan untuk penekanan dada.",
+        "Turunkan tubuh terkendali hingga siku mencapai sekitar 90°.",
+        "Dorong kembali ke atas hingga lengan lurus."
+      ],
+      "tips": [
+        "Gunakan mesin Assisted Dip atau resistance band jika belum kuat menahan beban tubuh penuh.",
+        "Hentikan kedalaman di batas nyaman bahu agar tidak memicu nyeri bahu depan."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Bahu tetap turun menjauh dari telinga",
+          "description": "Jangan biarkan bahu tenggelam naik saat berada di posisi terbawah."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Turun terlalu dalam tanpa mobilitas bahu cukup",
+          "description": "Berhenti saat lengan atas sejajar lantai sudah optimal dan jauh lebih aman."
+        }
+      ],
+      "variations": [
+        "Parallel Bar Dips",
+        "Assisted Dips",
+        "Weighted Dips"
+      ],
+      "alternatives": [
+        "Assisted Dip Machine",
+        "Triceps Rope Pushdown",
+        "Close-Grip Bench Press"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "mountain-climbers",
+      "name": "Mountain Climbers",
+      "category": "Core",
+      "difficulty": "Menengah",
+      "muscleRegions": [
+        "core",
+        "shoulders",
+        "quads"
+      ],
+      "description": "Gerakan dinamis berbasis posisi plank untuk melatih stabilitas core, fleksor pinggul, dan denyut jantung sekaligus.",
+      "primaryMuscles": [
+        "Core (Rectus Abdominis)",
+        "Hip Flexors"
+      ],
+      "secondaryMuscles": [
+        "Shoulders",
+        "Quadriceps"
+      ],
+      "equipment": [],
+      "instructions": [
+        "Mulai dari posisi high plank dengan telapak tangan tepat di bawah bahu dan tubuh lurus.",
+        "Tarik satu lutut ke arah dada sambil menjaga pinggul tetap rendah dan stabil.",
+        "Kembalikan kaki ke belakang lalu segera ganti dengan lutut satunya dalam ritme terkendali.",
+        "Pertahankan napas teratur dan core tetap kencang sepanjang durasi set."
+      ],
+      "tips": [
+        "Lakukan dengan tempo pelan untuk fokus core, atau cepat untuk conditioning kardio.",
+        "Jaga bahu tetap berada tepat di atas pergelangan tangan."
+      ],
+      "formTips": [
+        {
+          "type": "cue",
+          "title": "Pinggul sejajar bahu",
+          "description": "Bayangkan ada gelas air di punggung bawah yang tidak boleh tumpah."
+        },
+        {
+          "type": "common-mistake",
+          "title": "Pinggul naik terlalu tinggi seperti huruf A",
+          "description": "Pinggul yang terangkat menghilangkan beban kerja dari otot perut."
+        }
+      ],
+      "variations": [
+        "Slow Mountain Climbers",
+        "Cross-body Mountain Climbers"
+      ],
+      "alternatives": [
+        "Dead Bug",
+        "Plank",
+        "Hanging Knee Raise"
+      ],
+      "progressions": []
+    }
+  ]
+}

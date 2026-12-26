@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Kalkulator 1RM & Beban Kerja Gym · UratNadi',
+  url: 'https://uratnadi.id/tools/one-rm/',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+};
+---
+<BaseLayout
+  title="Kalkulator 1RM (One-Rep Max) & Beban Kerja Gym Gratis · UratNadi"
+  description="Hitung estimasi 1RM angkat beban (Epley & Brzycki) lengkap dengan tabel persentase beban kerja 60%–95% untuk kekuatan dan hipertrofi."
+  path="/tools/one-rm/"
+  activeNav="tools"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/">Tools</a><span aria-hidden="true">/</span>
+    <span>Kalkulator 1RM</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Kalkulator 1RM &amp; Beban Kerja</h1>
+      <p class="page-sub">
+        Estimasi kapasitas angkatan maksimal (1-Rep Max) tanpa harus mengambil risiko mengangkat beban maksimal sendirian. Menggunakan rata-rata rumus Epley &amp; Brzycki.
+      </p>
+    </div>
+    <span class="meta-pill">Pilar Tubuh · Strength</span>
+  </header>
+
+  <section aria-labelledby="rm-heading">
+    <div class="section-head">
+      <h2 id="rm-heading">Input Set Terbaik</h2>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="rm-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="rm-weight">Beban Angkatan (kg)</label>
+            <input id="rm-weight" type="number" min="1" max="500" step="0.5" value="60" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="rm-reps">Repetisi Berhasil (1–15)</label>
+            <input id="rm-reps" type="number" min="1" max="20" value="8" />
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box is-highlight">
+            <span class="result-lbl">Estimasi 1RM</span>
+            <strong class="result-val" id="out-rm">75.2 kg</strong>
+            <span class="result-sub">Rata-rata Epley &amp; Brzycki</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Rentang Rumus</span>
+            <strong class="result-val" id="out-range">74.5–76 kg</strong>
+            <span class="result-sub">Paling akurat di 2–10 reps</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="mb-sm">Tabel Persentase Beban Kerja</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">% 1RM</th>
+                <th scope="col">Beban</th>
+                <th scope="col">Target Repetisi</th>
+                <th scope="col">Fokus Latihan</th>
+              </tr>
+            </thead>
+            <tbody id="rm-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateOneRm } from '../../../lib/calculators.js';
+
+    const wEl = document.getElementById('rm-weight') as HTMLInputElement;
+    const rEl = document.getElementById('rm-reps') as HTMLInputElement;
+    const tbody = document.getElementById('rm-table-body')!;
+
+    function update() {
+      const res = calculateOneRm(Number(wEl.value) || 0, Math.min(20, Math.max(1, Number(rEl.value) || 1)));
+      if (!res) return;
+      document.getElementById('out-rm')!.textContent = `${res.estimated} kg`;
+      document.getElementById('out-range')!.textContent = `${Math.min(res.epley, res.brzycki)}–${Math.max(res.epley, res.brzycki)} kg`;
+      tbody.replaceChildren();
+      for (const row of res.table) {
+        const tr = document.createElement('tr');
+        for (const text of [`${row.pct}%`, `${row.load} kg`, row.reps, row.focus]) {
+          const td = document.createElement('td');
+          td.textContent = text;
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+    }
+
+    wEl.addEventListener('input', update);
+    rEl.addEventListener('input', update);
+    update();
+  </script>
+</BaseLayout>

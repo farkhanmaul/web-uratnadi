@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Kalkulator TDEE & Protein Harian · UratNadi',
+  url: 'https://uratnadi.id/tools/tdee-protein/',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+};
+---
+<BaseLayout
+  title="Kalkulator Kalori (TDEE) & Protein Harian Gratis · UratNadi"
+  description="Hitung kebutuhan kalori harian (BMR & TDEE Mifflin-St Jeor), target defisit kalori untuk turun berat badan, lean bulk, serta kebutuhan protein harian gratis tanpa iklan."
+  path="/tools/tdee-protein/"
+  activeNav="tools"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/">Tools</a><span aria-hidden="true">/</span>
+    <span>TDEE &amp; Protein</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Kalkulator TDEE &amp; Protein Harian</h1>
+      <p class="page-sub">
+        Estimasi kebutuhan energi harian (rumus Mifflin-St Jeor) dan rentang protein optimal 1,6–2,2 g/kg berat badan untuk menjaga serta membangun massa otot.
+      </p>
+    </div>
+    <span class="meta-pill">Pilar Makanan · Mifflin-St Jeor</span>
+  </header>
+
+  <section aria-labelledby="calc-heading">
+    <div class="section-head">
+      <h2 id="calc-heading">Input Data &amp; Hasil Instan</h2>
+      <button type="button" class="btn btn-sm" id="tdee-copy">Salin hasil</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="tdee-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="tdee-sex">Jenis Kelamin</label>
+            <select id="tdee-sex">
+              <option value="male" selected>Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="tdee-age">Usia (tahun)</label>
+            <input id="tdee-age" type="number" min="15" max="90" value="26" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="tdee-weight">Berat Badan (kg)</label>
+            <input id="tdee-weight" type="number" min="30" max="220" step="0.5" value="72" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="tdee-height">Tinggi Badan (cm)</label>
+            <input id="tdee-height" type="number" min="120" max="230" value="172" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="tdee-act">Tingkat Aktivitas</label>
+          <select id="tdee-act">
+            <option value="1.2">Sedentari (kerja duduk, jarang olahraga)</option>
+            <option value="1.375">Ringan (olahraga 1–2× / minggu)</option>
+            <option value="1.55" selected>Sedang (olahraga 3–4× / minggu)</option>
+            <option value="1.725">Aktif (olahraga berat 5–6× / minggu)</option>
+            <option value="1.9">Sangat Aktif (atlet / kerja fisik + latihan)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-grid">
+          <div class="result-box is-highlight">
+            <span class="result-lbl">TDEE (Maintain)</span>
+            <strong class="result-val" id="out-tdee">2.600 kkal</strong>
+            <span class="result-sub">Kalori bertahan per hari</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Target Protein</span>
+            <strong class="result-val" id="out-protein">115–158 g</strong>
+            <span class="result-sub">1,6–2,2 g / kg berat badan</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Cutting (Turun Lemak)</span>
+            <strong class="result-val" id="out-cut">2.200 kkal</strong>
+            <span class="result-sub">Defisit moderat −400 kkal</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Lean Bulk (Naik Otot)</span>
+            <strong class="result-val" id="out-bulk">2.850 kkal</strong>
+            <span class="result-sub">Surplus bersih +250 kkal</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">BMR (Istirahat Total)</span>
+            <strong class="result-val" id="out-bmr">1.675 kkal</strong>
+            <span class="result-sub">Energi dasar fungsi tubuh</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Cairan Dasar</span>
+            <strong class="result-val" id="out-water">2,5 L</strong>
+            <span class="result-sub">Tambah 0,5–1 L saat berkeringat</span>
+          </div>
+        </div>
+        <p class="note-text mt-sm">
+          Gunakan angka ini sebagai titik awal selama 2 minggu, lalu sesuaikan ±150–200 kkal berdasarkan tren rata-rata berat badan mingguan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateTdee } from '../../../lib/calculators.js';
+
+    const sexEl = document.getElementById('tdee-sex') as HTMLSelectElement;
+    const ageEl = document.getElementById('tdee-age') as HTMLInputElement;
+    const weightEl = document.getElementById('tdee-weight') as HTMLInputElement;
+    const heightEl = document.getElementById('tdee-height') as HTMLInputElement;
+    const actEl = document.getElementById('tdee-act') as HTMLSelectElement;
+    const copyBtn = document.getElementById('tdee-copy') as HTMLButtonElement;
+    const fmt = new Intl.NumberFormat('id-ID');
+
+    let latestSummary = '';
+
+    function update() {
+      const res = calculateTdee({
+        sex: sexEl.value as 'male' | 'female',
+        age: Math.max(15, Number(ageEl.value) || 26),
+        weightKg: Math.max(30, Number(weightEl.value) || 70),
+        heightCm: Math.max(120, Number(heightEl.value) || 170),
+        activityFactor: Number(actEl.value) || 1.55,
+      });
+      document.getElementById('out-tdee')!.textContent = `${fmt.format(res.tdee)} kkal`;
+      document.getElementById('out-protein')!.textContent = `${res.proteinMin}–${res.proteinMax} g`;
+      document.getElementById('out-cut')!.textContent = `${fmt.format(res.cut)} kkal`;
+      document.getElementById('out-bulk')!.textContent = `${fmt.format(res.leanBulk)} kkal`;
+      document.getElementById('out-bmr')!.textContent = `${fmt.format(res.bmr)} kkal`;
+      document.getElementById('out-water')!.textContent = `${res.waterLiters} L`;
+      latestSummary = `TDEE: ${res.tdee} kkal | Cutting: ${res.cut} kkal | Lean Bulk: ${res.leanBulk} kkal | Protein: ${res.proteinMin}-${res.proteinMax} g/hari (uratnadi.id/tools/tdee-protein/)`;
+    }
+
+    for (const el of [sexEl, ageEl, weightEl, heightEl, actEl]) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    }
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(latestSummary);
+        copyBtn.textContent = 'Tersalin!';
+        setTimeout(() => { copyBtn.textContent = 'Salin hasil'; }, 1600);
+      } catch { /* ignore */ }
+    });
+    update();
+  </script>
+</BaseLayout>

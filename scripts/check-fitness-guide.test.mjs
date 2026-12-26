@@ -1,69 +1,73 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { filterExercises, exercisesForMuscle, guideMuscleRegions } from '../src/lib/guide.js';
 import {
-  filterExercises,
-  filterPrograms,
-  filterNutritionTips,
-  formatWorkoutExercise,
-  exercisesForMuscle,
-  guideMuscleRegions,
-} from '../src/lib/guide.js';
+  calculateTdee,
+  calculateOneRm,
+  calculateRunningPace,
+  calculateHrZones,
+  calculateBodyMetrics,
+  calculateSleepSchedule,
+} from '../src/lib/calculators.js';
 
-const guideJson = JSON.parse(readFileSync(new URL('../src/data/fitness-guide.json', import.meta.url), 'utf8'));
+const { exercises } = JSON.parse(readFileSync(new URL('../src/data/exercises.json', import.meta.url), 'utf8'));
+const guide = JSON.parse(readFileSync(new URL('../src/data/guide.json', import.meta.url), 'utf8'));
 
-test('fitness-guide.json contains complete normalized data with English exercise names', () => {
-  assert.equal(guideJson.version, 1);
-  assert.ok(guideJson.categories.length >= 6);
-  assert.ok(guideJson.exercises.length >= 20);
-  assert.ok(guideJson.programs.length >= 8);
-  assert.ok(guideJson.movementPatterns.length >= 5);
-  assert.ok(guideJson.trainingPrinciples.length >= 6);
-  assert.ok(guideJson.progressionRules.length >= 5);
-  assert.ok(guideJson.nutrition.tips.length >= 10);
-  assert.ok(guideJson.nutrition.mealPlans.length >= 3);
-
+test('exercises.json has 25 clean, non-boilerplate exercises with English names and Indonesian guidance', () => {
+  assert.equal(exercises.length, 25);
   const ids = new Set();
-  for (const ex of guideJson.exercises) {
+  for (const ex of exercises) {
     assert.ok(ex.id && ex.name && ex.category && ex.difficulty);
-    assert.ok(!ids.has(ex.id), `duplicate exercise id: ${ex.id}`);
-    assert.ok(!/\((?:Dorong|Tarik|Dayung|Angkat|Papan)/i.test(ex.name), `non-English suffix in ${ex.name}`);
+    assert.ok(!ids.has(ex.id), `duplicate id ${ex.id}`);
     ids.add(ex.id);
-    assert.ok(Array.isArray(ex.instructions) && ex.instructions.length > 0);
+    assert.ok(!/\((?:Dorong|Tarik|Dayung|Angkat|Papan)/i.test(ex.name), `non-English suffix in ${ex.name}`);
+    assert.ok(!/^Strength exercise targeting/i.test(ex.description), `boilerplate desc in ${ex.id}`);
+    assert.ok(Array.isArray(ex.instructions) && ex.instructions.length >= 3, ex.id);
+    assert.ok(Array.isArray(ex.muscleRegions) && ex.muscleRegions.length >= 1, ex.id);
   }
 });
 
-test('filterExercises matches by query, category, and difficulty', () => {
-  const pushups = filterExercises(guideJson.exercises, { query: 'push-up' });
-  assert.ok(pushups.length >= 1);
-  const beginnerOnly = filterExercises(guideJson.exercises, { difficulty: 'Pemula' });
-  assert.ok(beginnerOnly.length >= 1);
-  assert.ok(beginnerOnly.every((e) => e.difficulty === 'Pemula'));
-});
-
-test('filterPrograms finds CrossFit, Hyrox, and Upper/Lower programs cleanly', () => {
-  const crossfit = filterPrograms(guideJson.programs, { category: 'CrossFit' });
-  assert.ok(crossfit.length >= 1);
-  assert.ok(crossfit.some((p) => p.id === 'murph'));
-  const hyrox = filterPrograms(guideJson.programs, { query: 'hyrox' });
-  assert.ok(hyrox.length >= 1);
-  const ul = filterPrograms(guideJson.programs, { query: 'upper' });
-  assert.ok(ul.some((p) => p.id === 'upper-lower-4day'));
-});
-
-test('filterNutritionTips and formatWorkoutExercise handle optional fields cleanly', () => {
-  const pre = filterNutritionTips(guideJson.nutrition.tips, { category: 'pre-workout' });
-  assert.ok(pre.length >= 1);
-  assert.equal(
-    formatWorkoutExercise({ name: 'Pull-Ups', sets: '3', reps: '10', rest: '60s' }),
-    'Pull-Ups — 3 set · 10 rep · istirahat 60s'
+test('guide.json covers all 4 holistic health pillars and practical templates', () => {
+  assert.deepEqual(
+    guide.pillars.map((p) => p.id),
+    ['body', 'food', 'mind', 'habits']
   );
-  assert.equal(formatWorkoutExercise({ name: 'Run', distance: '1 mil' }), 'Run — 1 mil');
+  assert.ok(guide.templates.length >= 4);
 });
 
-test('every interactive SVG muscle region maps to at least one exercise', () => {
+test('filterExercises and SVG muscle regions map accurately', () => {
+  assert.ok(filterExercises(exercises, { query: 'squat' }).length >= 2);
+  assert.ok(filterExercises(exercises, { category: 'Push' }).length >= 4);
   for (const [id] of guideMuscleRegions) {
-    const matches = exercisesForMuscle(guideJson.exercises, id);
-    assert.ok(matches.length >= 1, `expected exercises for muscle region: ${id}`);
+    assert.ok(exercisesForMuscle(exercises, id).length >= 1, `missing exercises for ${id}`);
   }
+});
+
+test('all 6 interactive health calculators return accurate values', () => {
+  const tdee = calculateTdee({ sex: 'male', age: 26, weightKg: 72, heightCm: 172, activityFactor: 1.55 });
+  assert.equal(tdee.bmr, 1670);
+  assert.equal(tdee.tdee, 2589);
+  assert.equal(tdee.proteinMin, 115);
+
+  const rm = calculateOneRm(60, 8);
+  assert.ok(rm.estimated > 74 && rm.estimated < 77);
+  assert.equal(rm.table.length, 7);
+
+  const pace = calculateRunningPace(5, 1800);
+  assert.equal(pace.pace, '6:00 /km');
+  assert.equal(pace.speedKmh, 10);
+
+  const hr = calculateHrZones(26, 58);
+  assert.equal(hr.maxHr, 190);
+  assert.equal(hr.zones.length, 5);
+
+  const bm = calculateBodyMetrics({ sex: 'male', heightCm: 172, weightKg: 75, waistCm: 84, neckCm: 38 });
+  assert.equal(bm.whtr, 0.49);
+  assert.ok(bm.bodyFat > 10 && bm.bodyFat < 25);
+
+  const sleep = calculateSleepSchedule('05:30', 15, 9);
+  assert.equal(sleep.cycles.length, 3);
+  assert.equal(sleep.cycles[1].bedtime, '21:45');
+  assert.equal(sleep.caffeineCutoff, '12:45');
 });

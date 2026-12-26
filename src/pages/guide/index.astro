@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import guide from '../../data/guide.json';
+import { difficultyTone } from '../../lib/guide.js';
+---
+<BaseLayout
+  title="Panduan 4 Pilar Kesehatan: Tubuh, Makanan, Pikiran · UratNadi"
+  description="Panduan kesehatan berbasis sains bebas mitos: latihan kekuatan & kardio Zone 2, nutrisi protein harian konteks Indonesia, tidur & stres, kebiasaan konsisten, serta 4 template program praktis."
+  path="/guide/"
+  activeNav="guide"
+>
+  <header class="page-head">
+    <div>
+      <h1>Panduan 4 Pilar Kesehatan</h1>
+      <p class="page-sub">
+        Ringkas, berbasis bukti, bebas mitos. Tidak perlu menguasai 100 teori rumit — cukup jalankan prinsip inti pada Tubuh, Makanan, Pikiran, dan Kebiasaan.
+      </p>
+    </div>
+    <span class="meta-pill">4 Pillars · {guide.templates.length} Templates</span>
+  </header>
+
+  <nav class="chip-group" aria-label="Lompat ke pilar">
+    <a class="btn btn-sm" href="#body">01. Tubuh</a>
+    <a class="btn btn-sm" href="#food">02. Makanan</a>
+    <a class="btn btn-sm" href="#mind">03. Pikiran &amp; Tidur</a>
+    <a class="btn btn-sm" href="#habits">04. Kebiasaan</a>
+    <a class="btn btn-sm" href="#templates">05. Template Program</a>
+  </nav>
+
+  {guide.pillars.map((pillar) => (
+    <section id={pillar.id} aria-labelledby={`hd-${pillar.id}`}>
+      <div class="section-head">
+        <h2 id={`hd-${pillar.id}`}>{pillar.kicker}</h2>
+        <span class="mono-meta">{pillar.principles.length} prinsip inti</span>
+      </div>
+      <p class="desc mb-sm">{pillar.summary}</p>
+      <div class="grid-2">
+        {pillar.principles.map((item) => (
+          <article class="card">
+            <h3>{item.title}</h3>
+            <p class="desc mt-xs">{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section id="templates" aria-labelledby="tpl-heading">
+    <div class="section-head">
+      <h2 id="tpl-heading">05 / Template Program Praktis</h2>
+      <span class="mono-meta">{guide.templates.length} pilihan realistis</span>
+    </div>
+
+    <div class="grid-2">
+      {guide.templates.map((tpl) => (
+        <article class="card">
+          <div class="card-top">
+            <h3>{tpl.name}</h3>
+            <span class={`pill ${difficultyTone(tpl.level)}`}>{tpl.level}</span>
+          </div>
+          <div class="pill-row my-sm">
+            <span class="pill pill-accent">{tpl.schedule}</span>
+          </div>
+          <p class="desc">{tpl.goal}</p>
+
+          <details class="disclosure">
+            <summary>Lihat struktur jadwal ({tpl.days.length} bagian)</summary>
+            <div class="disclosure-body">
+              {tpl.days.map((day) => (
+                <div class="workout-box">
+                  <div class="workout-head">
+                    <strong>{day.title}</strong>
+                  </div>
+                  <ul class="clean-list">
+                    {day.items.map((line) => <li>{line}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

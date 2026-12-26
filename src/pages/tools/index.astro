@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tools = [
+  {
+    href: '/tools/tdee-protein/',
+    pillar: 'Makanan',
+    title: 'Kalkulator TDEE, Kalori & Protein Harian',
+    desc: 'Hitung BMR (Mifflin-St Jeor), total kalori harian (TDEE), target cutting/bulking, serta kebutuhan protein 1,6–2,2 g/kg.',
+  },
+  {
+    href: '/tools/running-pace/',
+    pillar: 'Tubuh · Kardio',
+    title: 'Kalkulator Pace Lari & Heart Rate Zone 2',
+    desc: 'Hitung pace per km, prediksi waktu tempuh 5K/10K/HM/Marathon (Riegel), dan 5 zona detak jantung (Tanaka/Karvonen).',
+  },
+  {
+    href: '/tools/one-rm/',
+    pillar: 'Tubuh · Strength',
+    title: 'Kalkulator 1RM & Tabel Beban Kerja Gym',
+    desc: 'Estimasi 1-Rep Max (rata-rata Epley & Brzycki) beserta rekomendasi beban kerja 60%–95% untuk kekuatan dan hipertrofi.',
+  },
+  {
+    href: '/tools/body-metrics/',
+    pillar: 'Tubuh · Komposisi',
+    title: 'Kalkulator WHtR, BMI, FFMI & Body Fat',
+    desc: 'Evaluasi rasio lingkar pinggang terhadap tinggi badan (WHtR), estimasi persen lemak metode US Navy, dan FFMI.',
+  },
+  {
+    href: '/tools/breathing/',
+    pillar: 'Pikiran & Mental',
+    title: 'Panduan Napas Interaktif (Stress Reset & Fokus)',
+    desc: 'Pacer visual untuk Box Breathing (4-4-4-4), Physiological Sigh (penurun stres cepat), dan teknik 4-7-8 sebelum tidur.',
+  },
+  {
+    href: '/tools/sleep-recovery/',
+    pillar: 'Pikiran & Kebiasaan',
+    title: 'Kalkulator Siklus Tidur & Batas Kafein',
+    desc: 'Hitung jam tidur ideal berdasarkan siklus tidur 90 menit, waktu mulai wind-down, dan jam terakhir aman minum kopi.',
+  },
+];
+---
+<BaseLayout
+  title="Tools & Kalkulator Kesehatan Gratis · UratNadi"
+  description="Kumpulan 6 alat bantu dan kalkulator kesehatan gratis berbasis bukti tanpa iklan dan tanpa login: TDEE & protein, 1RM gym, pace lari & Zone 2, WHtR/FFMI, panduan napas, dan siklus tidur."
+  path="/tools/"
+  activeNav="tools"
+>
+  <header class="page-head">
+    <div>
+      <h1>Tools &amp; Kalkulator</h1>
+      <p class="page-sub">
+        Seluruh kalkulator berjalan 100% langsung di browser kamu — tanpa akun, tanpa pelacakan, tanpa pop-up iklan.
+      </p>
+    </div>
+    <span class="meta-pill">6 Interactive Tools · Client-Side</span>
+  </header>
+
+  <section aria-labelledby="all-tools-heading">
+    <div class="section-head">
+      <h2 id="all-tools-heading">Pilih Alat Bantu</h2>
+      <span class="mono-meta">Tubuh · Makanan · Pikiran · Kebiasaan</span>
+    </div>
+
+    <div class="grid-2">
+      {tools.map((t) => (
+        <a class="card card-link" href={t.href}>
+          <span class="mono-meta">{t.pillar}</span>
+          <h3>{t.title}</h3>
+          <p class="desc">{t.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

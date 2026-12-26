@@ -4,11 +4,12 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/index.html",
+        "http://localhost/tools/index.html",
+        "http://localhost/tools/tdee-protein/index.html",
+        "http://localhost/tools/running-pace/index.html",
         "http://localhost/exercises/index.html",
-        "http://localhost/programs/index.html",
-        "http://localhost/patterns/index.html",
-        "http://localhost/principles/index.html",
-        "http://localhost/nutrition/index.html"
+        "http://localhost/exercises/bench-press/index.html",
+        "http://localhost/guide/index.html"
       ],
       "numberOfRuns": 2,
       "settings": {

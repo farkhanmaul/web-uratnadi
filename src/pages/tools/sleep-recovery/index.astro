@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Kalkulator Siklus Tidur & Batas Kafein · UratNadi',
+  url: 'https://uratnadi.id/tools/sleep-recovery/',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+};
+---
+<BaseLayout
+  title="Kalkulator Siklus Tidur & Batas Jam Minum Kopi (Kafein) · UratNadi"
+  description="Hitung jam tidur optimal berbasis siklus tidur 90 menit, jam mulai wind-down tanpa layar, serta batas jam terakhir aman minum kopi/kafein agar deep sleep tidak terganggu."
+  path="/tools/sleep-recovery/"
+  activeNav="tools"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/">Tools</a><span aria-hidden="true">/</span>
+    <span>Siklus Tidur &amp; Kafein</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Kalkulator Siklus Tidur &amp; Batas Kafein</h1>
+      <p class="page-sub">
+        Rencanakan jam tidur yang selaras dengan siklus 90 menit serta ketahui jam terakhir aman minum kopi agar kualitas <em>deep sleep</em> dan pemulihan otot tetap optimal.
+      </p>
+    </div>
+    <span class="meta-pill">Pilar Pikiran &amp; Kebiasaan</span>
+  </header>
+
+  <section aria-labelledby="sl-heading">
+    <div class="section-head">
+      <h2 id="sl-heading">Target Jam Bangun</h2>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="sl-form">
+        <div class="field">
+          <label class="field-label" for="sl-wake">Jam Bangun yang Diinginkan</label>
+          <input id="sl-wake" type="time" value="05:30" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="sl-lat">Waktu Mulai Terlelap (menit)</label>
+            <input id="sl-lat" type="number" min="5" max="60" value="15" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="sl-caf">Jeda Kafein (jam sebelum tidur)</label>
+            <input id="sl-caf" type="number" min="6" max="12" value="9" />
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box is-highlight">
+            <span class="result-lbl">Batas Kopi / Kafein</span>
+            <strong class="result-val" id="out-caffeine">12:45</strong>
+            <span class="result-sub">Kopi terakhir agar tidur dalam aman</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Mulai Wind-Down</span>
+            <strong class="result-val" id="out-wind">21:00</strong>
+            <span class="result-sub">Redupkan lampu &amp; kurangi layar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="mb-sm">Rekomendasi Jam Naik ke Tempat Tidur</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Jam Tidur</th>
+                <th scope="col">Durasi</th>
+                <th scope="col">Siklus</th>
+                <th scope="col">Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="sl-table-body"></tbody>
+          </table>
+        </div>
+        <p class="note-text mt-sm">
+          Konsistensi jam bangun setiap hari (termasuk akhir pekan ±30 menit) adalah faktor terkuat menjaga ritme sirkadian tubuh.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateSleepSchedule } from '../../../lib/calculators.js';
+
+    const wakeEl = document.getElementById('sl-wake') as HTMLInputElement;
+    const latEl = document.getElementById('sl-lat') as HTMLInputElement;
+    const cafEl = document.getElementById('sl-caf') as HTMLInputElement;
+    const tbody = document.getElementById('sl-table-body')!;
+
+    function update() {
+      const res = calculateSleepSchedule(
+        wakeEl.value || '05:30',
+        Math.max(5, Number(latEl.value) || 15),
+        Math.max(6, Number(cafEl.value) || 9)
+      );
+      if (!res) return;
+      document.getElementById('out-caffeine')!.textContent = res.caffeineCutoff;
+      document.getElementById('out-wind')!.textContent = res.windDownStart;
+      tbody.replaceChildren();
+      for (const c of res.cycles) {
+        const tr = document.createElement('tr');
+        for (const txt of [c.bedtime, c.hours, `${c.cycles} siklus`, c.tag]) {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          tr.append(td);
+        }
+        tbody.append(tr);
+      }
+    }
+
+    for (const el of [wakeEl, latEl, cafEl]) el.addEventListener('input', update);
+    update();
+  </script>
+</BaseLayout>

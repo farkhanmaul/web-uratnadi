@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Kalkulator Pace Lari & Heart Rate Zone 2 · UratNadi',
+  url: 'https://uratnadi.id/tools/running-pace/',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+};
+---
+<BaseLayout
+  title="Kalkulator Pace Lari & Heart Rate Zone 2 · UratNadi"
+  description="Hitung pace lari per km, kecepatan km/jam, prediksi waktu 5K, 10K, Half Marathon, serta zona detak jantung aerobik (Zone 2) dengan rumus Tanaka dan Karvonen."
+  path="/tools/running-pace/"
+  activeNav="tools"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/">Tools</a><span aria-hidden="true">/</span>
+    <span>Pace Lari &amp; Zone 2</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Kalkulator Pace Lari &amp; Zone 2</h1>
+      <p class="page-sub">
+        Hitung pace lari per kilometer, proyeksi waktu jarak lain (rumus Riegel), dan zona detak jantung (Zone 1–5) untuk latihan aerobik yang terukur.
+      </p>
+    </div>
+    <span class="meta-pill">Pilar Tubuh · Endurance</span>
+  </header>
+
+  <section aria-labelledby="pace-heading">
+    <div class="section-head">
+      <h2 id="pace-heading">01 / Pace Lari &amp; Prediksi Jarak</h2>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="pace-form">
+        <div class="field">
+          <label class="field-label" for="pace-dist">Jarak Lari (km)</label>
+          <input id="pace-dist" type="number" min="0.5" max="100" step="0.1" value="5" />
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="pace-min">Waktu — Menit</label>
+            <input id="pace-min" type="number" min="0" max="600" value="30" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="pace-sec">Waktu — Detik</label>
+            <input id="pace-sec" type="number" min="0" max="59" value="0" />
+          </div>
+        </div>
+        <div class="result-grid">
+          <div class="result-box is-highlight">
+            <span class="result-lbl">Pace Rata-rata</span>
+            <strong class="result-val" id="out-pace">6:00 /km</strong>
+            <span class="result-sub">Menit:detik per km</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Kecepatan</span>
+            <strong class="result-val" id="out-speed">10 km/jam</strong>
+            <span class="result-sub">Setara setting treadmill</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="mb-sm">Prediksi Waktu Setara (Riegel)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Jarak</th>
+                <th scope="col">Estimasi Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="pace-pred-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hr-heading">
+    <div class="section-head">
+      <h2 id="hr-heading">02 / Zona Detak Jantung (Heart Rate Zones)</h2>
+      <span class="mono-meta" id="hr-method">Tanaka</span>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="hr-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="hr-age">Usia (tahun)</label>
+            <input id="hr-age" type="number" min="15" max="90" value="26" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="hr-rest">Resting HR (opsional, bpm)</label>
+            <input id="hr-rest" type="number" min="35" max="110" placeholder="mis. 58" />
+          </div>
+        </div>
+        <div class="result-box is-highlight">
+          <span class="result-lbl">Estimasi Max HR</span>
+          <strong class="result-val" id="out-maxhr">190 bpm</strong>
+          <span class="result-sub">Isi Resting HR jika ingin akurasi lebih tinggi (metode Karvonen)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Zona</th>
+                <th scope="col">Rentang (bpm)</th>
+                <th scope="col">Fungsi</th>
+              </tr>
+            </thead>
+            <tbody id="hr-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateRunningPace, calculateHrZones } from '../../../lib/calculators.js';
+
+    const distEl = document.getElementById('pace-dist') as HTMLInputElement;
+    const minEl = document.getElementById('pace-min') as HTMLInputElement;
+    const secEl = document.getElementById('pace-sec') as HTMLInputElement;
+    const predBody = document.getElementById('pace-pred-body')!;
+
+    const ageEl = document.getElementById('hr-age') as HTMLInputElement;
+    const restEl = document.getElementById('hr-rest') as HTMLInputElement;
+    const hrBody = document.getElementById('hr-table-body')!;
+
+    function updatePace() {
+      const dist = Number(distEl.value) || 0;
+      const totalSec = (Number(minEl.value) || 0) * 60 + (Number(secEl.value) || 0);
+      const res = calculateRunningPace(dist, totalSec);
+      if (!res) return;
+      document.getElementById('out-pace')!.textContent = res.pace;
+      document.getElementById('out-speed')!.textContent = `${res.speedKmh} km/jam`;
+      predBody.replaceChildren();
+      for (const [label, time] of Object.entries(res.predictions)) {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        td1.textContent = label;
+        const td2 = document.createElement('td');
+        const strong = document.createElement('strong');
+        strong.textContent = time;
+        td2.append(strong);
+        tr.append(td1, td2);
+        predBody.append(tr);
+      }
+    }
+
+    function updateHr() {
+      const age = Math.max(15, Number(ageEl.value) || 26);
+      const rest = restEl.value.trim() ? Number(restEl.value) : null;
+      const res = calculateHrZones(age, rest);
+      document.getElementById('out-maxhr')!.textContent = `${res.maxHr} bpm`;
+      document.getElementById('hr-method')!.textContent = res.method;
+      hrBody.replaceChildren();
+      for (const z of res.zones) {
+        const tr = document.createElement('tr');
+        for (const txt of [`${z.zone} · ${z.name}`, `${z.range[0]}–${z.range[1]} bpm`, z.note]) {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          tr.append(td);
+        }
+        hrBody.append(tr);
+      }
+    }
+
+    for (const el of [distEl, minEl, secEl]) el.addEventListener('input', updatePace);
+    for (const el of [ageEl, restEl]) el.addEventListener('input', updateHr);
+    updatePace();
+    updateHr();
+  </script>
+</BaseLayout>

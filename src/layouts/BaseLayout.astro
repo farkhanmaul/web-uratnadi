@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  activeNav?: 'home' | 'exercises' | 'programs' | 'patterns' | 'principles' | 'nutrition';
+  activeNav?: 'home' | 'tools' | 'exercises' | 'guide';
   noindex?: boolean;
   schema?: Record<string, unknown>;
 }
@@ -47,7 +47,7 @@ const themeScript = `!function(){var d=document.documentElement,k="un-theme",s;t
     <meta property="og:image" content="https://uratnadi.id/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="UratNadi — Fitness Knowledge Base, Interactive Muscle Explorer & Training Programs (uratnadi.id)" />
+    <meta property="og:image:alt" content="UratNadi — Alat Bantu Kesehatan Gratis: Tubuh, Makanan, Pikiran & Kebiasaan (uratnadi.id)" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -68,11 +68,9 @@ const themeScript = `!function(){var d=document.documentElement,k="un-theme",s;t
         </a>
         <div class="nav-links">
           <a href="/" aria-current={activeNav === 'home' ? 'page' : undefined}>Home</a>
+          <a href="/tools/" aria-current={activeNav === 'tools' ? 'page' : undefined}>Tools</a>
           <a href="/exercises/" aria-current={activeNav === 'exercises' ? 'page' : undefined}>Exercises</a>
-          <a href="/programs/" aria-current={activeNav === 'programs' ? 'page' : undefined}>Programs</a>
-          <a href="/patterns/" aria-current={activeNav === 'patterns' ? 'page' : undefined}>Patterns</a>
-          <a href="/principles/" aria-current={activeNav === 'principles' ? 'page' : undefined}>Principles</a>
-          <a href="/nutrition/" aria-current={activeNav === 'nutrition' ? 'page' : undefined}>Nutrition</a>
+          <a href="/guide/" aria-current={activeNav === 'guide' ? 'page' : undefined}>Guide</a>
         </div>
         <div class="nav-actions">
           <a class="nav-hub" href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer" title="UratNadi Log">
@@ -105,15 +103,13 @@ const themeScript = `!function(){var d=document.documentElement,k="un-theme",s;t
       <footer>
         <div class="footer-links">
           <a href="/">Home</a>
-          <a href="/exercises/">Exercises</a>
-          <a href="/programs/">Programs</a>
-          <a href="/patterns/">Patterns</a>
-          <a href="/principles/">Principles</a>
-          <a href="/nutrition/">Nutrition</a>
+          <a href="/tools/">Tools &amp; Kalkulator</a>
+          <a href="/exercises/">Exercise Library</a>
+          <a href="/guide/">Panduan 4 Pilar</a>
           <a href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer">UratNadi Log ↗</a>
           <a href="https://farkhanmaul.id/" target="_blank" rel="noopener noreferrer">farkhanmaul.id ↗</a>
         </div>
-        <span class="colophon">UratNadi · Fitness Knowledge Base &amp; Interactive Training Reference · Astro 7 · 0 KB Fonts · Cloudflare Edge</span>
+        <span class="colophon">UratNadi · Kesehatan Tubuh, Makanan, Pikiran &amp; Kebiasaan · Gratis, Tanpa Iklan, Tanpa Login · Astro 7</span>
       </footer>
     </main>
   </body>

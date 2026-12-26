@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import exData from '../../data/exercises.json';
+import { difficultyTone } from '../../lib/guide.js';
+
+export function getStaticPaths() {
+  return exData.exercises.map((exercise) => ({
+    params: { slug: exercise.id },
+    props: { exercise },
+  }));
+}
+
+const { exercise } = Astro.props;
+const related = exData.exercises
+  .filter((e) => e.id !== exercise.id && (e.category === exercise.category || e.muscleRegions.some((m) => exercise.muscleRegions.includes(m))))
+  .slice(0, 4);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: `Cara Melakukan ${exercise.name}`,
+  description: exercise.description,
+  step: exercise.instructions.map((text, idx) => ({
+    '@type': 'HowToStep',
+    position: idx + 1,
+    text,
+  })),
+};
+---
+<BaseLayout
+  title={`${exercise.name} — Teknik, Form Cues & Otot · UratNadi`}
+  description={`${exercise.name} (${exercise.category}, ${exercise.difficulty}): ${exercise.description}`}
+  path={`/exercises/${exercise.id}/`}
+  activeNav="exercises"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/exercises/">Exercises</a>
+    <span aria-hidden="true">/</span>
+    <span>{exercise.name}</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>{exercise.name}</h1>
+      <p class="page-sub">{exercise.description}</p>
+    </div>
+    <div class="pill-row">
+      <span class="pill pill-accent">{exercise.category}</span>
+      <span class={`pill ${difficultyTone(exercise.difficulty)}`}>{exercise.difficulty}</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="muscles-heading">
+    <div class="section-head">
+      <h2 id="muscles-heading">01 / Target Otot &amp; Peralatan</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="mono-meta">OTOT UTAMA</span>
+        <div class="pill-row mt-sm">
+          {exercise.primaryMuscles.map((m) => <span class="pill pill-accent">{m}</span>)}
+        </div>
+      </div>
+      <div class="card">
+        <span class="mono-meta">OTOT PENDUKUNG</span>
+        <div class="pill-row mt-sm">
+          {exercise.secondaryMuscles.length
+            ? exercise.secondaryMuscles.map((m) => <span class="pill">{m}</span>)
+            : <span class="mono-meta">Stabilizer umum</span>}
+        </div>
+      </div>
+      <div class="card">
+        <span class="mono-meta">PERALATAN</span>
+        <div class="pill-row mt-sm">
+          {exercise.equipment.map((eq) => <span class="pill pill-warn">{eq}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="steps-heading">
+    <div class="section-head">
+      <h2 id="steps-heading">02 / Langkah Eksekusi &amp; Tips Kunci</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Langkah Eksekusi</h3>
+        <ol class="clean-list">
+          {exercise.instructions.map((step) => <li>{step}</li>)}
+        </ol>
+      </article>
+      <article class="card">
+        <h3>Tips Kunci</h3>
+        <ul class="clean-list">
+          {exercise.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+        {exercise.alternatives.length > 0 && (
+          <div class="mt-sm">
+            <span class="mono-meta">ALTERNATIF / SUBSTITUSI</span>
+            <div class="pill-row mt-xs">
+              {exercise.alternatives.map((alt) => <span class="pill">{alt}</span>)}
+            </div>
+          </div>
+        )}
+      </article>
+    </div>
+  </section>
+
+  {exercise.formTips.length > 0 && (
+    <section aria-labelledby="cues-heading">
+      <div class="section-head">
+        <h2 id="cues-heading">03 / Form Cues &amp; Kesalahan Umum</h2>
+      </div>
+      <div class="grid-2">
+        {exercise.formTips.map((tip) => (
+          <article class="card">
+            <div class="card-top">
+              <h3>{tip.title}</h3>
+              <span class={tip.type === 'common-mistake' ? 'pill pill-danger' : 'pill pill-ok'}>
+                {tip.type === 'common-mistake' ? 'Hindari' : 'Form Cue'}
+              </span>
+            </div>
+            <p class="desc mt-xs">{tip.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="related-heading">
+    <div class="section-head">
+      <h2 id="related-heading">Gerakan Terkait &amp; Alat Bantu</h2>
+      <a class="mono-meta link-accent" href="/exercises/">← Semua Gerakan</a>
+    </div>
+    <div class="grid-2">
+      {related.map((r) => (
+        <a class="card card-link" href={`/exercises/${r.id}/`}>
+          <div class="card-top">
+            <h3>{r.name}</h3>
+            <span class="pill">{r.category}</span>
+          </div>
+          <p class="desc">{r.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

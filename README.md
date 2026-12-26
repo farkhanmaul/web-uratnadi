@@ -1,16 +1,11 @@
 # UratNadi (`uratnadi.id`)
 
-Public fitness knowledge base, interactive SVG muscle explorer, English-named exercise library, CrossFit/Hyrox/Strength training programs, fundamental movement patterns, training principles, and nutrition reference — built with **Astro 7** (static SSG), zero custom web fonts, zero third-party CDNs, and Cloudflare Pages deployment.
+Alat bantu & panduan kesehatan menyeluruh — **Tubuh, Makanan, Pikiran, dan Kebiasaan**. Gratis, super cepat, tanpa iklan, tanpa login. Dibangun dengan **Astro 7** (static SSG), 0 KB custom fonts, 0 third-party CDN, dan Cloudflare Pages.
 
-Personal training logs, goals, and body scans live separately at [`log.uratnadi.id`](https://log.uratnadi.id/).
+## Fitur Utama
 
-## Commands
+- **6 Alat Bantu & Kalkulator Interaktif (`/tools/`):** TDEE & Protein Harian, 1RM & Beban Kerja Gym, Pace Lari & Heart Rate Zone 2, WHtR/BMI/FFMI/Body Fat (US Navy), Panduan Napas Interaktif (Physiological Sigh · Box Breathing · 4-7-8), dan Siklus Tidur & Batas Kafein.
+- **Peta Otot SVG Interaktif + 25 Halaman SEO Gerakan (`/exercises/[slug]/`):** Nama gerakan standar Inggris dengan instruksi, *form cues*, kesalahan umum, dan substitusi alat dalam Bahasa Indonesia.
+- **Panduan 4 Pilar Bebas Mitos (`/guide/`):** Prinsip berbasis sains untuk Tubuh, Makanan, Pikiran/Tidur, Kebiasaan + 4 template program realistis.
 
-```bash
-npm run dev        # Local Astro dev server
-npm test           # Run data & filtering unit tests
-npm run check      # Astro + TypeScript strict check
-npm run build      # Build static site to dist/
-npm run verify     # Full gate: tests + check + build + budget + site validation
-npm run audit:live # Post-deploy production verification
-```
+Catatan latihan & body scan personal terpisah di [`log.uratnadi.id`](https://log.uratnadi.id/).

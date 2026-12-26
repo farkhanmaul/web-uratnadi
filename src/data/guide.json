@@ -1,0 +1,220 @@
+{
+  "version": 2,
+  "pillars": [
+    {
+      "id": "body",
+      "kicker": "01 / TUBUH & GERAK",
+      "title": "Latihan Kekuatan, Kardio & Mobilitas",
+      "summary": "Fondasi fisik jangka panjang bukan tentang satu cabang ekstrem, melainkan keseimbangan kekuatan otot, kapasitas aerobik, dan sendi yang bebas nyeri.",
+      "principles": [
+        {
+          "title": "Double Progression (Cara Paling Aman Naik Beban)",
+          "detail": "Pilih rentang repetisi, misalnya 3×8–12. Pertahankan beban hingga semua set menyentuh batas atas (12 rep) dengan teknik rapi, baru naikkan beban 2,5–5% di sesi berikutnya."
+        },
+        {
+          "title": "6 Pola Gerak Dasar (Cukup Kuasai Ini)",
+          "detail": "Setiap program latihan yang seimbang hanya perlu mencakup: Squat, Hip Hinge, Push (dorong), Pull (tarik), Carry/Core, dan Kardio Zone 2. Tidak perlu 20 variasi alat sekaligus."
+        },
+        {
+          "title": "Kardio Zone 2 + Interval Terukur",
+          "detail": "80% waktu kardio sebaiknya di intensitas ringan-sedang (Zone 2 — masih bisa berbicara kalimat penuh) untuk membangun efisiensi jantung & mitokondria, 20% sisanya tempo/interval."
+        },
+        {
+          "title": "Deload Sebelum Cedera, Bukan Sesudah",
+          "detail": "Setiap 6–8 minggu latihan intensif (atau saat performa turun 2 minggu berturut-turut), kurangi volume set 30–50% selama 1 minggu agar jaringan ikat dan sistem saraf pulih."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "kicker": "02 / MAKANAN & NUTRISI",
+      "title": "Nutrisi Berbasis Sains (Tanpa Mitos)",
+      "summary": "Tidak ada makanan ajaib atau jam makan keramat. Hasil komposisi tubuh 90% ditentukan oleh konsistensi total kalori, protein harian, serat, dan hidrasi.",
+      "principles": [
+        {
+          "title": "Total Protein Harian > Anabolic Window 30 Menit",
+          "detail": "Mitos 'harus minum whey dalam 30 menit setelah gym' sudah lama dibantah. Targetkan 1,6–2,2 g protein per kg berat badan per hari (telur, ayam, ikan, tempe, tahu, daging, susu/whey) dibagi ke 3–4 waktu makan."
+        },
+        {
+          "title": "Defisit & Surplus Kalori yang Moderat",
+          "detail": "Untuk turun lemak tanpa kehilangan massa otot, cukup defisit 300–500 kkal/hari dari TDEE. Untuk naik massa otot bersih (lean bulk), cukup surplus 200–300 kkal/hari."
+        },
+        {
+          "title": "Aturan 80/20 Makanan Utuh (Konteks Harian Indonesia)",
+          "detail": "80% asupan dari makanan utuh tinggi protein & serat (nasi + lauk protein + sayur + buah), 20% fleksibel agar pola makan bertahan bertahun-tahun, bukan cuma diet 2 minggu."
+        },
+        {
+          "title": "Suplemen yang Benar-Benar Terbukti",
+          "detail": "Hanya sedikit suplemen yang punya bukti kuat: Creatine Monohydrate (3–5 g/hari), Protein Powder (bila target protein dari makanan belum tercapai), Vitamin D (bila kurang sinar matahari), dan kafein terukur."
+        }
+      ]
+    },
+    {
+      "id": "mind",
+      "kicker": "03 / PIKIRAN, MENTAL & TIDUR",
+      "title": "Regulasi Stres & Pemulihan Sistem Saraf",
+      "summary": "Otot tidak tumbuh saat kamu berlatih — otot dan fokus mental pulih saat tidur dan ketika sistem saraf parasimpatis aktif.",
+      "principles": [
+        {
+          "title": "Tidur 7–9 Jam Adalah Suplemen Performa Terbaik",
+          "detail": "Tidur kurang dari 6 jam secara konsisten menurunkan sensitivitas insulin, memicu lapar berlebih, menghambat pemulihan otot, dan merusak fokus kerja. Jaga jam bangun tetap konsisten."
+        },
+        {
+          "title": "Batas Kafein 8–10 Jam Sebelum Tidur",
+          "detail": "Waktu paruh kafein sekitar 5–6 jam. Kopi jam 4 sore masih menyisakan setengah dosis kafein di otak jam 10 malam dan mengurangi kualitas tidur dalam (deep sleep) meski kamu merasa bisa tertidur."
+        },
+        {
+          "title": "Reset Napas Cepat (Physiological Sigh & Box Breathing)",
+          "detail": "Dua tarikan napas pendek lewat hidung diikuti hembusan panjang perlahan lewat mulut (Physiological Sigh) secara langsung menurunkan detak jantung dan stres akut dalam 60–90 detik."
+        },
+        {
+          "title": "Paparan Cahaya Pagi & Jeda Layar Malam",
+          "detail": "Cahaya matahari 10–15 menit setelah bangun mengkalibrasi ritme sirkadian sehingga tubuh lebih mudah mengantuk secara alami 15–16 jam kemudian."
+        }
+      ]
+    },
+    {
+      "id": "habits",
+      "kicker": "04 / KEBIASAAN & KONSISTENSI",
+      "title": "Sistem yang Bertahan Bertahun-tahun",
+      "summary": "Program sempurna yang hanya bertahan 3 minggu kalah jauh dibanding kebiasaan sederhana yang dijalankan 85% konsisten selama 3 tahun.",
+      "principles": [
+        {
+          "title": "Minimum Effective Dose (Versi Hari Sibuk)",
+          "detail": "Saat jadwal padat, jangan pakai pola pikir 'semua atau tidak sama sekali'. 2 sesi latihan 35 menit per minggu atau jalan kaki 20 menit jauh lebih baik daripada berhenti total."
+        },
+        {
+          "title": "Ukur Hal yang Bisa Dikontrol",
+          "detail": "Berat badan berfluktuasi tiap hari karena air dan natrium. Fokuskan evaluasi pada tren rata-rata 2–4 minggu, progres beban/pace, lingkar pinggang, dan kepatuhan jadwal."
+        },
+        {
+          "title": "Desain Lingkungan > Mengandalkan Motivasi",
+          "detail": "Motivasi naik-turun. Siapkan baju olahraga semalam sebelumnya, simpan sumber protein mudah diakses di kulkas, dan jadwalkan jam latihan seperti rapat penting di kalender."
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "id": "upper-lower-4day",
+      "name": "Upper / Lower 4-Day Hybrid Split",
+      "level": "Menengah",
+      "schedule": "4 hari / minggu · 55–75 menit",
+      "goal": "Kekuatan, massa otot proporsional, dan fondasi atletik",
+      "days": [
+        {
+          "title": "Upper A — Strength & V-Taper",
+          "items": [
+            "Incline Bench Press (DB / Barbell / Smith) — 3×5–8",
+            "Pull-Up / Assisted Pull-Up / Wide Lat Pulldown — 3×5–8",
+            "Chest-Supported Row / Cable Row — 3×6–10",
+            "Overhead Press (Barbell / DB) — 3×6–10",
+            "Lateral Raise (DB / Cable) — 4×12–15",
+            "Face Pull / Rear Delt Fly — 3×12–15"
+          ]
+        },
+        {
+          "title": "Lower A — Strength & Posterior Chain",
+          "items": [
+            "Back Squat / Hack Squat / Leg Press — 3×5–8",
+            "Romanian Deadlift (Barbell / DB) — 3×6–8",
+            "Bulgarian Split Squat / Walking Lunges — 2×8–12 / sisi",
+            "Seated / Lying Leg Curl — 3×8–12",
+            "Standing Calf Raise — 4×10–15",
+            "Hanging Leg Raise / Cable Crunch — 3×10–15"
+          ]
+        },
+        {
+          "title": "Upper B — Hypertrophy & Arms",
+          "items": [
+            "Barbell Bench Press / Machine Chest Press — 3×6–10",
+            "Close-Grip Lat Pulldown / Chin-Up — 3×8–12",
+            "Seated Cable Row / Iso-Lateral Row — 3×8–12",
+            "Cable Fly / Pec Deck — 3×10–15",
+            "Lateral Raise (Cable / DB) — 4×12–20",
+            "Bicep Curl / Hammer Curl + Triceps Pushdown — 3×10–15"
+          ]
+        },
+        {
+          "title": "Lower B — Athletic, Hinge & Carries",
+          "items": [
+            "Hack Squat / Leg Press — 3×6–10",
+            "Hip Thrust / Sumo Deadlift — 3×6–10",
+            "Leg Extension — 2×10–15",
+            "Standing Calf Raise — 4×10–15",
+            "Farmer’s Carry / Sled Push — 3×30–50 m",
+            "Plank / Pallof Press — 3×45–60 detik"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-body-3day",
+      "name": "Full Body 3-Day (Pekerja Sibuk / Pemula)",
+      "level": "Pemula",
+      "schedule": "3 hari / minggu (Sen–Rab–Jum) · 45 menit",
+      "goal": "Hasil maksimal dengan waktu paling efisien",
+      "days": [
+        {
+          "title": "Sesi A",
+          "items": [
+            "Back Squat / Goblet Squat — 3×6–8",
+            "Barbell Bench Press / Push-Up — 3×6–10",
+            "Bent-Over Row / Seated Cable Row — 3×8–10",
+            "Lateral Raise — 3×12–15",
+            "Plank — 3×45 detik"
+          ]
+        },
+        {
+          "title": "Sesi B",
+          "items": [
+            "Romanian Deadlift — 3×6–8",
+            "Overhead Press — 3×6–10",
+            "Lat Pulldown / Assisted Pull-Up — 3×8–10",
+            "Walking Lunges — 2×10 / sisi",
+            "Bicep Curl + Triceps Pushdown — 2×12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hybrid-5k",
+      "name": "Hybrid Strength + 5K Runner",
+      "level": "Menengah",
+      "schedule": "3× Gym + 2–3× Lari / minggu",
+      "goal": "Tetap kuat di gym sekaligus tembus 5K nyaman tanpa overtraining",
+      "days": [
+        {
+          "title": "Struktur Mingguan",
+          "items": [
+            "Senin: Full Body Strength A (fokus Squat + Push + Pull)",
+            "Selasa: Easy Run Zone 2 — 30–40 menit (pace santai, bisa ngobrol)",
+            "Rabu: Full Body Strength B (fokus Hinge + Upper + Core)",
+            "Kamis: Interval / Tempo — pemanasan 10m + 5×3 menit pace 5K (istirahat 2m jalan) + pendinginan",
+            "Jumat / Sabtu: Upper + Carry / Mobility 40 menit",
+            "Minggu: Long Easy Run Zone 2 — 40–60 menit atau istirahat penuh"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daily-mobility",
+      "name": "Daily Mobility & Reset 10 Menit",
+      "level": "Semua Tingkat",
+      "schedule": "Setiap hari · 10 menit (pagi atau setelah kerja)",
+      "goal": "Mengurangi kaku leher/punggung duduk lama & menjaga ROM sendi",
+      "days": [
+        {
+          "title": "Urutan 10 Menit",
+          "items": [
+            "Thoracic Open Book / Cat-Cow — 2 menit (mobilitas punggung atas)",
+            "World’s Greatest Stretch — 2 menit (pinggul, hamstring, rotasi toraks)",
+            "Deep Squat Hold (pegangan jika perlu) — 2 menit total (pergelangan kaki & pinggul)",
+            "90/90 Hip Switches — 2 menit (rotasi dalam/luar pinggul)",
+            "Dead Hang / Shoulder Dislocates + 5× Physiological Sigh — 2 menit"
+          ]
+        }
+      ]
+    }
+  ]
+}

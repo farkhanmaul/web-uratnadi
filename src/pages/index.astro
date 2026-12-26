@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import guide from '../data/fitness-guide.json';
+import exData from '../data/exercises.json';
 import {
   guideMuscleRegions,
   exercisesForMuscle,
@@ -8,20 +8,60 @@ import {
   svgMuscleShapes,
 } from '../lib/guide.js';
 
+const exercises = exData.exercises;
 const initialMuscle = 'chest';
-const initialMatches = exercisesForMuscle(guide.exercises, initialMuscle);
+const initialMatches = exercisesForMuscle(exercises, initialMuscle);
+
+const tools = [
+  {
+    href: '/tools/tdee-protein/',
+    pillar: 'Makanan',
+    title: 'Kalkulator TDEE & Protein Harian',
+    desc: 'Hitung kebutuhan kalori harian (cutting, maintain, lean bulk) dan target protein realistis.',
+  },
+  {
+    href: '/tools/running-pace/',
+    pillar: 'Tubuh · Kardio',
+    title: 'Kalkulator Pace Lari & Zone 2',
+    desc: 'Hitung pace per km, prediksi waktu 5K/10K/HM, dan zona detak jantung aerobik (Zone 2).',
+  },
+  {
+    href: '/tools/one-rm/',
+    pillar: 'Tubuh · Strength',
+    title: 'Kalkulator 1RM & Beban Kerja',
+    desc: 'Estimasi 1-Rep Max dan tabel beban kerja otomatis 60%–95% untuk latihan kekuatan.',
+  },
+  {
+    href: '/tools/body-metrics/',
+    pillar: 'Tubuh · Komposisi',
+    title: 'Kalkulator WHtR, FFMI & Body Fat',
+    desc: 'Ukur rasio pinggang-tinggi (WHtR), BMI, estimasi persen lemak US Navy, dan FFMI.',
+  },
+  {
+    href: '/tools/breathing/',
+    pillar: 'Pikiran & Mental',
+    title: 'Panduan Napas Interaktif',
+    desc: 'Timer napas visual untuk Box Breathing (fokus), Physiological Sigh (redakan stres), dan 4-7-8 (tidur).',
+  },
+  {
+    href: '/tools/sleep-recovery/',
+    pillar: 'Pikiran & Kebiasaan',
+    title: 'Kalkulator Siklus Tidur & Kafein',
+    desc: 'Tentukan jam tidur optimal berbasis siklus 90 menit dan batas aman minum kopi harian.',
+  },
+];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'UratNadi',
   url: 'https://uratnadi.id/',
-  description: 'Fitness knowledge base, interactive SVG muscle explorer, English exercise library, CrossFit & Hyrox programs, movement patterns, training principles, and nutrition guide.',
+  description: 'Alat bantu kesehatan gratis tanpa iklan dan tanpa login: peta otot interaktif, kalkulator TDEE & protein, pace lari Zone 2, 1RM gym, panduan napas, siklus tidur, dan panduan 4 pilar kesehatan.',
 };
 ---
 <BaseLayout
-  title="UratNadi — Fitness Knowledge Base & Interactive Training Guide"
-  description="Panduan referensi latihan lengkap: peta otot SVG interaktif, 25 gerakan standar Inggris, program CrossFit & Hyrox, pola gerak fundamental, prinsip latihan, dan nutrisi."
+  title="UratNadi — Alat Bantu Kesehatan Gratis, Peta Otot & Kalkulator"
+  description="Alat bantu kesehatan menyeluruh gratis tanpa iklan dan tanpa login: peta otot SVG interaktif, 25 panduan gerakan standar Inggris, kalkulator TDEE/protein, pace lari Zone 2, 1RM, napas, dan tidur."
   path="/"
   activeNav="home"
   schema={schema}
@@ -30,40 +70,32 @@ const schema = {
     <div>
       <h1>UratNadi</h1>
       <p class="page-sub">
-        Referensi ilmu latihan, peta otot interaktif, library gerakan (English naming), program CrossFit &amp; Hyrox, pola gerak fundamental, prinsip progresi beban, dan panduan nutrisi.
+        Alat bantu &amp; panduan kesehatan menyeluruh — <strong>Tubuh, Makanan, Pikiran, dan Kebiasaan</strong>. Gratis, super cepat, tanpa iklan, tanpa login.
       </p>
     </div>
-    <span class="meta-pill">Public Fitness Hub · uratnadi.id</span>
+    <span class="meta-pill">6 Tools · {exercises.length} Exercises · 4 Pillars</span>
   </header>
 
-  <section aria-label="Ringkasan koleksi referensi">
-    <div class="kpi-grid">
-      <div class="kpi">
-        <span class="kpi-label">Exercises</span>
-        <strong class="kpi-value">{guide.exercises.length}</strong>
-        <span class="kpi-sub">Form cues &amp; progressions</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">Programs</span>
-        <strong class="kpi-value">{guide.programs.length}</strong>
-        <span class="kpi-sub">CrossFit, Hyrox, Strength</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">Theory</span>
-        <strong class="kpi-value">{guide.movementPatterns.length + guide.trainingPrinciples.length}</strong>
-        <span class="kpi-sub">{guide.movementPatterns.length} patterns · {guide.trainingPrinciples.length} principles</span>
-      </div>
-      <div class="kpi">
-        <span class="kpi-label">Nutrition</span>
-        <strong class="kpi-value">{guide.nutrition.tips.length}</strong>
-        <span class="kpi-sub">Tips · {guide.nutrition.mealPlans.length} meal plans</span>
-      </div>
+  <section aria-labelledby="tools-heading">
+    <div class="section-head">
+      <h2 id="tools-heading">01 / Alat Bantu &amp; Kalkulator Gratis</h2>
+      <a class="mono-meta link-accent" href="/tools/">Semua tools →</a>
+    </div>
+
+    <div class="grid-3">
+      {tools.map((t) => (
+        <a class="card card-link" href={t.href}>
+          <span class="mono-meta">{t.pillar}</span>
+          <h3>{t.title}</h3>
+          <p class="desc">{t.desc}</p>
+        </a>
+      ))}
     </div>
   </section>
 
   <section id="muscle-explorer" aria-labelledby="explorer-heading">
     <div class="section-head">
-      <h2 id="explorer-heading">01 / Interactive SVG Muscle Explorer</h2>
+      <h2 id="explorer-heading">02 / Peta Otot Interaktif (Klik Otot → Lihat Gerakan)</h2>
       <div class="row-gap-sm" role="group" aria-label="Tampilan tubuh">
         <button type="button" class="btn btn-sm" data-view="front" aria-pressed="true">Front</button>
         <button type="button" class="btn btn-sm" data-view="back" aria-pressed="false">Back</button>
@@ -98,13 +130,13 @@ const schema = {
         </div>
 
         <p class="mono-meta m-0" id="un-status" role="status">
-          {initialMatches.length} gerakan melatih Chest — klik gerakan untuk melihat detail eksekusi
+          {initialMatches.length} gerakan melatih Chest — klik untuk panduan teknik &amp; form cues
         </p>
 
         <ul class="muscle-ex-list" id="un-ex-list">
           {initialMatches.map((ex) => (
             <li class="muscle-ex-item">
-              <a href={`/exercises/?q=${encodeURIComponent(ex.name)}`}>{ex.name}</a>
+              <a href={`/exercises/${ex.id}/`}>{ex.name}</a>
               <span class="mono-meta">{ex.category} · {ex.difficulty}</span>
             </li>
           ))}
@@ -113,42 +145,32 @@ const schema = {
     </div>
   </section>
 
-  <section aria-labelledby="sections-heading">
+  <section aria-labelledby="pillars-heading">
     <div class="section-head">
-      <h2 id="sections-heading">02 / Jelajahi Referensi</h2>
-      <span class="mono-meta">5 modul utama</span>
+      <h2 id="pillars-heading">03 / 4 Pilar Kesehatan UratNadi</h2>
+      <a class="mono-meta link-accent" href="/guide/">Baca Panduan →</a>
     </div>
 
-    <div class="grid-3">
-      <a class="card card-link" href="/exercises/">
-        <span class="mono-meta">LIBRARY</span>
-        <h3>Exercise Library</h3>
-        <p class="desc">{guide.exercises.length} gerakan standar Inggris lengkap dengan langkah eksekusi, form cues, kesalahan umum, variasi, dan progresi.</p>
+    <div class="grid-2">
+      <a class="card card-link" href="/guide/#body">
+        <span class="mono-meta">PILAR 01 · TUBUH</span>
+        <h3>Kekuatan, Kardio &amp; Mobilitas</h3>
+        <p class="desc">6 pola gerak dasar, aturan Double Progression, kardio Zone 2, dan 4 template program latihan realistis.</p>
       </a>
-      <a class="card card-link" href="/programs/">
-        <span class="mono-meta">STRUCTURED PLANS</span>
-        <h3>Training Programs</h3>
-        <p class="desc">{guide.programs.length} program terstruktur: CrossFit (Murph, Fran, Cindy), Hyrox 8-Week, Navy SEAL PST, StrongLifts 5x5, Couch to 5K, dan Upper/Lower.</p>
+      <a class="card card-link" href="/guide/#food">
+        <span class="mono-meta">PILAR 02 · MAKANAN</span>
+        <h3>Nutrisi Berbasis Sains</h3>
+        <p class="desc">Bebas mitos: fokus pada total kalori, protein harian 1,6–2,2 g/kg, aturan 80/20 konteks Indonesia, dan suplemen terbukti.</p>
       </a>
-      <a class="card card-link" href="/patterns/">
-        <span class="mono-meta">BIOMECHANICS</span>
-        <h3>Movement Patterns</h3>
-        <p class="desc">{guide.movementPatterns.length} pola gerak fundamental (Squat, Hip Hinge, Push, Pull, Carry, Rotation) beserta progresi Pemula hingga Lanjutan.</p>
+      <a class="card card-link" href="/guide/#mind">
+        <span class="mono-meta">PILAR 03 · PIKIRAN</span>
+        <h3>Tidur, Stres &amp; Sistem Saraf</h3>
+        <p class="desc">Siklus tidur 7–9 jam, batas kafein 8–10 jam sebelum tidur, dan teknik napas cepat untuk meredakan stres akut.</p>
       </a>
-      <a class="card card-link" href="/principles/">
-        <span class="mono-meta">TRAINING THEORY</span>
-        <h3>Principles &amp; Progression</h3>
-        <p class="desc">{guide.trainingPrinciples.length} prinsip dasar latihan dan {guide.progressionRules.length} model progresi beban (Linear, Double Progression, Wave, RPE).</p>
-      </a>
-      <a class="card card-link" href="/nutrition/">
-        <span class="mono-meta">FUEL &amp; RECOVERY</span>
-        <h3>Nutrition &amp; Meal Plans</h3>
-        <p class="desc">{guide.nutrition.tips.length} panduan nutrisi (Pre/Post-Workout, Hidrasi, Suplemen) serta {guide.nutrition.mealPlans.length} contoh meal plan lengkap rasio makro.</p>
-      </a>
-      <a class="card card-link" href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer">
-        <span class="mono-meta">PERSONAL ARCHIVE ↗</span>
-        <h3>UratNadi Log</h3>
-        <p class="desc">Catatan latihan pribadi (strength, running, swimming, mobility), grafik progres, 296 target fisik, dan riwayat body scan di subdomain log.uratnadi.id.</p>
+      <a class="card card-link" href="/guide/#habits">
+        <span class="mono-meta">PILAR 04 · KEBIASAAN</span>
+        <h3>Konsistensi Jangka Panjang</h3>
+        <p class="desc">Minimum Effective Dose untuk hari sibuk, desain lingkungan, dan contoh log latihan publik nyata di log.uratnadi.id.</p>
       </a>
     </div>
   </section>
@@ -157,7 +179,7 @@ const schema = {
     import { guideMuscleRegions, exercisesForMuscle, svgMuscleShapes } from '../lib/guide.js';
 
     async function initExplorer() {
-      const guide = await fetch('/data/guide.json').then((r) => r.json());
+      const { exercises } = await fetch('/data/exercises.json').then((r) => r.json());
       const svgNS = 'http://www.w3.org/2000/svg';
       const regionsEl = document.getElementById('un-regions')!;
       const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
@@ -166,7 +188,7 @@ const schema = {
       const statusEl = document.getElementById('un-status')!;
       const listEl = document.getElementById('un-ex-list')!;
 
-      const labels = Object.fromEntries(guideMuscleRegions.map(([id, label]) => [id, label]));
+      const labels = Object.fromEntries(guideMuscleRegions);
       const backOnly = new Set(['back', 'posterior']);
       const frontOnly = new Set(['chest', 'core', 'quads']);
       let activeMuscle = 'chest';
@@ -194,14 +216,14 @@ const schema = {
         });
         currentEl.textContent = labels[activeMuscle];
 
-        const matches = exercisesForMuscle(guide.exercises, activeMuscle);
-        statusEl.textContent = `${matches.length} gerakan melatih ${labels[activeMuscle]} — klik untuk detail eksekusi`;
+        const matches = exercisesForMuscle(exercises, activeMuscle);
+        statusEl.textContent = `${matches.length} gerakan melatih ${labels[activeMuscle]} — klik untuk panduan teknik & form cues`;
         listEl.replaceChildren();
         for (const ex of matches) {
           const li = document.createElement('li');
           li.className = 'muscle-ex-item';
           const a = document.createElement('a');
-          a.href = `/exercises/?q=${encodeURIComponent(ex.name)}`;
+          a.href = `/exercises/${ex.id}/`;
           a.textContent = ex.name;
           const meta = document.createElement('span');
           meta.className = 'mono-meta';

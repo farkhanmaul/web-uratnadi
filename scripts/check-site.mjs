@@ -29,7 +29,8 @@ const sitemapIndex = assertExists('sitemap-index.xml');
 const sitemap0 = assertExists('sitemap-0.xml');
 const securityTxt = assertExists('.well-known/security.txt');
 assertExists('_headers');
-assertExists('data/guide.json');
+assertExists('_redirects');
+assertExists('data/exercises.json');
 
 if (robotsTxt !== null) {
   if (!/^User-agent:\s*\*/m.test(robotsTxt)) errors.push('robots.txt: missing User-agent: *');

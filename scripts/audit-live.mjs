@@ -4,7 +4,7 @@ const errors = [];
 async function check(url, opts = {}) {
   const res = await fetch(url, {
     redirect: 'manual',
-    headers: { 'User-Agent': 'uratnadi-live-audit/1.0', Accept: 'text/html,*/*' },
+    headers: { 'User-Agent': 'uratnadi-live-audit/2.0', Accept: 'text/html,*/*' },
   });
   const loc = res.headers.get('location');
   const body = opts.readBody ? await res.text() : '';
@@ -29,12 +29,18 @@ for (const h of requiredHeaders) {
 }
 
 for (const p of [
+  '/tools/',
+  '/tools/tdee-protein/',
+  '/tools/one-rm/',
+  '/tools/running-pace/',
+  '/tools/body-metrics/',
+  '/tools/breathing/',
+  '/tools/sleep-recovery/',
   '/exercises/',
-  '/programs/',
-  '/patterns/',
-  '/principles/',
-  '/nutrition/',
-  '/data/guide.json',
+  '/exercises/bench-press/',
+  '/exercises/squat/',
+  '/guide/',
+  '/data/exercises.json',
   '/robots.txt',
   '/sitemap-index.xml',
   '/sitemap-0.xml',
@@ -57,9 +63,9 @@ if (httpApex.status !== 301 || httpApex.location !== `${ORIGIN}/`) {
   errors.push(`http://uratnadi.id/ expected 301 -> ${ORIGIN}/, got ${httpApex.status} -> ${httpApex.location}`);
 }
 
-const wwwHttps = await check('https://www.uratnadi.id/exercises/');
-if (wwwHttps.status !== 301 || wwwHttps.location !== `${ORIGIN}/exercises/`) {
-  errors.push(`https://www.uratnadi.id expected 301 -> ${ORIGIN}/exercises/, got ${wwwHttps.status} -> ${wwwHttps.location}`);
+const wwwHttps = await check('https://www.uratnadi.id/tools/tdee-protein/');
+if (wwwHttps.status !== 301 || wwwHttps.location !== `${ORIGIN}/tools/tdee-protein/`) {
+  errors.push(`https://www.uratnadi.id expected 301 -> ${ORIGIN}/tools/tdee-protein/, got ${wwwHttps.status} -> ${wwwHttps.location}`);
 }
 
 console.log('Live Site Audit Summary:', {

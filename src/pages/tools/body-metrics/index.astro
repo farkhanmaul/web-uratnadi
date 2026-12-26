@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Kalkulator WHtR, BMI, FFMI & Body Fat · UratNadi',
+  url: 'https://uratnadi.id/tools/body-metrics/',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Web',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+};
+---
+<BaseLayout
+  title="Kalkulator WHtR, Body Fat (US Navy), BMI & FFMI Gratis · UratNadi"
+  description="Ukur rasio lingkar pinggang terhadap tinggi badan (WHtR), estimasi persen lemak tubuh metode US Navy, massa otot bebas lemak, dan FFMI tanpa alat khusus."
+  path="/tools/body-metrics/"
+  activeNav="tools"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/tools/">Tools</a><span aria-hidden="true">/</span>
+    <span>Komposisi Tubuh</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Kalkulator WHtR, Body Fat &amp; FFMI</h1>
+      <p class="page-sub">
+        BMI saja sering menipu untuk orang yang berotot. Gabungkan <strong>WHtR (Waist-to-Height Ratio &lt; 0,50)</strong> dan estimasi <strong>Body Fat US Navy</strong> untuk gambaran komposisi tubuh yang lebih akurat.
+      </p>
+    </div>
+    <span class="meta-pill">Pilar Tubuh · Komposisi</span>
+  </header>
+
+  <section aria-labelledby="bm-heading">
+    <div class="section-head">
+      <h2 id="bm-heading">Input Pengukuran Meteran</h2>
+    </div>
+
+    <div class="calc-grid">
+      <div class="card form-stack" id="bm-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="bm-sex">Jenis Kelamin</label>
+            <select id="bm-sex">
+              <option value="male" selected>Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="bm-height">Tinggi Badan (cm)</label>
+            <input id="bm-height" type="number" min="120" max="230" value="172" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="bm-weight">Berat Badan (kg)</label>
+            <input id="bm-weight" type="number" min="30" max="220" step="0.1" value="75" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="bm-waist">Lingkar Pinggang (cm)</label>
+            <input id="bm-waist" type="number" min="45" max="180" step="0.5" value="84" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label class="field-label" for="bm-neck">Lingkar Leher (cm)</label>
+            <input id="bm-neck" type="number" min="24" max="60" step="0.5" value="38" />
+          </div>
+          <div class="field" id="bm-hip-wrap" hidden>
+            <label class="field-label" for="bm-hip">Lingkar Pinggul (cm)</label>
+            <input id="bm-hip" type="number" min="60" max="180" step="0.5" value="96" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-grid">
+          <div class="result-box is-highlight">
+            <span class="result-lbl">WHtR (Pinggang ÷ Tinggi)</span>
+            <strong class="result-val" id="out-whtr">0.49</strong>
+            <span class="result-sub" id="out-whtr-status">Ideal (&lt; 0.50)</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Estimasi Body Fat</span>
+            <strong class="result-val" id="out-bf">17.8%</strong>
+            <span class="result-sub">Metode US Navy (±3%)</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">Lean Body Mass</span>
+            <strong class="result-val" id="out-lbm">61.7 kg</strong>
+            <span class="result-sub">Massa bebas lemak</span>
+          </div>
+          <div class="result-box">
+            <span class="result-lbl">FFMI / BMI</span>
+            <strong class="result-val" id="out-ffmi">20.8 / 25.4</strong>
+            <span class="result-sub">Indeks massa otot / BMI</span>
+          </div>
+        </div>
+        <p class="note-text mt-sm">
+          Aturan praktis: jaga lingkar pinggang kurang dari setengah tinggi badan (WHtR &lt; 0,50) sebagai indikator sederhana risiko lemak viseral.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { calculateBodyMetrics } from '../../../lib/calculators.js';
+
+    const sexEl = document.getElementById('bm-sex') as HTMLSelectElement;
+    const hEl = document.getElementById('bm-height') as HTMLInputElement;
+    const wEl = document.getElementById('bm-weight') as HTMLInputElement;
+    const waistEl = document.getElementById('bm-waist') as HTMLInputElement;
+    const neckEl = document.getElementById('bm-neck') as HTMLInputElement;
+    const hipWrap = document.getElementById('bm-hip-wrap')!;
+    const hipEl = document.getElementById('bm-hip') as HTMLInputElement;
+
+    function update() {
+      const sex = sexEl.value as 'male' | 'female';
+      hipWrap.hidden = sex !== 'female';
+      const res = calculateBodyMetrics({
+        sex,
+        heightCm: Math.max(120, Number(hEl.value) || 170),
+        weightKg: Math.max(30, Number(wEl.value) || 70),
+        waistCm: Math.max(45, Number(waistEl.value) || 82),
+        neckCm: Math.max(24, Number(neckEl.value) || 37),
+        hipCm: Number(hipEl.value) || 0,
+      });
+      document.getElementById('out-whtr')!.textContent = String(res.whtr);
+      document.getElementById('out-whtr-status')!.textContent = res.whtrStatus;
+      document.getElementById('out-bf')!.textContent = res.bodyFat !== null ? `${res.bodyFat}%` : '—';
+      document.getElementById('out-lbm')!.textContent = res.leanMass !== null ? `${res.leanMass} kg` : '—';
+      document.getElementById('out-ffmi')!.textContent = `${res.ffmi ?? '—'} / ${res.bmi}`;
+    }
+
+    for (const el of [sexEl, hEl, wEl, waistEl, neckEl, hipEl]) {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    }
+    update();
+  </script>
+</BaseLayout>
