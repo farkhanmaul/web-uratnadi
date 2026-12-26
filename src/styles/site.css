@@ -373,11 +373,12 @@ th { font-family: var(--mono); font-size: var(--text-xs); font-weight: 600; colo
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-.btn:hover:not(:disabled) { border-color: var(--line-hover); background: var(--bg); }
+.btn:hover:not(:disabled) { border-color: var(--line-hover); background: var(--bg); color: var(--ink); }
 .btn-primary { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
 .btn-primary:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-ink); }
 .btn-sm { height: 30px; padding: 0 9px; font-size: var(--text-xs); }
 .btn[aria-pressed='true'] { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+.btn[aria-pressed='true']:hover:not(:disabled) { background: var(--btn-hover); color: var(--btn-ink); border-color: var(--btn-hover); }
 
 .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill {
