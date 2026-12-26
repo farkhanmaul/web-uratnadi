@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uratnadi.id/sitemap-index.xml

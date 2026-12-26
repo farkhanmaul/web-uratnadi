@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import guide from '../../data/fitness-guide.json';
+import { difficultyTone } from '../../lib/guide.js';
+
+const categories = [...new Set(guide.exercises.map((e) => e.category))].sort();
+---
+<BaseLayout
+  title="Exercise Library — Panduan Gerakan & Form Cues · UratNadi"
+  description="Daftar 25 gerakan latihan fundamental dengan penamaan Inggris standar, instruksi langkah demi langkah, form cues, kesalahan umum, dan progresi."
+  path="/exercises/"
+  activeNav="exercises"
+>
+  <header class="page-head">
+    <div>
+      <h1>Exercise Library</h1>
+      <p class="page-sub">
+        Nama gerakan menggunakan standar Inggris agar universal dan akurat. Klik kartu gerakan untuk membuka langkah eksekusi, form cues, kesalahan umum, dan progresi.
+      </p>
+    </div>
+    <span class="meta-pill">{guide.exercises.length} exercises</span>
+  </header>
+
+  <section aria-labelledby="ex-filter-heading">
+    <div class="section-head">
+      <h2 id="ex-filter-heading">Filter &amp; Pencarian</h2>
+      <span class="mono-meta" id="ex-status" role="status">{guide.exercises.length} dari {guide.exercises.length} gerakan</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="field field-grow">
+        <label class="field-label" for="ex-search">Cari gerakan, otot, atau alat</label>
+        <input id="ex-search" type="search" placeholder="e.g. Back Squat, Deadlift, Pull-Up, Barbell" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="ex-cat">Kategori</label>
+        <select id="ex-cat">
+          <option value="">Semua kategori</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="ex-diff">Tingkat</label>
+        <select id="ex-diff">
+          <option value="">Semua tingkat</option>
+          <option value="Pemula">Pemula</option>
+          <option value="Menengah">Menengah</option>
+          <option value="Lanjutan">Lanjutan</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3" id="ex-grid">
+      {guide.exercises.map((ex) => {
+        const hay = [
+          ex.name,
+          ex.category,
+          ex.description,
+          ...(ex.primaryMuscles || []),
+          ...(ex.secondaryMuscles || []),
+          ...(ex.equipment || []),
+          ...(ex.variations || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <button
+            type="button"
+            class="card card-btn"
+            data-ex-id={ex.id}
+            data-cat={ex.category}
+            data-diff={ex.difficulty}
+            data-hay={hay}
+          >
+            <span class="card-top">
+              <span class="card-title-txt">{ex.name}</span>
+              <span class={`pill ${difficultyTone(ex.difficulty)}`}>{ex.difficulty}</span>
+            </span>
+            <span class="desc">{ex.description}</span>
+            <span class="pill-row">
+              <span class="pill pill-accent">{ex.category}</span>
+              {(ex.primaryMuscles || []).slice(0, 3).map((m) => (
+                <span class="pill">{m}</span>
+              ))}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+
+    <p id="ex-empty" class="card empty-box" hidden>
+      Tidak ada gerakan yang cocok dengan filter saat ini.
+    </p>
+  </section>
+
+  <dialog id="ex-dialog" aria-labelledby="ex-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="mono-meta mb-xs" id="ex-dialog-kicker"></p>
+        <h3 id="ex-dialog-title">Exercise</h3>
+      </div>
+      <form method="dialog"><button type="submit" class="btn btn-sm">Tutup</button></form>
+    </div>
+    <div id="ex-dialog-body"></div>
+  </dialog>
+
+  <script>
+    const searchEl = document.getElementById('ex-search') as HTMLInputElement;
+    const catEl = document.getElementById('ex-cat') as HTMLSelectElement;
+    const diffEl = document.getElementById('ex-diff') as HTMLSelectElement;
+    const statusEl = document.getElementById('ex-status')!;
+    const emptyEl = document.getElementById('ex-empty')!;
+    const cards = [...document.querySelectorAll<HTMLButtonElement>('#ex-grid > button')];
+    const dialog = document.getElementById('ex-dialog') as HTMLDialogElement;
+    const dialogKicker = document.getElementById('ex-dialog-kicker')!;
+    const dialogTitle = document.getElementById('ex-dialog-title')!;
+    const dialogBody = document.getElementById('ex-dialog-body')!;
+
+    let guideData: any = null;
+    async function loadGuide() {
+      if (!guideData) guideData = await fetch('/data/guide.json').then((r) => r.json());
+      return guideData;
+    }
+
+    function openDetail(ex: any) {
+      dialogKicker.textContent = `${ex.category} · ${ex.difficulty}`;
+      dialogTitle.textContent = ex.name;
+      dialogBody.replaceChildren();
+
+      if (ex.description) {
+        const p = document.createElement('p');
+        p.className = 'desc';
+        p.textContent = ex.description;
+        dialogBody.append(p);
+      }
+
+      const tags = document.createElement('div');
+      tags.className = 'pill-row';
+      tags.style.marginTop = '10px';
+      const addPill = (txt: string, cls = 'pill') => {
+        const s = document.createElement('span');
+        s.className = cls;
+        s.textContent = txt;
+        tags.append(s);
+      };
+      for (const m of ex.primaryMuscles || []) addPill(m, 'pill pill-accent');
+      for (const m of ex.secondaryMuscles || []) addPill(m);
+      for (const eq of ex.equipment || []) addPill(eq, 'pill pill-warn');
+      if (tags.childElementCount) dialogBody.append(tags);
+
+      const addSection = (title: string, content: HTMLElement) => {
+        const sec = document.createElement('div');
+        sec.className = 'dialog-section';
+        const h4 = document.createElement('h4');
+        h4.textContent = title;
+        sec.append(h4, content);
+        dialogBody.append(sec);
+      };
+
+      const makeList = (items: string[], ordered = false) => {
+        const list = document.createElement(ordered ? 'ol' : 'ul');
+        list.className = 'clean-list';
+        for (const it of items) {
+          const li = document.createElement('li');
+          li.textContent = it;
+          list.append(li);
+        }
+        return list;
+      };
+
+      if (ex.instructions?.length) addSection('Langkah Eksekusi', makeList(ex.instructions, true));
+      if (ex.tips?.length) addSection('Tips Kunci', makeList(ex.tips));
+
+      if (ex.formTips?.length) {
+        const wrap = document.createElement('div');
+        for (const tip of ex.formTips) {
+          const item = document.createElement('div');
+          item.className = 'cue-item';
+          const st = document.createElement('strong');
+          st.textContent = `${tip.type === 'common-mistake' ? 'Hindari: ' : 'Cue: '}${tip.title}`;
+          const sp = document.createElement('span');
+          sp.textContent = tip.description;
+          item.append(st, sp);
+          wrap.append(item);
+        }
+        addSection('Form Cues & Kesalahan Umum', wrap);
+      }
+
+      if (ex.variations?.length) {
+        const row = document.createElement('div');
+        row.className = 'pill-row';
+        for (const v of ex.variations) {
+          const s = document.createElement('span');
+          s.className = 'pill';
+          s.textContent = v;
+          row.append(s);
+        }
+        addSection('Variasi', row);
+      }
+
+      if (ex.progressions?.length) {
+        const wrap = document.createElement('div');
+        for (const pr of ex.progressions) {
+          const item = document.createElement('div');
+          item.className = 'cue-item';
+          const st = document.createElement('strong');
+          st.textContent = `${pr.name} (${pr.difficulty})`;
+          const sp = document.createElement('span');
+          sp.textContent = pr.description;
+          item.append(st, sp);
+          wrap.append(item);
+        }
+        addSection('Progresi', wrap);
+      }
+
+      dialog.showModal();
+    }
+
+    document.getElementById('ex-grid')?.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-ex-id]');
+      if (!btn) return;
+      const data = await loadGuide();
+      const ex = data.exercises.find((item: any) => item.id === btn.dataset.exId);
+      if (ex) openDetail(ex);
+    });
+
+    function applyFilter() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+      const diff = diffEl.value;
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (!cat || c.dataset.cat === cat) && (!diff || c.dataset.diff === diff) && (!q || (c.dataset.hay || '').includes(q));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      statusEl.textContent = `${shown} dari ${cards.length} gerakan`;
+      emptyEl.hidden = shown > 0;
+    }
+
+    // Support deep-link query param from Muscle Explorer: /exercises/?q=Back+Squat
+    const initQ = new URLSearchParams(location.search).get('q');
+    if (initQ) {
+      searchEl.value = initQ;
+      applyFilter();
+    }
+
+    searchEl.addEventListener('input', applyFilter);
+    catEl.addEventListener('change', applyFilter);
+    diffEl.addEventListener('change', applyFilter);
+  </script>
+</BaseLayout>

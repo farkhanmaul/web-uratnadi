@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import guide from '../../data/fitness-guide.json';
+import { NUTRITION_LABELS } from '../../lib/guide.js';
+
+const categories = [...new Set(guide.nutrition.tips.map((t) => t.category))];
+---
+<BaseLayout
+  title="Nutrition & Meal Plans — Panduan Nutrisi Latihan · UratNadi"
+  description="Tips nutrisi pre-workout, post-workout, hidrasi, dan suplemen dasar serta contoh rencana makan lengkap rasio makronutrien."
+  path="/nutrition/"
+  activeNav="nutrition"
+>
+  <header class="page-head">
+    <div>
+      <h1>Nutrition &amp; Meal Plans</h1>
+      <p class="page-sub">
+        Strategi bahan bakar dan pemulihan untuk mendukung performa latihan kekuatan maupun daya tahan, lengkap dengan distribusi makronutrien.
+      </p>
+    </div>
+    <span class="meta-pill">{guide.nutrition.tips.length} tips · {guide.nutrition.mealPlans.length} meal plans</span>
+  </header>
+
+  <section aria-labelledby="tips-heading">
+    <div class="section-head">
+      <h2 id="tips-heading">01 / Tips Nutrisi</h2>
+      <span class="mono-meta" id="nut-status" role="status">{guide.nutrition.tips.length} tips</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="field field-grow">
+        <label class="field-label" for="nut-search">Cari topik nutrisi atau meal plan</label>
+        <input id="nut-search" type="search" placeholder="e.g. protein, kreatin, hidrasi, bulking" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="nut-cat">Kategori</label>
+        <select id="nut-cat">
+          <option value="">Semua kategori</option>
+          {categories.map((c) => <option value={c}>{NUTRITION_LABELS[c] || c}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-3" id="tips-grid">
+      {guide.nutrition.tips.map((t) => {
+        const hay = `${t.title} ${t.description} ${t.category} ${t.timing || ''}`.toLowerCase();
+        return (
+          <article class="card" data-cat={t.category} data-hay={hay}>
+            <div class="card-top">
+              <h3>{t.title}</h3>
+              <span class="pill pill-accent">{NUTRITION_LABELS[t.category] || t.category}</span>
+            </div>
+            <p class="desc mt-xs">{t.description}</p>
+            {t.timing && <p class="note-text">Waktu: {t.timing}</p>}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section aria-labelledby="plans-heading">
+    <div class="section-head">
+      <h2 id="plans-heading">02 / Contoh Rencana Makan</h2>
+      <span class="mono-meta">{guide.nutrition.mealPlans.length} paket</span>
+    </div>
+
+    <div class="grid-2" id="plans-grid">
+      {guide.nutrition.mealPlans.map((plan) => {
+        const hay = `${plan.name} ${plan.description} ${plan.type}`.toLowerCase();
+        return (
+          <article class="card" data-hay={hay}>
+            <div class="card-top">
+              <h3>{plan.name}</h3>
+              <span class="pill pill-ok">{plan.calories} kkal</span>
+            </div>
+            <p class="desc mt-xs">{plan.description}</p>
+            <div class="pill-row mt-sm">
+              <span class="pill pill-accent">Protein {plan.macros.protein}%</span>
+              <span class="pill pill-ok">Carbs {plan.macros.carbs}%</span>
+              <span class="pill pill-warn">Fats {plan.macros.fats}%</span>
+            </div>
+            <svg class="macro-svg" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="macro-p" x="0" y="0" width={plan.macros.protein} height="8" />
+              <rect class="macro-c" x={plan.macros.protein} y="0" width={plan.macros.carbs} height="8" />
+              <rect class="macro-f" x={plan.macros.protein + plan.macros.carbs} y="0" width={plan.macros.fats} height="8" />
+            </svg>
+
+            <details class="disclosure">
+              <summary>Lihat daftar makan ({plan.meals.length} waktu makan)</summary>
+              <div class="disclosure-body">
+                {plan.meals.map((meal) => (
+                  <div class="workout-box">
+                    <div class="workout-head">
+                      <strong>{meal.name} ({meal.time})</strong>
+                      <span class="pill pill-ok">{meal.calories} kkal</span>
+                    </div>
+                    <ul class="clean-list">
+                      {meal.foods.map((f) => <li>{f}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <script>
+    const searchEl = document.getElementById('nut-search') as HTMLInputElement;
+    const catEl = document.getElementById('nut-cat') as HTMLSelectElement;
+    const statusEl = document.getElementById('nut-status')!;
+    const tCards = [...document.querySelectorAll<HTMLElement>('#tips-grid > article')];
+    const pCards = [...document.querySelectorAll<HTMLElement>('#plans-grid > article')];
+
+    function filter() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+      let shown = 0;
+      for (const c of tCards) {
+        const ok = (!cat || c.dataset.cat === cat) && (!q || (c.dataset.hay || '').includes(q));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const c of pCards) {
+        c.hidden = Boolean(q && !(c.dataset.hay || '').includes(q));
+      }
+      statusEl.textContent = `${shown} tips`;
+    }
+
+    searchEl.addEventListener('input', filter);
+    catEl.addEventListener('change', filter);
+  </script>
+</BaseLayout>

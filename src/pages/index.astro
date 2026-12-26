@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import guide from '../data/fitness-guide.json';
+import {
+  guideMuscleRegions,
+  exercisesForMuscle,
+  svgBodySilhouette,
+  svgMuscleShapes,
+} from '../lib/guide.js';
+
+const initialMuscle = 'chest';
+const initialMatches = exercisesForMuscle(guide.exercises, initialMuscle);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'UratNadi',
+  url: 'https://uratnadi.id/',
+  description: 'Fitness knowledge base, interactive SVG muscle explorer, English exercise library, CrossFit & Hyrox programs, movement patterns, training principles, and nutrition guide.',
+};
+---
+<BaseLayout
+  title="UratNadi — Fitness Knowledge Base & Interactive Training Guide"
+  description="Panduan referensi latihan lengkap: peta otot SVG interaktif, 25 gerakan standar Inggris, program CrossFit & Hyrox, pola gerak fundamental, prinsip latihan, dan nutrisi."
+  path="/"
+  activeNav="home"
+  schema={schema}
+>
+  <header class="page-head">
+    <div>
+      <h1>UratNadi</h1>
+      <p class="page-sub">
+        Referensi ilmu latihan, peta otot interaktif, library gerakan (English naming), program CrossFit &amp; Hyrox, pola gerak fundamental, prinsip progresi beban, dan panduan nutrisi.
+      </p>
+    </div>
+    <span class="meta-pill">Public Fitness Hub · uratnadi.id</span>
+  </header>
+
+  <section aria-label="Ringkasan koleksi referensi">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-label">Exercises</span>
+        <strong class="kpi-value">{guide.exercises.length}</strong>
+        <span class="kpi-sub">Form cues &amp; progressions</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Programs</span>
+        <strong class="kpi-value">{guide.programs.length}</strong>
+        <span class="kpi-sub">CrossFit, Hyrox, Strength</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Theory</span>
+        <strong class="kpi-value">{guide.movementPatterns.length + guide.trainingPrinciples.length}</strong>
+        <span class="kpi-sub">{guide.movementPatterns.length} patterns · {guide.trainingPrinciples.length} principles</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Nutrition</span>
+        <strong class="kpi-value">{guide.nutrition.tips.length}</strong>
+        <span class="kpi-sub">Tips · {guide.nutrition.mealPlans.length} meal plans</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="muscle-explorer" aria-labelledby="explorer-heading">
+    <div class="section-head">
+      <h2 id="explorer-heading">01 / Interactive SVG Muscle Explorer</h2>
+      <div class="row-gap-sm" role="group" aria-label="Tampilan tubuh">
+        <button type="button" class="btn btn-sm" data-view="front" aria-pressed="true">Front</button>
+        <button type="button" class="btn btn-sm" data-view="back" aria-pressed="false">Back</button>
+      </div>
+    </div>
+
+    <div class="card anatomy-grid">
+      <div class="anatomy-stage">
+        <svg id="un-svg" class="anatomy-svg" viewBox="33 5 134 280" role="img" aria-label="Interactive muscle explorer">
+          <path class="anatomy-sil" d={svgBodySilhouette} />
+          <g id="un-regions">
+            {[...svgMuscleShapes.shared, ...svgMuscleShapes.front].map(([group, d]) => (
+              <path
+                class="anatomy-region"
+                d={d}
+                data-region={group}
+                data-active={group === initialMuscle ? 'true' : 'false'}
+              />
+            ))}
+          </g>
+        </svg>
+        <span class="meta-pill" id="un-current">Chest</span>
+      </div>
+
+      <div>
+        <div class="chip-group" id="un-groups" role="group" aria-label="Pilih kelompok otot">
+          {guideMuscleRegions.map(([id, label]) => (
+            <button type="button" class="btn btn-sm" data-group={id} aria-pressed={id === initialMuscle ? 'true' : 'false'}>
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <p class="mono-meta m-0" id="un-status" role="status">
+          {initialMatches.length} gerakan melatih Chest — klik gerakan untuk melihat detail eksekusi
+        </p>
+
+        <ul class="muscle-ex-list" id="un-ex-list">
+          {initialMatches.map((ex) => (
+            <li class="muscle-ex-item">
+              <a href={`/exercises/?q=${encodeURIComponent(ex.name)}`}>{ex.name}</a>
+              <span class="mono-meta">{ex.category} · {ex.difficulty}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sections-heading">
+    <div class="section-head">
+      <h2 id="sections-heading">02 / Jelajahi Referensi</h2>
+      <span class="mono-meta">5 modul utama</span>
+    </div>
+
+    <div class="grid-3">
+      <a class="card card-link" href="/exercises/">
+        <span class="mono-meta">LIBRARY</span>
+        <h3>Exercise Library</h3>
+        <p class="desc">{guide.exercises.length} gerakan standar Inggris lengkap dengan langkah eksekusi, form cues, kesalahan umum, variasi, dan progresi.</p>
+      </a>
+      <a class="card card-link" href="/programs/">
+        <span class="mono-meta">STRUCTURED PLANS</span>
+        <h3>Training Programs</h3>
+        <p class="desc">{guide.programs.length} program terstruktur: CrossFit (Murph, Fran, Cindy), Hyrox 8-Week, Navy SEAL PST, StrongLifts 5x5, Couch to 5K, dan Upper/Lower.</p>
+      </a>
+      <a class="card card-link" href="/patterns/">
+        <span class="mono-meta">BIOMECHANICS</span>
+        <h3>Movement Patterns</h3>
+        <p class="desc">{guide.movementPatterns.length} pola gerak fundamental (Squat, Hip Hinge, Push, Pull, Carry, Rotation) beserta progresi Pemula hingga Lanjutan.</p>
+      </a>
+      <a class="card card-link" href="/principles/">
+        <span class="mono-meta">TRAINING THEORY</span>
+        <h3>Principles &amp; Progression</h3>
+        <p class="desc">{guide.trainingPrinciples.length} prinsip dasar latihan dan {guide.progressionRules.length} model progresi beban (Linear, Double Progression, Wave, RPE).</p>
+      </a>
+      <a class="card card-link" href="/nutrition/">
+        <span class="mono-meta">FUEL &amp; RECOVERY</span>
+        <h3>Nutrition &amp; Meal Plans</h3>
+        <p class="desc">{guide.nutrition.tips.length} panduan nutrisi (Pre/Post-Workout, Hidrasi, Suplemen) serta {guide.nutrition.mealPlans.length} contoh meal plan lengkap rasio makro.</p>
+      </a>
+      <a class="card card-link" href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer">
+        <span class="mono-meta">PERSONAL ARCHIVE ↗</span>
+        <h3>UratNadi Log</h3>
+        <p class="desc">Catatan latihan pribadi (strength, running, swimming, mobility), grafik progres, 296 target fisik, dan riwayat body scan di subdomain log.uratnadi.id.</p>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    import { guideMuscleRegions, exercisesForMuscle, svgMuscleShapes } from '../lib/guide.js';
+
+    async function initExplorer() {
+      const guide = await fetch('/data/guide.json').then((r) => r.json());
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const regionsEl = document.getElementById('un-regions')!;
+      const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
+      const groupBtns = [...document.querySelectorAll<HTMLButtonElement>('#un-groups [data-group]')];
+      const currentEl = document.getElementById('un-current')!;
+      const statusEl = document.getElementById('un-status')!;
+      const listEl = document.getElementById('un-ex-list')!;
+
+      const labels = Object.fromEntries(guideMuscleRegions.map(([id, label]) => [id, label]));
+      const backOnly = new Set(['back', 'posterior']);
+      const frontOnly = new Set(['chest', 'core', 'quads']);
+      let activeMuscle = 'chest';
+      let view: 'front' | 'back' = 'front';
+
+      function drawRegions() {
+        const shapes = [...svgMuscleShapes.shared, ...svgMuscleShapes[view]];
+        regionsEl.replaceChildren();
+        for (const [group, d] of shapes) {
+          const p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('class', 'anatomy-region');
+          p.setAttribute('d', d);
+          p.dataset.region = group;
+          p.dataset.active = String(group === activeMuscle);
+          p.addEventListener('click', () => choose(group, true));
+          regionsEl.append(p);
+        }
+      }
+
+      function render() {
+        viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+        groupBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.group === activeMuscle)));
+        regionsEl.querySelectorAll<SVGPathElement>('[data-region]').forEach((p) => {
+          p.dataset.active = String(p.dataset.region === activeMuscle);
+        });
+        currentEl.textContent = labels[activeMuscle];
+
+        const matches = exercisesForMuscle(guide.exercises, activeMuscle);
+        statusEl.textContent = `${matches.length} gerakan melatih ${labels[activeMuscle]} — klik untuk detail eksekusi`;
+        listEl.replaceChildren();
+        for (const ex of matches) {
+          const li = document.createElement('li');
+          li.className = 'muscle-ex-item';
+          const a = document.createElement('a');
+          a.href = `/exercises/?q=${encodeURIComponent(ex.name)}`;
+          a.textContent = ex.name;
+          const meta = document.createElement('span');
+          meta.className = 'mono-meta';
+          meta.textContent = `${ex.category} · ${ex.difficulty}`;
+          li.append(a, meta);
+          listEl.append(li);
+        }
+      }
+
+      function choose(group: string, autoView: boolean) {
+        if (!labels[group]) return;
+        activeMuscle = group;
+        const nextView = autoView && backOnly.has(group) ? 'back' : autoView && frontOnly.has(group) ? 'front' : view;
+        if (nextView !== view) {
+          view = nextView;
+          drawRegions();
+        }
+        render();
+      }
+
+      viewBtns.forEach((b) =>
+        b.addEventListener('click', () => {
+          view = b.dataset.view as 'front' | 'back';
+          if (view === 'back' && frontOnly.has(activeMuscle)) activeMuscle = 'back';
+          if (view === 'front' && backOnly.has(activeMuscle)) activeMuscle = 'chest';
+          drawRegions();
+          render();
+        })
+      );
+      groupBtns.forEach((b) => b.addEventListener('click', () => choose(b.dataset.group!, true)));
+
+      drawRegions();
+      render();
+    }
+
+    initExplorer().catch(console.error);
+  </script>
+</BaseLayout>

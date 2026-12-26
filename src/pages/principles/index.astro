@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import guide from '../../data/fitness-guide.json';
+
+const categories = [...new Set(guide.trainingPrinciples.map((p) => p.category))].sort();
+---
+<BaseLayout
+  title="Training Principles & Progression Models · UratNadi"
+  description="Pelajari 8 prinsip latihan berbasis sains (Progressive Overload, Specificity, Recovery, Periodization) serta 6 model progresi beban."
+  path="/principles/"
+  activeNav="principles"
+>
+  <header class="page-head">
+    <div>
+      <h1>Principles &amp; Progression</h1>
+      <p class="page-sub">
+        Teori inti perencanaan latihan jangka panjang: prinsip adaptasi fisiologis dan model progresi beban agar performa terus naik tanpa plateau.
+      </p>
+    </div>
+    <span class="meta-pill">{guide.trainingPrinciples.length} principles · {guide.progressionRules.length} models</span>
+  </header>
+
+  <section aria-labelledby="prin-heading">
+    <div class="section-head">
+      <h2 id="prin-heading">01 / Prinsip Latihan</h2>
+      <span class="mono-meta" id="prin-status" role="status">{guide.trainingPrinciples.length} prinsip</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="field field-grow">
+        <label class="field-label" for="prin-search">Cari prinsip atau model progresi</label>
+        <input id="prin-search" type="search" placeholder="e.g. Overload, Deload, Double Progression, RPE" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="prin-cat">Kategori</label>
+        <select id="prin-cat">
+          <option value="">Semua kategori</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2" id="prin-grid">
+      {guide.trainingPrinciples.map((p) => {
+        const hay = [p.name, p.category, p.description, ...(p.keyPoints || []), ...(p.application || [])]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <article class="card" data-cat={p.category} data-hay={hay}>
+            <div class="card-top">
+              <h3>{p.name}</h3>
+              <span class="pill pill-accent">{p.category}</span>
+            </div>
+            <p class="desc mt-xs">{p.description}</p>
+            <ul class="clean-list">
+              {(p.keyPoints || []).map((kp) => <li>{kp}</li>)}
+            </ul>
+
+            <details class="disclosure">
+              <summary>Penerapan, contoh &amp; kesalahan umum</summary>
+              <div class="disclosure-body">
+                <div>
+                  <strong class="sub-lbl">Penerapan</strong>
+                  <ul class="clean-list">{(p.application || []).map((a) => <li>{a}</li>)}</ul>
+                </div>
+                <div>
+                  <strong class="sub-lbl">Contoh</strong>
+                  <ul class="clean-list">{(p.examples || []).map((ex) => <li>{ex}</li>)}</ul>
+                </div>
+                <div>
+                  <strong class="sub-lbl">Hindari</strong>
+                  <ul class="clean-list">{(p.commonMistakes || []).map((cm) => <li>{cm}</li>)}</ul>
+                </div>
+              </div>
+            </details>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section aria-labelledby="rules-heading">
+    <div class="section-head">
+      <h2 id="rules-heading">02 / Model Progresi Beban</h2>
+      <span class="mono-meta">{guide.progressionRules.length} model</span>
+    </div>
+
+    <div class="grid-3" id="rules-grid">
+      {guide.progressionRules.map((r) => {
+        const params = r.parameters
+          ? Object.entries(r.parameters)
+              .map(([k, v]) => `${k}: ${v}`)
+              .join(' · ')
+          : '';
+        const hay = `${r.name} ${r.description} ${r.type} ${params}`.toLowerCase();
+        return (
+          <article class="card" data-hay={hay}>
+            <div class="card-top">
+              <h3>{r.name}</h3>
+              <span class="pill pill-ok">{r.type}</span>
+            </div>
+            <p class="desc mt-xs">{r.description}</p>
+            {params && <p class="note-text">{params}</p>}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <script>
+    const searchEl = document.getElementById('prin-search') as HTMLInputElement;
+    const catEl = document.getElementById('prin-cat') as HTMLSelectElement;
+    const statusEl = document.getElementById('prin-status')!;
+    const pCards = [...document.querySelectorAll<HTMLElement>('#prin-grid > article')];
+    const rCards = [...document.querySelectorAll<HTMLElement>('#rules-grid > article')];
+
+    function filter() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+      let pShown = 0;
+      for (const c of pCards) {
+        const ok = (!cat || c.dataset.cat === cat) && (!q || (c.dataset.hay || '').includes(q));
+        c.hidden = !ok;
+        if (ok) pShown++;
+      }
+      for (const c of rCards) {
+        c.hidden = Boolean(q && !(c.dataset.hay || '').includes(q));
+      }
+      statusEl.textContent = `${pShown} prinsip`;
+    }
+
+    searchEl.addEventListener('input', filter);
+    catEl.addEventListener('change', filter);
+  </script>
+</BaseLayout>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import guide from '../../data/fitness-guide.json';
+import { difficultyTone, formatWorkoutExercise } from '../../lib/guide.js';
+
+const categories = [...new Set(guide.programs.map((p) => p.category))].sort();
+---
+<BaseLayout
+  title="Training Programs — CrossFit, Hyrox, Militer & Strength · UratNadi"
+  description="Kumpulan program latihan terstruktur: CrossFit (Murph, Fran, Cindy), Hyrox 8 Minggu, Navy SEAL PST, APFT Militer, StrongLifts 5x5, Couch to 5K, dan Upper/Lower 4-Day."
+  path="/programs/"
+  activeNav="programs"
+>
+  <header class="page-head">
+    <div>
+      <h1>Training Programs</h1>
+      <p class="page-sub">
+        Program latihan terstruktur untuk kekuatan, daya tahan, kompetisi hibrida (CrossFit &amp; Hyrox), serta kesiapan fisik taktis.
+      </p>
+    </div>
+    <span class="meta-pill">{guide.programs.length} programs</span>
+  </header>
+
+  <section aria-labelledby="prog-heading">
+    <div class="section-head">
+      <h2 id="prog-heading">Daftar Program</h2>
+      <span class="mono-meta" id="prog-status" role="status">{guide.programs.length} dari {guide.programs.length} program</span>
+    </div>
+
+    <div class="controls-bar">
+      <div class="field field-grow">
+        <label class="field-label" for="prog-search">Cari program atau gerakan</label>
+        <input id="prog-search" type="search" placeholder="e.g. Murph, Hyrox, 5x5, Upper" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="prog-cat">Kategori</label>
+        <select id="prog-cat">
+          <option value="">Semua kategori</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="prog-diff">Tingkat</label>
+        <select id="prog-diff">
+          <option value="">Semua tingkat</option>
+          <option value="Pemula">Pemula</option>
+          <option value="Menengah">Menengah</option>
+          <option value="Lanjutan">Lanjutan</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2" id="prog-grid">
+      {guide.programs.map((prog) => {
+        const hay = [
+          prog.name,
+          prog.category,
+          prog.description,
+          ...(prog.objectives || []),
+          ...(prog.equipment || []),
+          ...(prog.workouts || []).flatMap((w) => [w.name, w.type, ...(w.exercises || []).map((e) => e.name)]),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <article class="card" data-cat={prog.category} data-diff={prog.difficulty} data-hay={hay}>
+            <div class="card-top">
+              <h3>{prog.name}</h3>
+              <span class={`pill ${difficultyTone(prog.difficulty)}`}>{prog.difficulty}</span>
+            </div>
+            <div class="pill-row my-sm">
+              <span class="pill pill-accent">{prog.category}</span>
+              <span class="pill">{prog.duration}</span>
+              {(prog.equipment || []).slice(0, 3).map((eq) => (
+                <span class="pill pill-warn">{eq}</span>
+              ))}
+            </div>
+            <p class="desc">{prog.description}</p>
+            {prog.objectives?.length > 0 && (
+              <ul class="clean-list">
+                {prog.objectives.map((obj) => <li>{obj}</li>)}
+              </ul>
+            )}
+
+            <details class="disclosure">
+              <summary>Lihat jadwal latihan ({prog.workouts.length} sesi)</summary>
+              <div class="disclosure-body">
+                {prog.workouts.map((w) => (
+                  <div class="workout-box">
+                    <div class="workout-head">
+                      <strong>Hari {w.day}: {w.name}</strong>
+                      <span class="pill pill-accent">{w.type}</span>
+                    </div>
+                    <ul class="clean-list">
+                      {(w.exercises || []).map((ex) => (
+                        <li>{formatWorkoutExercise(ex)}</li>
+                      ))}
+                    </ul>
+                    {'notes' in w && w.notes && <p class="note-text">{w.notes}</p>}
+                  </div>
+                ))}
+              </div>
+            </details>
+
+            {prog.notes && <p class="note-text">{prog.notes}</p>}
+          </article>
+        );
+      })}
+    </div>
+
+    <p id="prog-empty" class="card empty-box" hidden>
+      Tidak ada program yang cocok dengan filter saat ini.
+    </p>
+  </section>
+
+  <script>
+    const searchEl = document.getElementById('prog-search') as HTMLInputElement;
+    const catEl = document.getElementById('prog-cat') as HTMLSelectElement;
+    const diffEl = document.getElementById('prog-diff') as HTMLSelectElement;
+    const statusEl = document.getElementById('prog-status')!;
+    const emptyEl = document.getElementById('prog-empty')!;
+    const cards = [...document.querySelectorAll<HTMLElement>('#prog-grid > article')];
+
+    function filter() {
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+      const diff = diffEl.value;
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (!cat || c.dataset.cat === cat) && (!diff || c.dataset.diff === diff) && (!q || (c.dataset.hay || '').includes(q));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      statusEl.textContent = `${shown} dari ${cards.length} program`;
+      emptyEl.hidden = shown > 0;
+    }
+
+    searchEl.addEventListener('input', filter);
+    catEl.addEventListener('change', filter);
+    diffEl.addEventListener('change', filter);
+  </script>
+</BaseLayout>

@@ -1,0 +1,3505 @@
+{
+  "version": 1,
+  "source": "Merged from farkhanmaul/fitness",
+  "categories": [
+    {
+      "id": "hybrid",
+      "name": "Hybrid Training",
+      "description": "Latihan kombinasi yang menggabungkan berbagai elemen fitness",
+      "color": "bg-purple-500",
+      "icon": "⚡",
+      "subcategories": [
+        "Functional Movement",
+        "CrossTraining",
+        "Circuit Training",
+        "HIIT Kombinasi"
+      ]
+    },
+    {
+      "id": "navy",
+      "name": "Naval Training",
+      "description": "Program latihan militer dan angkatan laut untuk ketahanan dan kekuatan",
+      "color": "bg-blue-600",
+      "icon": "⚓",
+      "subcategories": [
+        "Navy SEAL Workout",
+        "Boot Camp",
+        "Military PT",
+        "Tactical Fitness"
+      ]
+    },
+    {
+      "id": "martial-arts",
+      "name": "Martial Arts",
+      "description": "Latihan seni bela diri untuk kekuatan, kelincahan, dan teknik",
+      "color": "bg-red-600",
+      "icon": "🥋",
+      "subcategories": [
+        "Boxing Training",
+        "Muay Thai",
+        "Karate Conditioning",
+        "MMA Training"
+      ]
+    },
+    {
+      "id": "strength",
+      "name": "Strength Training",
+      "description": "Program latihan fokus pada peningkatan kekuatan otot",
+      "color": "bg-orange-600",
+      "icon": "💪",
+      "subcategories": [
+        "Powerlifting",
+        "Olympic Lifting",
+        "Bodybuilding",
+        "Functional Strength"
+      ]
+    },
+    {
+      "id": "endurance",
+      "name": "Endurance Training",
+      "description": "Latihan untuk meningkatkan daya tahan kardiovaskular dan otot",
+      "color": "bg-green-600",
+      "icon": "🏃",
+      "subcategories": [
+        "Running Programs",
+        "Cycling Training",
+        "Swimming Workouts",
+        "Cardio Conditioning"
+      ]
+    },
+    {
+      "id": "flexibility",
+      "name": "Flexibility & Mobility",
+      "description": "Program untuk meningkatkan fleksibilitas dan mobilitas tubuh",
+      "color": "bg-pink-500",
+      "icon": "🧘",
+      "subcategories": [
+        "Yoga Flows",
+        "Stretching Routines",
+        "Mobility Work",
+        "Recovery Sessions"
+      ]
+    },
+    {
+      "id": "sports-specific",
+      "name": "Sport Specific",
+      "description": "Latihan khusus untuk performa olahraga tertentu",
+      "color": "bg-indigo-600",
+      "icon": "⚽",
+      "subcategories": [
+        "Football Training",
+        "Basketball Drills",
+        "Tennis Conditioning",
+        "Swimming Technique"
+      ]
+    },
+    {
+      "id": "rehabilitation",
+      "name": "Rehabilitation",
+      "description": "Program pemulihan dan pencegahan cedera",
+      "color": "bg-teal-600",
+      "icon": "🏥",
+      "subcategories": [
+        "Injury Prevention",
+        "Post-Injury Recovery",
+        "Corrective Exercise",
+        "Physical Therapy"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "category": "Tubuh Bagian Atas - Dorong",
+      "description": "Latihan dasar dengan berat badan yang memperkuat dada, bahu, dan trisep.",
+      "primaryMuscles": [
+        "Dada",
+        "Trisep",
+        "Deltoid Depan"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Deltoid Belakang"
+      ],
+      "equipment": [
+        "Berat Badan"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Mulai dalam posisi plank dengan tangan selebar bahu",
+        "Jaga tubuh dalam garis lurus dari kepala hingga tumit",
+        "Turunkan dada hingga tepat di atas lantai",
+        "Dorong kembali ke posisi awal",
+        "Jaga inti tetap kencang sepanjang gerakan"
+      ],
+      "tips": [
+        "Jaga siku pada sudut 45 derajat terhadap tubuh",
+        "Tarik napas saat turun, hembuskan saat naik",
+        "Aktifkan gluteus untuk menjaga bentuk yang benar"
+      ],
+      "formTips": [
+        {
+          "id": "pushup-1",
+          "title": "Jaga Core Kencang",
+          "description": "Pertahankan garis lurus dari kepala ke tumit dengan mengaktifkan core sepanjang gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-2",
+          "title": "Rentang Gerak Penuh",
+          "description": "Turunkan dada hingga hampir menyentuh lantai, lalu dorong naik hingga lengan fully ekstensi.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-3",
+          "title": "Hindari Pinggul Melorot",
+          "description": "Jangan biarkan pinggul melorot atau terangkat. Ini mengurangi efektivitas dan dapat menegang punggung bawah.",
+          "type": "common-mistake",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Incline Push-up",
+        "Decline Push-up",
+        "Diamond Push-up",
+        "Wide-grip Push-up"
+      ],
+      "progressions": [
+        {
+          "name": "Push-up Dinding",
+          "description": "Push-up berdiri menghadap dinding untuk pemula",
+          "difficulty": "Pemula",
+          "instructions": [
+            "Berdiri sejauh satu lengan dari dinding",
+            "Letakkan telapak tangan rata di dinding setinggi bahu",
+            "Condongkan tubuh ke depan dan dorong kembali dengan kontrol"
+          ]
+        },
+        {
+          "name": "Push-up Miring",
+          "description": "Push-up dengan tangan di permukaan yang lebih tinggi",
+          "difficulty": "Pemula",
+          "instructions": [
+            "Letakkan tangan pada permukaan yang lebih tinggi",
+            "Ambil posisi plank",
+            "Lakukan push-up dengan beban yang berkurang"
+          ]
+        },
+        {
+          "name": "Push-up Standar",
+          "description": "Push-up penuh dari ujung kaki",
+          "difficulty": "Menengah",
+          "instructions": [
+            "Posisi plank penuh pada ujung kaki",
+            "Turunkan dada ke lantai",
+            "Dorong kembali ke posisi awal"
+          ]
+        },
+        {
+          "name": "Push-up Pemanah",
+          "description": "Variasi push-up dengan fokus satu lengan",
+          "difficulty": "Lanjutan",
+          "instructions": [
+            "Mulai dalam posisi push-up lebar",
+            "Pindahkan berat ke satu sisi saat turun",
+            "Dorong kembali terutama menggunakan satu lengan"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overhead-press",
+      "name": "Overhead Press",
+      "category": "Tubuh Bagian Atas - Dorong",
+      "description": "Gerakan gabungan yang membangun kekuatan dan stabilitas bahu sambil melibatkan seluruh otot inti.",
+      "primaryMuscles": [
+        "Bahu",
+        "Trisep"
+      ],
+      "secondaryMuscles": [
+        "Dada Atas",
+        "Inti",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu",
+        "Pegang barbel di tingkat bahu dengan tangan sedikit lebih lebar dari bahu",
+        "Kencangkan inti dan tekan beban langsung ke atas kepala",
+        "Luruskan lengan di bagian atas",
+        "Turunkan dengan kontrol ke posisi awal"
+      ],
+      "tips": [
+        "Jaga inti tetap kencang untuk mencegah ekstensi punggung",
+        "Tekan barbel dalam garis lurus",
+        "Kerutkan gluteus di bagian atas untuk stabilitas"
+      ],
+      "formTips": [],
+      "variations": [
+        "Dumbbell Press",
+        "Single-arm Press",
+        "Push Press",
+        "Seated Press"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-Up",
+      "category": "Tubuh Bagian Atas - Tarik",
+      "description": "Raja latihan tarik tubuh bagian atas, menargetkan latissimus, rhomboid, dan bisep.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Rhomboid",
+        "Trapezius Tengah"
+      ],
+      "secondaryMuscles": [
+        "Bisep",
+        "Deltoid Belakang",
+        "Trapezius Bawah"
+      ],
+      "equipment": [
+        "Palang Pull-up"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Bergantung dari palang pull-up dengan cengkeraman overhand",
+        "Mulai dari posisi gantung mati dengan lengan terbentang penuh",
+        "Tarik diri hingga dagu melewati palang",
+        "Turunkan diri perlahan ke posisi awal",
+        "Jaga sedikit condong ke depan"
+      ],
+      "tips": [
+        "Fokus menarik dengan punggung, bukan hanya dengan lengan",
+        "Aktifkan inti untuk mencegah ayunan",
+        "Rentang gerak penuh adalah kunci"
+      ],
+      "formTips": [
+        {
+          "id": "pullup-1",
+          "title": "Posisi Gantung Penuh",
+          "description": "Mulai dari gantung penuh dengan lengan ekstensi dan bahu aktif.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pullup-2",
+          "title": "Tarik dengan Punggung",
+          "description": "Fokus menarik dengan otot punggung, bukan hanya lengan.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "pullup-3",
+          "title": "Turun Terkontrol",
+          "description": "Turunkan diri perlahan dan terkontrol - jangan sekadar jatuh.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Chin-up",
+        "Wide-grip Pull-up",
+        "Neutral-grip Pull-up",
+        "Weighted Pull-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "row",
+      "name": "Bent-Over Row",
+      "category": "Tubuh Bagian Atas - Tarik",
+      "description": "Latihan tarik esensial untuk membangun punggung yang kuat dan tebal serta memperbaiki postur.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Rhomboid",
+        "Trapezius Tengah"
+      ],
+      "secondaryMuscles": [
+        "Deltoid Belakang",
+        "Bisep",
+        "Trapezius Bawah"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kabel"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu, pegang barbel",
+        "Tekuk pinggul dan condong ke depan sekitar 45 derajat",
+        "Jaga punggung lurus dan inti terlibat",
+        "Tarik barbel ke dada bawah/perut atas",
+        "Remas tulang belikat bersama-sama di bagian atas"
+      ],
+      "tips": [
+        "Jaga beban tetap dekat dengan tubuh",
+        "Jangan biarkan punggung bawah melengkung",
+        "Fokus pada meremas tulang belikat"
+      ],
+      "formTips": [],
+      "variations": [
+        "T-Bar Row",
+        "Single-arm Dumbbell Row",
+        "Cable Row",
+        "Inverted Row"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "squat",
+      "name": "Back Squat",
+      "category": "Tubuh Bagian Bawah - Squat",
+      "description": "Latihan fundamental tubuh bagian bawah yang membangun kekuatan di kuadrisep, gluteus, dan inti.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Hamstring",
+        "Betis",
+        "Inti",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Rak Squat"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Posisikan barbel di punggung atas (high bar) atau trapezius bawah (low bar)",
+        "Berdiri dengan kaki sedikit lebih lebar dari bahu",
+        "Turun dengan mendorong pinggul ke belakang dan menekuk lutut",
+        "Turun hingga paha sejajar dengan lantai",
+        "Dorong melalui tumit untuk kembali ke posisi awal"
+      ],
+      "tips": [
+        "Jaga lutut sejajar dengan jari kaki",
+        "Jaga tulang belakang netral sepanjang gerakan",
+        "Tarik napas di atas, tahan selama turun dan naik"
+      ],
+      "formTips": [
+        {
+          "id": "squat-1",
+          "title": "Lutut Sejajar Jari Kaki",
+          "description": "Jaga lutut sejajar dengan jari kaki sepanjang gerakan untuk mencegah cedera.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "squat-2",
+          "title": "Hip Hinge Terlebih Dahulu",
+          "description": "Mulai gerakan dengan mendorong pinggul ke belakang, bukan menekuk lutut terlebih dahulu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "squat-3",
+          "title": "Dada Tegak, Core Aktif",
+          "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Front Squat",
+        "Goblet Squat",
+        "Bulgarian Split Squat",
+        "Overhead Squat"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "air-squat",
+      "name": "Air Squat",
+      "category": "Tubuh Bagian Bawah - Squat",
+      "description": "Gerakan berat badan yang sempurna untuk membangun kekuatan dan mobilitas tubuh bagian bawah.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Hamstring",
+        "Betis",
+        "Inti"
+      ],
+      "equipment": [
+        "Berat Badan"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Berdiri dengan kaki selebar bahu",
+        "Lengan dapat direntangkan ke depan untuk keseimbangan",
+        "Turun dengan mendorong pinggul ke belakang dan menekuk lutut",
+        "Turun hingga paha sejajar dengan lantai",
+        "Berdiri kembali dengan mendorong melalui tumit"
+      ],
+      "tips": [
+        "Jaga dada tegak dan inti terlibat",
+        "Berat badan harus di tumit, bukan ujung kaki",
+        "Latih pola gerakan sebelum menambah beban"
+      ],
+      "formTips": [
+        {
+          "id": "squat-1",
+          "title": "Lutut Sejajar Jari Kaki",
+          "description": "Jaga lutut sejajar dengan jari kaki sepanjang gerakan untuk mencegah cedera.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "squat-2",
+          "title": "Hip Hinge Terlebih Dahulu",
+          "description": "Mulai gerakan dengan mendorong pinggul ke belakang, bukan menekuk lutut terlebih dahulu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "squat-3",
+          "title": "Dada Tegak, Core Aktif",
+          "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Jump Squat",
+        "Pistol Squat",
+        "Cossack Squat",
+        "Sumo Squat"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "deadlift",
+      "name": "Deadlift",
+      "category": "Tubuh Bagian Bawah - Engsel",
+      "description": "Latihan rantai posterior utama, membangun kekuatan di hamstring, gluteus, dan punggung.",
+      "primaryMuscles": [
+        "Hamstring",
+        "Gluteus",
+        "Punggung Bawah"
+      ],
+      "secondaryMuscles": [
+        "Latissimus",
+        "Trapezius",
+        "Rhomboid",
+        "Inti",
+        "Lengan Bawah"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Berdiri dengan kaki selebar pinggul, barbel di atas pertengahan kaki",
+        "Tekuk pinggul dan lutut untuk memegang barbel dengan tangan di luar kaki",
+        "Jaga punggung lurus, dada tegak, bahu di atas barbel",
+        "Dorong melalui tumit dan ekstensi pinggul untuk mengangkat barbel",
+        "Berdiri tegak dengan bahu ke belakang, kemudian balikkan gerakan"
+      ],
+      "tips": [
+        "Jaga barbel tetap dekat dengan tubuh sepanjang gerakan",
+        "Pimpin dengan pinggul, bukan lutut",
+        "Aktifkan latissimus untuk menjaga barbel tetap dekat"
+      ],
+      "formTips": [
+        {
+          "id": "deadlift-1",
+          "title": "Jaga Bar Dekat",
+          "description": "Bar harus tetap dekat dengan tubuh sepanjang seluruh gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-2",
+          "title": "Tulang Belakang Netral",
+          "description": "Pertahankan posisi tulang belakang netral - hindari membungkukkan punggung.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-3",
+          "title": "Dorong Melalui Tumit",
+          "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Romanian Deadlift",
+        "Sumo Deadlift",
+        "Trap Bar Deadlift",
+        "Single-leg Deadlift"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "romanian-deadlift",
+      "name": "Romanian Deadlift",
+      "category": "Tubuh Bagian Bawah - Engsel",
+      "description": "Gerakan engsel pinggul yang menargetkan hamstring dan gluteus sambil meningkatkan fleksibilitas rantai posterior.",
+      "primaryMuscles": [
+        "Hamstring",
+        "Gluteus"
+      ],
+      "secondaryMuscles": [
+        "Punggung Bawah",
+        "Inti"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Mulai berdiri dengan barbel di tingkat pinggul",
+        "Jaga lutut sedikit ditekuk sepanjang gerakan",
+        "Tekuk di pinggul dengan mendorong pinggul ke belakang",
+        "Turunkan barbel sambil menjaganya tetap dekat dengan kaki",
+        "Rasakan regangan di hamstring, kemudian kembali berdiri"
+      ],
+      "tips": [
+        "Ini adalah gerakan pinggul, bukan gerakan lutut",
+        "Jaga bahu ke belakang dan dada bangga",
+        "Turun hanya sejauh fleksibilitas hamstring memungkinkan"
+      ],
+      "formTips": [
+        {
+          "id": "deadlift-1",
+          "title": "Jaga Bar Dekat",
+          "description": "Bar harus tetap dekat dengan tubuh sepanjang seluruh gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-2",
+          "title": "Tulang Belakang Netral",
+          "description": "Pertahankan posisi tulang belakang netral - hindari membungkukkan punggung.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "deadlift-3",
+          "title": "Dorong Melalui Tumit",
+          "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Single-leg RDL",
+        "Dumbbell RDL",
+        "Kettlebell RDL",
+        "Stiff-leg Deadlift"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "category": "Inti",
+      "description": "Latihan inti isometrik yang membangun stabilitas dan daya tahan di seluruh muskulatur inti.",
+      "primaryMuscles": [
+        "Inti",
+        "Transverse Abdominis"
+      ],
+      "secondaryMuscles": [
+        "Bahu",
+        "Gluteus",
+        "Kuadrisep"
+      ],
+      "equipment": [
+        "Berat Badan"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Mulai dalam posisi push-up pada lengan bawah",
+        "Jaga tubuh dalam garis lurus dari kepala hingga tumit",
+        "Aktifkan inti dan kerutkan gluteus",
+        "Tahan posisi sambil bernapas normal",
+        "Jaga tulang belakang netral sepanjang gerakan"
+      ],
+      "tips": [
+        "Jangan biarkan pinggul turun atau terangkat",
+        "Fokus pada kualitas daripada durasi",
+        "Aktifkan gluteus untuk melindungi punggung bawah"
+      ],
+      "formTips": [
+        {
+          "id": "plank-1",
+          "title": "Garis Lurus",
+          "description": "Pertahankan garis lurus dari kepala hingga tumit.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "plank-2",
+          "title": "Bernapas Normal",
+          "description": "Jangan tahan napas - pertahankan pernapasan stabil sepanjang gerakan.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "plank-3",
+          "title": "Mulai Kecil",
+          "description": "Mulai dengan hold 15-30 detik dan tingkatkan waktu secara bertahap.",
+          "type": "progression",
+          "priority": "low"
+        }
+      ],
+      "variations": [
+        "Side Plank",
+        "Plank Up-Down",
+        "Plank with Leg Lift",
+        "Bear Crawl"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "burpee",
+      "name": "Burpee",
+      "category": "MetCon/CrossFit",
+      "description": "Latihan kondisioning seluruh tubuh yang menggabungkan squat, plank, push-up, dan lompatan.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Sistem Kardiovaskular"
+      ],
+      "equipment": [
+        "Berat Badan"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Mulai berdiri, kemudian squat dan letakkan tangan di lantai",
+        "Lompat atau langkah kaki ke belakang ke posisi plank",
+        "Lakukan push-up (opsional)",
+        "Lompat atau langkah kaki kembali ke posisi squat",
+        "Lompat ke atas dengan lengan di atas kepala"
+      ],
+      "tips": [
+        "Jaga bentuk yang baik meski lelah",
+        "Langkah saja jika perlu, tidak harus lompat",
+        "Fokus pada gerakan yang halus dan efisien"
+      ],
+      "formTips": [
+        {
+          "id": "burpee-1",
+          "title": "Mendarat Lembut",
+          "description": "Mendarat lembut pada ujung kaki saat melompat naik turun.",
+          "type": "safety",
+          "priority": "high"
+        },
+        {
+          "id": "burpee-2",
+          "title": "Opsi Melangkah Mundur",
+          "description": "Jika pemula, melangkah mundur alih-alih melompat ke posisi plank.",
+          "type": "progression",
+          "priority": "medium"
+        },
+        {
+          "id": "burpee-3",
+          "title": "Jaga Ritme",
+          "description": "Temukan ritme yang berkelanjutan daripada terburu-buru melakukan gerakan.",
+          "type": "cue",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Half Burpee",
+        "Burpee Box Jump",
+        "6-count Burpee",
+        "Devil Press"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "thruster",
+      "name": "Thruster",
+      "category": "MetCon/CrossFit",
+      "description": "Menggabungkan front squat dan overhead press menjadi satu gerakan eksplosif.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Bahu"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Trisep",
+        "Punggung Atas"
+      ],
+      "equipment": [
+        "Barbel",
+        "Dumbel",
+        "Kettlebell"
+      ],
+      "difficulty": "Lanjutan",
+      "instructions": [
+        "Mulai dengan barbel dalam posisi front rack",
+        "Lakukan front squat penuh",
+        "Saat berdiri, gunakan momentum untuk menekan barbel ke atas kepala",
+        "Turunkan barbel kembali ke posisi front rack",
+        "Ulangi dalam gerakan yang mengalir"
+      ],
+      "tips": [
+        "Gunakan dorongan kaki untuk membantu penekanan",
+        "Jaga inti tetap kencang sepanjang gerakan",
+        "Latih front squat dan overhead press secara terpisah terlebih dahulu"
+      ],
+      "formTips": [],
+      "variations": [
+        "Dumbbell Thruster",
+        "Single-arm Thruster",
+        "Kettlebell Thruster"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "wall-ball",
+      "name": "Wall Ball",
+      "category": "Hyrox/Fungsional",
+      "description": "Gerakan fungsional yang menggabungkan squat dan lemparan overhead, umum dalam kompetisi Hyrox.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Bahu"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Betis"
+      ],
+      "equipment": [
+        "Bola Medis",
+        "Dinding"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Pegang bola medis di tingkat dada",
+        "Lakukan squat dengan bola di dada",
+        "Berdiri eksplosif dan lempar bola ke target di dinding",
+        "Tangkap bola saat turun",
+        "Langsung masuk ke squat berikutnya"
+      ],
+      "tips": [
+        "Gunakan kaki untuk menghasilkan tenaga, bukan hanya lengan",
+        "Tangkap bola dengan tangan yang lembut",
+        "Jaga ritme yang konsisten"
+      ],
+      "formTips": [],
+      "variations": [
+        "Single-arm Wall Ball",
+        "Wall Ball Sit-up",
+        "Overhead Wall Ball"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "sled-push",
+      "name": "Sled Push",
+      "category": "Hyrox/Fungsional",
+      "description": "Latihan daya dan kondisioning tubuh bagian bawah yang umum dalam kebugaran fungsional dan Hyrox.",
+      "primaryMuscles": [
+        "Kuadrisep",
+        "Gluteus",
+        "Betis"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Trisep"
+      ],
+      "equipment": [
+        "Sled Prowler",
+        "Piringan Beban"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Posisikan tangan pada pegangan sled",
+        "Condong ke depan pada sudut 45 derajat",
+        "Dorong dengan kaki, jaga lengan tetap lurus",
+        "Ambil langkah pendek dan cepat",
+        "Dorong melalui seluruh kaki"
+      ],
+      "tips": [
+        "Tetap rendah dan dorong dengan kaki",
+        "Jaga inti tetap terlibat",
+        "Jangan biarkan sled berhenti bergerak"
+      ],
+      "formTips": [],
+      "variations": [
+        "High Handle Push",
+        "Low Handle Push",
+        "Single-arm Push"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "farmer-carry",
+      "name": "Farmer’s Carry",
+      "category": "Militer/Taktis",
+      "description": "Latihan kekuatan fungsional yang membangun cengkeraman, inti, dan stabilitas seluruh tubuh.",
+      "primaryMuscles": [
+        "Lengan Bawah",
+        "Trapezius",
+        "Inti"
+      ],
+      "secondaryMuscles": [
+        "Bahu",
+        "Kaki",
+        "Gluteus"
+      ],
+      "equipment": [
+        "Dumbel",
+        "Kettlebell",
+        "Pegangan Farmer Walk"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Angkat beban berat di setiap tangan",
+        "Berdiri tegak dengan bahu ke belakang",
+        "Berjalan maju dengan langkah terkontrol",
+        "Jaga inti terlibat dan hindari bersandar",
+        "Pertahankan cengkeraman sepanjang jarak"
+      ],
+      "tips": [
+        "Mulai dengan jarak yang lebih pendek",
+        "Fokus pada postur daripada kecepatan",
+        "Gunakan kapur untuk cengkeraman yang lebih baik jika diperlukan"
+      ],
+      "formTips": [],
+      "variations": [
+        "Single-arm Carry",
+        "Front-loaded Carry",
+        "Mixed Carry",
+        "Overhead Carry"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bear-crawl",
+      "name": "Bear Crawl",
+      "category": "Militer/Taktis",
+      "description": "Pola gerakan seluruh tubuh yang membangun kekuatan, koordinasi, dan kondisioning.",
+      "primaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Kuadrisep"
+      ],
+      "secondaryMuscles": [
+        "Trisep",
+        "Gluteus",
+        "Fleksor Pinggul"
+      ],
+      "equipment": [
+        "Berat Badan"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Mulai dengan tangan dan kaki dengan lutut sedikit terangkat dari lantai",
+        "Jaga pinggul rata dan inti kencang",
+        "Gerakkan tangan dan kaki yang berlawanan ke depan",
+        "Ambil langkah kecil, jaga bentuk",
+        "Jaga lutut tetap dekat dengan lantai sepanjang gerakan"
+      ],
+      "tips": [
+        "Kualitas lebih penting dari kecepatan",
+        "Jaga pinggul tidak bergoyang ke samping",
+        "Bernapas secara teratur"
+      ],
+      "formTips": [],
+      "variations": [
+        "Lateral Bear Crawl",
+        "Reverse Bear Crawl",
+        "Bear Crawl Hold"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "clean-and-jerk",
+      "name": "Clean and Jerk",
+      "category": "Angkat Besi Olimpiade",
+      "description": "Angkatan Olimpiade teknis yang menggabungkan tarikan eksplosif dengan daya tekan overhead.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Daya",
+        "Koordinasi"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban",
+        "Platform"
+      ],
+      "difficulty": "Lanjutan",
+      "instructions": [
+        "Mulai dengan barbel di atas pertengahan kaki, mirip setup deadlift",
+        "Tarikan pertama: angkat barbel ke tingkat lutut",
+        "Tarikan kedua: ekstensi eksplosif pinggul dan lutut",
+        "Tangkap barbel dalam posisi front rack dalam squat",
+        "Berdiri, kemudian jerk barbel ke atas kepala"
+      ],
+      "tips": [
+        "Ini adalah angkatan yang sangat teknis - dapatkan pelatihan",
+        "Mulai dengan barbel kosong saja",
+        "Latih setiap komponen secara terpisah"
+      ],
+      "formTips": [],
+      "variations": [
+        "Power Clean",
+        "Hang Clean",
+        "Split Jerk",
+        "Push Jerk"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "snatch",
+      "name": "Snatch",
+      "category": "Angkat Besi Olimpiade",
+      "description": "Angkatan Olimpiade paling teknis, mengangkat barbel dari lantai ke overhead dalam satu gerakan.",
+      "primaryMuscles": [
+        "Seluruh Tubuh"
+      ],
+      "secondaryMuscles": [
+        "Daya",
+        "Mobilitas",
+        "Koordinasi"
+      ],
+      "equipment": [
+        "Barbel",
+        "Piringan Beban",
+        "Platform"
+      ],
+      "difficulty": "Lanjutan",
+      "instructions": [
+        "Cengkeraman lebar pada barbel (snatch grip)",
+        "Tarik barbel secara eksplosif dari lantai",
+        "Tarik diri ke bawah barbel",
+        "Tangkap barbel di atas kepala dalam posisi squat",
+        "Berdiri dengan barbel di atas kepala"
+      ],
+      "tips": [
+        "Sangat teknis - memerlukan pelatihan",
+        "Kerjakan mobilitas terlebih dahulu",
+        "Kuasai overhead squat sebelum mencoba"
+      ],
+      "formTips": [],
+      "variations": [
+        "Power Snatch",
+        "Hang Snatch",
+        "Muscle Snatch"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "muscle-up",
+      "name": "Muscle-Up",
+      "category": "Senam",
+      "description": "Gerakan berat badan tingkat lanjut yang menggabungkan pull-up dan dip dalam satu gerakan yang mengalir.",
+      "primaryMuscles": [
+        "Latissimus",
+        "Trisep",
+        "Dada"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Bahu",
+        "Lengan Bawah"
+      ],
+      "equipment": [
+        "Palang Pull-up",
+        "Ring Senam"
+      ],
+      "difficulty": "Lanjutan",
+      "instructions": [
+        "Mulai bergantung dari palang atau ring",
+        "Lakukan pull-up eksplosif",
+        "Transisi dengan condong ke depan dan mendorong",
+        "Tekan ke posisi support",
+        "Turun dengan kontrol"
+      ],
+      "tips": [
+        "Kuasai pull-up dan dip terlebih dahulu",
+        "Latih transisi secara terpisah",
+        "Gunakan false grip pada ring"
+      ],
+      "formTips": [],
+      "variations": [
+        "Ring Muscle-up",
+        "Bar Muscle-up",
+        "Strict Muscle-up",
+        "Kipping Muscle-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "handstand-push-up",
+      "name": "Handstand Push-Up",
+      "category": "Senam",
+      "description": "Gerakan tekan terbalik tingkat lanjut yang memerlukan kekuatan bahu dan keseimbangan yang signifikan.",
+      "primaryMuscles": [
+        "Bahu",
+        "Trisep"
+      ],
+      "secondaryMuscles": [
+        "Inti",
+        "Trapezius Atas"
+      ],
+      "equipment": [
+        "Dinding",
+        "Berat Badan"
+      ],
+      "difficulty": "Lanjutan",
+      "instructions": [
+        "Mulai dalam posisi handstand menghadap dinding",
+        "Turunkan kepala menuju lantai",
+        "Tekan kembali ke posisi awal",
+        "Jaga garis tubuh tetap lurus",
+        "Kontrol gerakan"
+      ],
+      "tips": [
+        "Kuasai handstand dengan support dinding terlebih dahulu",
+        "Bangun kekuatan bahu dengan pike push-up",
+        "Latih hollow body hold"
+      ],
+      "formTips": [
+        {
+          "id": "pushup-1",
+          "title": "Jaga Core Kencang",
+          "description": "Pertahankan garis lurus dari kepala ke tumit dengan mengaktifkan core sepanjang gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-2",
+          "title": "Rentang Gerak Penuh",
+          "description": "Turunkan dada hingga hampir menyentuh lantai, lalu dorong naik hingga lengan fully ekstensi.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "pushup-3",
+          "title": "Hindari Pinggul Melorot",
+          "description": "Jangan biarkan pinggul melorot atau terangkat. Ini mengurangi efektivitas dan dapat menegang punggung bawah.",
+          "type": "common-mistake",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Pike Push-up",
+        "Wall Handstand Push-up",
+        "Freestanding Handstand Push-up"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bench-press",
+      "name": "Barbell Bench Press",
+      "category": "Strength",
+      "description": "Strength exercise targeting Chest, Shoulders, Triceps.",
+      "primaryMuscles": [
+        "Chest",
+        "Shoulders",
+        "Triceps"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "Barbell",
+        "Bench"
+      ],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Lie on bench with eyes under the bar",
+        "Grip bar slightly wider than shoulder-width",
+        "Lower bar to chest with control",
+        "Press bar up in straight line",
+        "Lock out arms at top"
+      ],
+      "tips": [
+        "Keep shoulder blades retracted",
+        "Maintain slight arch in back"
+      ],
+      "formTips": [],
+      "variations": [
+        "Incline Bench Press",
+        "Decline Bench Press",
+        "Dumbbell Bench Press"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "lunges",
+      "name": "Walking Lunges",
+      "category": "Strength",
+      "description": "Strength exercise targeting Quadriceps, Glutes, Hamstrings.",
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes",
+        "Hamstrings"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Step forward into lunge position",
+        "Lower back knee toward ground",
+        "Push off front foot to step forward",
+        "Alternate legs with each step"
+      ],
+      "tips": [
+        "Keep front knee over ankle",
+        "Maintain upright posture"
+      ],
+      "formTips": [
+        {
+          "id": "lunge-1",
+          "title": "Melangkah Lebar",
+          "description": "Ambil langkah cukup besar untuk membuat sudut 90 derajat di kedua lutut.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "lunge-2",
+          "title": "Kontrol Penurunan",
+          "description": "Turun perlahan dan kontrol gerakan - jangan jatuh keras.",
+          "type": "safety",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Reverse Lunges",
+        "Lateral Lunges",
+        "Weighted Lunges"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "lateral-raises",
+      "name": "Lateral Raises",
+      "category": "Isolation",
+      "description": "Isolation exercise targeting Shoulders.",
+      "primaryMuscles": [
+        "Shoulders"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "Dumbbells"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Hold dumbbells at sides",
+        "Raise arms out to sides",
+        "Lift to shoulder height",
+        "Lower with control"
+      ],
+      "tips": [
+        "Slight bend in elbows",
+        "Control the weight"
+      ],
+      "formTips": [],
+      "variations": [
+        "Front Raises",
+        "Rear Delt Flyes",
+        "Cable Lateral Raises"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "bicep-curls",
+      "name": "Bicep Curls",
+      "category": "Isolation",
+      "description": "Isolation exercise targeting Biceps.",
+      "primaryMuscles": [
+        "Biceps"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "Dumbbells"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Hold dumbbells with arms extended",
+        "Curl weights toward shoulders",
+        "Squeeze biceps at top",
+        "Lower with control"
+      ],
+      "tips": [
+        "Keep elbows stationary",
+        "Full range of motion"
+      ],
+      "formTips": [],
+      "variations": [
+        "Hammer Curls",
+        "Preacher Curls",
+        "Cable Curls"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "tricep-dips",
+      "name": "Tricep Dips",
+      "category": "Bodyweight",
+      "description": "Bodyweight exercise targeting Triceps, Shoulders.",
+      "primaryMuscles": [
+        "Triceps",
+        "Shoulders"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "Bench"
+      ],
+      "difficulty": "Pemula",
+      "instructions": [
+        "Position hands on bench behind you",
+        "Lower body by bending elbows",
+        "Descend until arms at 90 degrees",
+        "Push back up to starting position"
+      ],
+      "tips": [
+        "Keep body close to bench",
+        "Control the descent"
+      ],
+      "formTips": [],
+      "variations": [
+        "Parallel Bar Dips",
+        "Assisted Dips",
+        "Weighted Dips"
+      ],
+      "progressions": []
+    },
+    {
+      "id": "mountain-climbers",
+      "name": "Mountain Climbers",
+      "category": "Cardio",
+      "description": "Cardio exercise targeting Core, Shoulders, Legs.",
+      "primaryMuscles": [
+        "Core",
+        "Shoulders",
+        "Legs"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [],
+      "difficulty": "Menengah",
+      "instructions": [
+        "Start in plank position",
+        "Bring one knee toward chest",
+        "Quickly switch legs",
+        "Maintain plank position throughout"
+      ],
+      "tips": [
+        "Keep core engaged",
+        "Maintain steady rhythm"
+      ],
+      "formTips": [
+        {
+          "id": "mountain-1",
+          "title": "Posisi Plank Kuat",
+          "description": "Pertahankan posisi plank kuat dengan tangan tepat di bawah bahu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "mountain-2",
+          "title": "Lutut ke Dada",
+          "description": "Dorong lutut menuju dada, bukan hanya naik turun.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "mountain-3",
+          "title": "Kontrol Kecepatan",
+          "description": "Fokus pada kontrol dan bentuk yang tepat daripada kecepatan.",
+          "type": "common-mistake",
+          "priority": "medium"
+        }
+      ],
+      "variations": [
+        "Slow Mountain Climbers",
+        "Cross-body Mountain Climbers"
+      ],
+      "progressions": []
+    }
+  ],
+  "programs": [
+    {
+      "id": "murph",
+      "name": "Murph",
+      "category": "CrossFit",
+      "duration": "Latihan Tunggal",
+      "difficulty": "Lanjutan",
+      "description": "WOD Pahlawan klasik untuk menghormati Letnan Angkatan Laut Michael Murphy. Salah satu benchmark CrossFit paling menantang.",
+      "objectives": [
+        "Membangun ketahanan mental",
+        "Meningkatkan daya tahan otot",
+        "Menghormati pahlawan yang gugur"
+      ],
+      "equipment": [
+        "Pull-up Bar",
+        "Rompi Berbeban (opsional)"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Murph",
+          "type": "Untuk Waktu",
+          "exercises": [
+            {
+              "name": "Run",
+              "distance": "1 mil"
+            },
+            {
+              "name": "Pull-Ups",
+              "reps": "100"
+            },
+            {
+              "name": "Push-Ups",
+              "reps": "200"
+            },
+            {
+              "name": "Air Squats",
+              "reps": "300"
+            },
+            {
+              "name": "Run",
+              "distance": "1 mil"
+            }
+          ],
+          "notes": "Bagi pull-ups, push-ups, dan squats sesuai kebutuhan. Rompi 20lb untuk pria, 14lb untuk wanita (opsional)."
+        }
+      ],
+      "notes": "Sesuaikan dengan mengurangi repetisi atau melepas rompi berbeban. Pembagian umum: 20 ronde 5 pull-ups, 10 push-ups, 15 squats."
+    },
+    {
+      "id": "fran",
+      "name": "Fran",
+      "category": "CrossFit",
+      "duration": "Latihan Tunggal",
+      "difficulty": "Menengah",
+      "description": "WOD benchmark cepat dan intens yang menggabungkan thrusters dan pull-ups. Ujian sebenarnya untuk kekuatan dan teknik dalam kondisi lelah.",
+      "objectives": [
+        "Mengembangkan daya tahan kekuatan",
+        "Menguasai teknik thruster",
+        "Membangun toleransi laktat"
+      ],
+      "equipment": [
+        "Barbell",
+        "Pelat Beban",
+        "Pull-up Bar"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Fran",
+          "type": "Untuk Waktu",
+          "exercises": [
+            {
+              "name": "Thrusters",
+              "reps": "21-15-9",
+              "weight": "95lb/65lb"
+            },
+            {
+              "name": "Pull-Ups",
+              "reps": "21-15-9"
+            }
+          ],
+          "notes": "Selesaikan 21 thrusters kemudian 21 pull-ups, lalu 15 dari masing-masing, kemudian 9 dari masing-masing. Target waktu: di bawah 5 menit untuk atlet elit."
+        }
+      ],
+      "notes": "Sesuaikan beban dan ganti pull-ups dengan jumping pull-ups atau ring rows jika diperlukan."
+    },
+    {
+      "id": "cindy",
+      "name": "Cindy",
+      "category": "CrossFit",
+      "duration": "Latihan Tunggal",
+      "difficulty": "Pemula",
+      "description": "AMRAP (Sebanyak Mungkin Repetisi) bodyweight klasik yang membangun daya tahan dan mengajarkan pacing. Pengenalan sempurna untuk metodologi CrossFit.",
+      "objectives": [
+        "Membangun kapasitas aerobik",
+        "Menguasai gerakan bodyweight",
+        "Mempelajari strategi pacing"
+      ],
+      "equipment": [
+        "Pull-up Bar"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Cindy",
+          "type": "AMRAP",
+          "duration": "20 minutes",
+          "exercises": [
+            {
+              "name": "Pull-Ups",
+              "reps": "5"
+            },
+            {
+              "name": "Push-Ups",
+              "reps": "10"
+            },
+            {
+              "name": "Air Squats",
+              "reps": "15"
+            }
+          ],
+          "notes": "Selesaikan sebanyak mungkin ronde dalam 20 menit. Skor bagus: 15+ ronde."
+        }
+      ],
+      "notes": "Sesuaikan pull-ups menjadi jumping pull-ups atau ring rows. Push-ups dapat dilakukan dari lutut."
+    },
+    {
+      "id": "hyrox-prep-8week",
+      "name": "Persiapan Hyrox 8 Minggu",
+      "category": "Hyrox",
+      "duration": "8 Minggu",
+      "difficulty": "Menengah",
+      "description": "Program komprehensif 8 minggu yang dirancang untuk mempersiapkan kompetisi Hyrox. Fokus pada gerakan spesifik dan sistem energi.",
+      "objectives": [
+        "Menguasai gerakan Hyrox",
+        "Membangun kebugaran hybrid",
+        "Meningkatkan strategi pacing"
+      ],
+      "equipment": [
+        "Ski Erg",
+        "Sled",
+        "Burpees",
+        "Rowing Machine",
+        "Farmers Carry",
+        "Sandbag",
+        "Wall Balls",
+        "Kettlebells"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Simulasi Hyrox (Minggu 1)",
+          "type": "Sirkuit",
+          "exercises": [
+            {
+              "name": "Ski Erg",
+              "distance": "500m"
+            },
+            {
+              "name": "Sled Push",
+              "distance": "25m",
+              "weight": "Ringan"
+            },
+            {
+              "name": "Burpee Broad Jumps",
+              "reps": "20"
+            },
+            {
+              "name": "Rowing",
+              "distance": "500m"
+            },
+            {
+              "name": "Farmers Carry",
+              "distance": "100m",
+              "weight": "Ringan"
+            },
+            {
+              "name": "Sandbag Lunges",
+              "distance": "50m"
+            },
+            {
+              "name": "Wall Balls",
+              "reps": "50",
+              "weight": "20lb/14lb"
+            },
+            {
+              "name": "Run",
+              "distance": "200m"
+            }
+          ],
+          "notes": "Selesaikan sirkuit dengan istirahat 2-3 menit antar stasiun. Fokus pada teknik daripada kecepatan."
+        },
+        {
+          "day": 2,
+          "name": "Interval Lari",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Run",
+              "distance": "1km"
+            },
+            {
+              "name": "Interval Run",
+              "distance": "400m x 6",
+              "notes": "Istirahat 90 detik antar interval"
+            },
+            {
+              "name": "Cool-Down Run",
+              "distance": "1km"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Fokus Kekuatan",
+          "type": "Kekuatan",
+          "exercises": [
+            {
+              "name": "Deadlift",
+              "reps": "5x5",
+              "weight": "80%"
+            },
+            {
+              "name": "Front Squat",
+              "reps": "4x8"
+            },
+            {
+              "name": "Pull-Ups",
+              "reps": "4x max"
+            },
+            {
+              "name": "Overhead Press",
+              "reps": "4x6"
+            }
+          ]
+        }
+      ],
+      "notes": "Progres mingguan dengan meningkatkan intensitas dan mengurangi periode istirahat. Minggu 8 harus berupa simulasi Hyrox penuh."
+    },
+    {
+      "id": "seal-pst-prep",
+      "name": "Persiapan PST Navy SEAL",
+      "category": "Navy SEAL",
+      "duration": "12 Minggu",
+      "difficulty": "Lanjutan",
+      "description": "Program persiapan Physical Screening Test yang fokus pada renang, lari, dan kalistenik. Membangun fondasi untuk pelatihan SEAL.",
+      "objectives": [
+        "Lulus standar PST",
+        "Membangun daya tahan renang",
+        "Menguasai kalistenik",
+        "Mengembangkan ketahanan mental"
+      ],
+      "equipment": [
+        "Kolam Renang",
+        "Pull-up Bar"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Latihan PST (Minggu 1)",
+          "type": "Untuk Waktu",
+          "exercises": [
+            {
+              "name": "Swim (Sidestroke / Breaststroke)",
+              "distance": "500 yards",
+              "notes": "Target: di bawah 12:30"
+            },
+            {
+              "name": "Rest",
+              "duration": "10 menit"
+            },
+            {
+              "name": "Push-Ups",
+              "reps": "maksimal dalam 2 menit",
+              "notes": "Target: 50+"
+            },
+            {
+              "name": "Rest",
+              "duration": "2 menit"
+            },
+            {
+              "name": "Sit-Ups",
+              "reps": "maksimal dalam 2 menit",
+              "notes": "Target: 50+"
+            },
+            {
+              "name": "Rest",
+              "duration": "2 menit"
+            },
+            {
+              "name": "Pull-Ups",
+              "reps": "maksimal (tanpa batas waktu)",
+              "notes": "Target: 10+"
+            },
+            {
+              "name": "Rest",
+              "duration": "10 menit"
+            },
+            {
+              "name": "Run",
+              "distance": "1.5 mil",
+              "notes": "Target: di bawah 10:30"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "name": "Sirkuit Kalistenik",
+          "type": "Sirkuit",
+          "rounds": 4,
+          "exercises": [
+            {
+              "name": "Push-Ups",
+              "reps": "20"
+            },
+            {
+              "name": "Sit-Ups",
+              "reps": "30"
+            },
+            {
+              "name": "Pull-Ups",
+              "reps": "10"
+            },
+            {
+              "name": "Flutter Kicks",
+              "reps": "40"
+            },
+            {
+              "name": "Mountain Climbers",
+              "reps": "30"
+            }
+          ],
+          "restBetweenRounds": "2 menit"
+        },
+        {
+          "day": 3,
+          "name": "Renang Jarak Jauh",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Swim",
+              "distance": "200 yards"
+            },
+            {
+              "name": "Main Swim Set",
+              "distance": "1000 yards",
+              "notes": "Pace stabil, fokus pada teknik"
+            },
+            {
+              "name": "Cool-Down Swim",
+              "distance": "200 yards"
+            }
+          ]
+        }
+      ],
+      "notes": "Standar minimum PST: renang 500yd 12:30, Push-ups 50, Sit-ups 50, Pull-ups 10, lari 1.5mil 10:30. Standar kompetitif jauh lebih tinggi."
+    },
+    {
+      "id": "army-apft-prep",
+      "name": "Persiapan APFT Angkatan Darat",
+      "category": "Militer",
+      "duration": "8 Minggu",
+      "difficulty": "Menengah",
+      "description": "Persiapan Army Physical Fitness Test yang fokus pada push-ups, sit-ups, dan performa lari 2 mil.",
+      "objectives": [
+        "Meraih skor 300 pada APFT",
+        "Membangun daya tahan otot",
+        "Meningkatkan performa lari"
+      ],
+      "equipment": [
+        "Lintasan Lari"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Latihan APFT",
+          "type": "Untuk Waktu",
+          "exercises": [
+            {
+              "name": "Push-Ups",
+              "reps": "maksimal dalam 2 menit"
+            },
+            {
+              "name": "Rest",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Sit-Ups",
+              "reps": "maksimal dalam 2 menit"
+            },
+            {
+              "name": "Rest",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Run",
+              "distance": "2 mil"
+            }
+          ],
+          "notes": "Skor sempurna: Push-ups 77+, Sit-ups 82+, lari 2 mil di bawah 13:00 (bervariasi berdasarkan usia/jenis kelamin)"
+        },
+        {
+          "day": 2,
+          "name": "Piramida Push-up",
+          "type": "Kekuatan",
+          "exercises": [
+            {
+              "name": "Push-Up Pyramid",
+              "reps": "1-2-3-4-5-6-7-8-9-10-9-8-7-6-5-4-3-2-1",
+              "notes": "Istirahat 10 detik antar set"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Interval Lari",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Run",
+              "distance": "0.5 mil"
+            },
+            {
+              "name": "400m Run Intervals",
+              "reps": "8",
+              "notes": "Istirahat 90 detik di antara"
+            },
+            {
+              "name": "Cool-Down Run",
+              "distance": "0.5 mil"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5x5-strength",
+      "name": "StrongLifts 5x5",
+      "category": "Kekuatan",
+      "duration": "12 Minggu",
+      "difficulty": "Pemula",
+      "description": "Program kekuatan sederhana namun efektif yang fokus pada gerakan compound. Membangun kekuatan mentah dengan progressive overload.",
+      "objectives": [
+        "Meningkatkan kekuatan maksimal",
+        "Menguasai gerakan compound",
+        "Membangun massa otot"
+      ],
+      "equipment": [
+        "Barbell",
+        "Squat Rack",
+        "Bench"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Latihan A",
+          "type": "Kekuatan",
+          "exercises": [
+            {
+              "name": "Back Squat",
+              "reps": "5x5"
+            },
+            {
+              "name": "Bench Press",
+              "reps": "5x5"
+            },
+            {
+              "name": "Barbell Row",
+              "reps": "5x5"
+            }
+          ],
+          "notes": "Tambahkan 5lbs untuk setiap lift setiap sesi. Istirahat 3-5 menit antar set."
+        },
+        {
+          "day": 2,
+          "name": "Latihan B",
+          "type": "Kekuatan",
+          "exercises": [
+            {
+              "name": "Back Squat",
+              "reps": "5x5"
+            },
+            {
+              "name": "Overhead Press",
+              "reps": "5x5"
+            },
+            {
+              "name": "Deadlift",
+              "reps": "1x5"
+            }
+          ],
+          "notes": "Bergantian latihan A dan B. Latihan 3x per minggu dengan hari istirahat di antara."
+        }
+      ],
+      "notes": "Mulai dengan barbell kosong atau beban ringan. Fokus pada bentuk sempurna. Kurangi beban 10% jika gagal 3 sesi berturut-turut."
+    },
+    {
+      "id": "couch-to-5k",
+      "name": "Couch to 5K",
+      "category": "Daya Tahan",
+      "duration": "9 Minggu",
+      "difficulty": "Pemula",
+      "description": "Program lari progresif yang membawa Anda dari sofa hingga menyelesaikan lari 5K. Sempurna untuk pemula lari.",
+      "objectives": [
+        "Lari 5K berkelanjutan",
+        "Membangun dasar aerobik",
+        "Membentuk kebiasaan lari"
+      ],
+      "equipment": [
+        "Sepatu Lari"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Minggu 1 - Hari 1",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Walk",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Run / Walk Intervals",
+              "duration": "20 menit",
+              "notes": "Bergantian 60 detik lari, 90 detik jalan x 8"
+            },
+            {
+              "name": "Cool-Down Walk",
+              "duration": "5 menit"
+            }
+          ]
+        },
+        {
+          "day": 2,
+          "name": "Minggu 5 - Hari 1",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Walk",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Run",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Walk",
+              "duration": "3 menit"
+            },
+            {
+              "name": "Run",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Walk",
+              "duration": "3 menit"
+            },
+            {
+              "name": "Run",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Cool-Down Walk",
+              "duration": "5 menit"
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Minggu 9 - Hari 3",
+          "type": "Daya Tahan",
+          "exercises": [
+            {
+              "name": "Warm-Up Walk",
+              "duration": "5 menit"
+            },
+            {
+              "name": "Run",
+              "duration": "30 menit",
+              "notes": "Lari berkelanjutan - Anda berhasil!"
+            },
+            {
+              "name": "Cool-Down Walk",
+              "duration": "5 menit"
+            }
+          ]
+        }
+      ],
+      "notes": "Lari 3x per minggu dengan hari istirahat. Fokus pada waktu, bukan kecepatan. Ulangi minggu jika diperlukan."
+    },
+    {
+      "id": "upper-lower-4day",
+      "name": "Upper / Lower 4-Day Hybrid Split",
+      "category": "Kekuatan",
+      "difficulty": "Menengah",
+      "duration": "4 Hari / Minggu (Berkelanjutan)",
+      "description": "Program 4 hari Upper/Lower yang menyeimbangkan kekuatan, hipertrofi V-taper, skill calisthenics, atletik/power, dan loaded carries.",
+      "objectives": [
+        "Membangun fondasi kekuatan dan massa otot menyeluruh (Upper/Lower)",
+        "Mempertahankan mobilitas, stabilitas core, neck, dan grip strength",
+        "Mengintegrasikan rotasi skill calisthenics serta athletic finisher"
+      ],
+      "equipment": [
+        "Barbell",
+        "Dumbbell",
+        "Cable Machine",
+        "Pull-Up Bar",
+        "Sled / Heavy DB"
+      ],
+      "workouts": [
+        {
+          "day": 1,
+          "name": "Upper A — Strength & V-Taper Width",
+          "type": "Strength",
+          "exercises": [
+            {
+              "name": "Incline DB Press / Incline Barbell / Smith Incline",
+              "sets": "3",
+              "reps": "5–8"
+            },
+            {
+              "name": "Pull-Up / Assisted Pull-Up / Lat Pulldown (Wide)",
+              "sets": "3",
+              "reps": "5–8"
+            },
+            {
+              "name": "Chest-Supported Row / Barbell Row / Cable Row",
+              "sets": "3",
+              "reps": "6–10"
+            },
+            {
+              "name": "Overhead Press / Seated OHP / DB Shoulder Press",
+              "sets": "3",
+              "reps": "6–10"
+            },
+            {
+              "name": "Lateral Raise / Cable Lateral Raise",
+              "sets": "4",
+              "reps": "12–15"
+            },
+            {
+              "name": "Rear Delt Fly / Face Pull",
+              "sets": "3",
+              "reps": "12–15"
+            },
+            {
+              "name": "Scapular Pull-Up / Dead Hang",
+              "sets": "3",
+              "reps": "max / hold"
+            },
+            {
+              "name": "Neck Curl / Neck Extension",
+              "sets": "3",
+              "reps": "12–20"
+            }
+          ],
+          "notes": "Cooldown 5 menit: Wrist & shoulder mobility."
+        },
+        {
+          "day": 2,
+          "name": "Lower A — Strength & Calves/Neck",
+          "type": "Strength",
+          "exercises": [
+            {
+              "name": "Back Squat / Hack Squat / Front Squat",
+              "sets": "3",
+              "reps": "4–6"
+            },
+            {
+              "name": "Romanian Deadlift / Trap-Bar Deadlift",
+              "sets": "3",
+              "reps": "5–8"
+            },
+            {
+              "name": "Bulgarian Split Squat / Reverse Lunge",
+              "sets": "2",
+              "reps": "8–12/leg"
+            },
+            {
+              "name": "Seated Leg Curl / Lying Leg Curl",
+              "sets": "3",
+              "reps": "8–12"
+            },
+            {
+              "name": "Standing Calf Raise / Single-Leg Calf Raise",
+              "sets": "4",
+              "reps": "8–12"
+            },
+            {
+              "name": "Seated Calf Raise / Calf Press",
+              "sets": "3",
+              "reps": "12–20"
+            },
+            {
+              "name": "Hanging Leg Raise / Cable Crunch",
+              "sets": "3",
+              "reps": "10–15"
+            },
+            {
+              "name": "Wrist Curl / Behind-the-Back Wrist Curl",
+              "sets": "3",
+              "reps": "12–20"
+            },
+            {
+              "name": "Neck Curl / Neck Extension",
+              "sets": "3",
+              "reps": "12–20"
+            }
+          ],
+          "notes": "Cooldown 5–8 menit: Deep Squat Hold + Cossack Squat mobility."
+        },
+        {
+          "day": 3,
+          "name": "Upper B — Hypertrophy & Skill Acquisition",
+          "type": "Hypertrophy",
+          "exercises": [
+            {
+              "name": "Flat Bench Press / DB Bench / Machine Press",
+              "sets": "3",
+              "reps": "6–10"
+            },
+            {
+              "name": "Lat Pulldown / Close-Grip / Chin-Up",
+              "sets": "3",
+              "reps": "8–12"
+            },
+            {
+              "name": "Cable Row / DB Row / Iso-Lateral Row",
+              "sets": "3",
+              "reps": "8–12"
+            },
+            {
+              "name": "Cable Lateral Raise / DB Lateral Raise",
+              "sets": "4",
+              "reps": "12–20"
+            },
+            {
+              "name": "Cable Fly / Pec Deck / Incline DB Fly",
+              "sets": "3",
+              "reps": "10–15"
+            },
+            {
+              "name": "Hammer Curl / Cross-Body Hammer Curl",
+              "sets": "3",
+              "reps": "8–12"
+            },
+            {
+              "name": "Rope Pushdown / Skullcrusher / Overhead Extension",
+              "sets": "3",
+              "reps": "10–15"
+            },
+            {
+              "name": "Skill Rotation (Handstand + L-Sit / Scap Pull-Up + Front Lever Tuck)",
+              "duration": "5–8 min"
+            }
+          ],
+          "notes": "Minggu ganjil: Handstand + L-Sit hold. Minggu genap: Scap Pull-Up + Front Lever (tuck)."
+        },
+        {
+          "day": 4,
+          "name": "Lower B — Athletic, Hinge & Carries",
+          "type": "Athletic",
+          "exercises": [
+            {
+              "name": "Broad Jump / Box Jump / Med-Ball Throw",
+              "sets": "3",
+              "reps": "3–5"
+            },
+            {
+              "name": "Hack Squat / Leg Press / Pendulum Squat",
+              "sets": "3",
+              "reps": "6–10"
+            },
+            {
+              "name": "Sumo Deadlift / Hip Thrust / DB RDL",
+              "sets": "3",
+              "reps": "6–10"
+            },
+            {
+              "name": "Leg Extension",
+              "sets": "2",
+              "reps": "10–15"
+            },
+            {
+              "name": "Standing Calf Raise / Calf Press",
+              "sets": "4",
+              "reps": "10–15"
+            },
+            {
+              "name": "Farmer’s Walk / Suitcase Carry / Sled Push",
+              "sets": "3",
+              "distance": "30–50 m"
+            },
+            {
+              "name": "Pallof Press / Ab Wheel / Plank",
+              "sets": "3",
+              "duration": "45–60s"
+            },
+            {
+              "name": "Neck Curl / Neck Extension",
+              "sets": "3",
+              "reps": "12–20"
+            }
+          ],
+          "notes": "Finisher 8–10 menit: Sprint interval 6×20 m atau incline treadmill walk."
+        }
+      ],
+      "notes": "Adaptasi dari program latihan personal Upper/Lower A/B dengan fokus kekuatan, hipertrofi, dan kapasitas hibrida."
+    }
+  ],
+  "movementPatterns": [
+    {
+      "id": "squat-pattern",
+      "name": "Pola Squat",
+      "description": "Gerakan dasar manusia yang melibatkan fleksi pinggul dan lutut. Fondasi performa atletik dan aktivitas sehari-hari seperti duduk dan berdiri.",
+      "primaryMuscles": [
+        "Quadriceps",
+        "Glutes",
+        "Core",
+        "Betis"
+      ],
+      "keyPrinciples": [
+        "Pinggul bergerak mundur dan ke bawah secara bersamaan",
+        "Lutut sejajar dengan jari kaki",
+        "Dada tetap tegak dan bangga",
+        "Berat badan terdistribusi di seluruh kaki",
+        "Tulang belakang menjaga lengkungan netral"
+      ],
+      "formCues": [
+        "\"Duduk mundur ke kursi\"",
+        "\"Dorong lantai menjauh dengan kaki\"",
+        "\"Dada besar, postur bangga\"",
+        "\"Dorong melalui tumit\"",
+        "\"Lutut ke luar, bukan ke dalam\""
+      ],
+      "commonMistakes": [
+        "Lutut runtuh ke dalam (valgus collapse)",
+        "Condong ke depan dengan dada turun",
+        "Naik ke jari kaki/tumit terangkat",
+        "Tidak mencapai kedalaman yang cukup",
+        "Membungkuk punggung bawah",
+        "Berat badan bergeser ke jari kaki"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Kuasai gerakan berat badan dengan kedalaman dan kontrol yang tepat",
+          "exercises": [
+            "Box Squat",
+            "Goblet Squat",
+            "Wall Squat",
+            "Supported Squat"
+          ],
+          "focus": [
+            "Mobilitas",
+            "Pola dasar",
+            "Pencapaian kedalaman",
+            "Keseimbangan"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Tambahkan beban eksternal sambil mempertahankan bentuk sempurna",
+          "exercises": [
+            "Front Squat",
+            "Back Squat",
+            "Overhead Squat",
+            "Bulgarian Split Squat"
+          ],
+          "focus": [
+            "Progres beban",
+            "Kekuatan unilateral",
+            "Stabilitas core",
+            "Pengembangan daya"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Variasi kompleks dan pengembangan kekuatan maksimal",
+          "exercises": [
+            "Pistol Squat",
+            "Jump Squat",
+            "Single-leg Box Squat",
+            "Pause Squats"
+          ],
+          "focus": [
+            "Penguasaan unilateral",
+            "Daya ledak",
+            "Stabilitas lanjutan",
+            "Aplikasi spesifik olahraga"
+          ]
+        }
+      ],
+      "exercises": [
+        "Air Squat",
+        "Goblet Squat",
+        "Front Squat",
+        "Back Squat",
+        "Overhead Squat",
+        "Bulgarian Split Squat",
+        "Jump Squat",
+        "Pistol Squat"
+      ],
+      "benefits": [
+        "Membangun kekuatan dan daya tubuh bagian bawah",
+        "Meningkatkan mobilitas pinggul dan pergelangan kaki",
+        "Memperkuat stabilitas core",
+        "Menunjang performa atletik",
+        "Penting untuk aktivitas sehari-hari",
+        "Mengembangkan rantai posterior"
+      ]
+    },
+    {
+      "id": "hinge-pattern",
+      "name": "Pola Hip Hinge",
+      "description": "Gerakan yang ditandai dengan fleksi pinggul dengan tekukan lutut minimal. Penting untuk mengangkat objek dari lantai dan mengembangkan kekuatan rantai posterior.",
+      "primaryMuscles": [
+        "Hamstring",
+        "Glutes",
+        "Punggung Bawah",
+        "Core"
+      ],
+      "keyPrinciples": [
+        "Pinggul bergerak mundur terlebih dahulu dan memimpin gerakan",
+        "Tekukan lutut minimal sepanjang gerakan",
+        "Menjaga lengkungan tulang belakang netral",
+        "Bebankan pada rantai posterior",
+        "Jaga berat di tumit"
+      ],
+      "formCues": [
+        "\"Dorong pinggul ke dinding di belakang\"",
+        "\"Membungkuk di pinggul, bukan di pinggang\"",
+        "\"Rasakan peregangan di hamstring\"",
+        "\"Dada tegak, bahu ke belakang\"",
+        "\"Dorong pinggul ke depan untuk berdiri\""
+      ],
+      "commonMistakes": [
+        "Membungkukkan punggung alih-alih hinge di pinggul",
+        "Terlalu banyak menekuk lutut (berubah menjadi squat)",
+        "Berat badan bergeser ke jari kaki",
+        "Tidak mencapai ekstensi pinggul penuh di atas",
+        "Hiperekstensi punggung di posisi atas",
+        "Memimpin dengan lutut alih-alih pinggul"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Pelajari mekanik hip hinge yang tepat tanpa beban",
+          "exercises": [
+            "Hip Hinge to Wall",
+            "Glute Bridge",
+            "Bird Dog",
+            "Good Morning (unweighted)"
+          ],
+          "focus": [
+            "Mobilitas pinggul",
+            "Aktivasi rantai posterior",
+            "Pola gerakan",
+            "Stabilitas core"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Tambahkan beban sambil mempertahankan pola hinge sempurna",
+          "exercises": [
+            "Romanian Deadlift",
+            "Kettlebell Swing",
+            "Deadlift",
+            "Single-leg RDL"
+          ],
+          "focus": [
+            "Progres beban",
+            "Stabilitas unilateral",
+            "Pengembangan daya",
+            "Kekuatan hamstring"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Variasi kompleks dan pengembangan kekuatan maksimal",
+          "exercises": [
+            "Sumo Deadlift",
+            "Deficit Deadlift",
+            "Single-leg Deadlift",
+            "Snatch-grip Deadlift"
+          ],
+          "focus": [
+            "Kekuatan maksimal",
+            "Variasi lanjutan",
+            "Kecepatan dan daya",
+            "Aplikasi spesifik olahraga"
+          ]
+        }
+      ],
+      "exercises": [
+        "Deadlift",
+        "Romanian Deadlift",
+        "Good Morning",
+        "Kettlebell Swing",
+        "Hip Thrust",
+        "Single-leg Deadlift",
+        "Glute Bridge"
+      ],
+      "benefits": [
+        "Mengembangkan kekuatan rantai posterior",
+        "Meningkatkan mobilitas dan fleksibilitas pinggul",
+        "Mencegah cedera punggung bawah",
+        "Penting untuk performa atletik",
+        "Membangun kekuatan fungsional",
+        "Memperbaiki postur"
+      ]
+    },
+    {
+      "id": "push-pattern",
+      "name": "Pola Push",
+      "description": "Gerakan yang melibatkan mendorong objek menjauh dari tubuh. Fundamental untuk kekuatan tubuh bagian atas dan daya tekan pada bidang horizontal dan vertikal.",
+      "primaryMuscles": [
+        "Dada",
+        "Bahu",
+        "Triceps",
+        "Core"
+      ],
+      "keyPrinciples": [
+        "Menjaga dasar penyangga yang stabil",
+        "Core tetap aktif sepanjang gerakan",
+        "Rentang gerak penuh",
+        "Kontrol fase eksentrik dan konsentrik",
+        "Gerakan skapula yang tepat"
+      ],
+      "formCues": [
+        "\"Dorong lantai menjauh dari tubuh\"",
+        "\"Jaga tubuh dalam garis lurus\"",
+        "\"Dorong melalui telapak tangan\"",
+        "\"Kencangkan glutes\"",
+        "\"Tekan dalam garis lurus\""
+      ],
+      "commonMistakes": [
+        "Siku terlalu terbuka (90 derajat)",
+        "Pinggul melorot atau terangkat",
+        "Rentang gerak tidak penuh",
+        "Menekan dalam jalur melengkung",
+        "Core tidak aktif dengan benar",
+        "Posisi kepala salah (menengadah/menunduk)"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Membangun kekuatan dorong dasar dan pola gerakan",
+          "exercises": [
+            "Wall Push-up",
+            "Incline Push-up",
+            "Knee Push-up",
+            "Assisted Dip"
+          ],
+          "focus": [
+            "Pola gerakan",
+            "Kekuatan dasar",
+            "Stabilitas core",
+            "Rentang gerak"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Maju ke berat badan penuh dan tambahkan beban eksternal",
+          "exercises": [
+            "Push-up",
+            "Dip",
+            "Overhead Press",
+            "Bench Press"
+          ],
+          "focus": [
+            "Penguasaan berat badan penuh",
+            "Progres beban",
+            "Tantangan stabilitas",
+            "Pengembangan daya"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Variasi kompleks dan pengembangan kekuatan maksimal",
+          "exercises": [
+            "Handstand Push-up",
+            "One-arm Push-up",
+            "Weighted Dips",
+            "Explosive Push-ups"
+          ],
+          "focus": [
+            "Kekuatan unilateral",
+            "Daya ledak",
+            "Stabilitas lanjutan",
+            "Kekuatan maksimal"
+          ]
+        }
+      ],
+      "exercises": [
+        "Push-up",
+        "Overhead Press",
+        "Bench Press",
+        "Dip",
+        "Handstand Push-up",
+        "Incline Press",
+        "Pike Push-up"
+      ],
+      "benefits": [
+        "Membangun kekuatan dorong tubuh bagian atas",
+        "Mengembangkan stabilitas bahu",
+        "Meningkatkan kekuatan core",
+        "Memperkuat daya tekan fungsional",
+        "Menunjang aktivitas sehari-hari",
+        "Membangun otot dada dan lengan"
+      ]
+    },
+    {
+      "id": "pull-pattern",
+      "name": "Pola Pull",
+      "description": "Gerakan yang melibatkan menarik objek menuju tubuh. Krusial untuk pengembangan tubuh bagian atas yang seimbang dan kesehatan postural.",
+      "primaryMuscles": [
+        "Lats",
+        "Rhomboid",
+        "Middle Traps",
+        "Rear Delts",
+        "Biceps"
+      ],
+      "keyPrinciples": [
+        "Mulai tarikan dengan otot punggung, bukan lengan",
+        "Rapatkan tulang belikat",
+        "Rentang gerak penuh (peregangan penuh ke kontraksi penuh)",
+        "Kontrol bagian negatif",
+        "Menjaga tulang belakang netral"
+      ],
+      "formCues": [
+        "\"Tarik dengan punggung, bukan lengan\"",
+        "\"Rapatkan tulang belikat\"",
+        "\"Pimpin dengan siku\"",
+        "\"Bayangkan menarik siku ke kantong belakang\"",
+        "\"Rasakan regangan di bawah\""
+      ],
+      "commonMistakes": [
+        "Menggunakan lengan alih-alih otot punggung",
+        "Tidak mencapai rentang gerak penuh",
+        "Mengayun atau menggunakan momentum",
+        "Tidak merapatkan tulang belikat",
+        "Postur kepala ke depan",
+        "Mengangkat bahu ke telinga"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Mengembangkan kekuatan tarik dasar dan aktivasi otot punggung",
+          "exercises": [
+            "Bent-over Row (light)",
+            "Band Pull-aparts",
+            "Inverted Row",
+            "Lat Pulldown"
+          ],
+          "focus": [
+            "Aktivasi otot punggung",
+            "Pola gerakan",
+            "Kekuatan postural",
+            "Mobilitas skapula"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Maju ke tarikan berat badan dan beban lebih berat",
+          "exercises": [
+            "Pull-up",
+            "Chin-up",
+            "Barbell Row",
+            "T-Bar Row"
+          ],
+          "focus": [
+            "Penguasaan berat badan",
+            "Progres beban",
+            "Tarikan vertikal",
+            "Pengembangan kekuatan"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Variasi kompleks dan pengembangan kekuatan maksimal",
+          "exercises": [
+            "Weighted Pull-ups",
+            "One-arm Row",
+            "Muscle-up",
+            "Wide-grip Pull-ups"
+          ],
+          "focus": [
+            "Progres berbeban",
+            "Kekuatan unilateral",
+            "Gerakan lanjutan",
+            "Pengembangan daya"
+          ]
+        }
+      ],
+      "exercises": [
+        "Pull-up",
+        "Chin-up",
+        "Bent-over Row",
+        "Lat Pulldown",
+        "Face Pull",
+        "Inverted Row",
+        "Single-arm Row"
+      ],
+      "benefits": [
+        "Membangun kekuatan punggung dan tarikan",
+        "Memperbaiki postur dan kesehatan bahu",
+        "Menyeimbangkan gerakan dorong",
+        "Mengembangkan kekuatan cengkeraman",
+        "Mengurangi risiko cedera",
+        "Meningkatkan performa atletik"
+      ]
+    },
+    {
+      "id": "carry-pattern",
+      "name": "Pola Carry",
+      "description": "Gerakan membawa beban yang menantang cengkeraman, stabilitas core, dan kekuatan seluruh tubuh. Penting untuk kekuatan fungsional dan aplikasi dunia nyata.",
+      "primaryMuscles": [
+        "Core",
+        "Traps",
+        "Lengan Bawah",
+        "Glutes",
+        "Bahu"
+      ],
+      "keyPrinciples": [
+        "Menjaga postur tegak sepanjang gerakan",
+        "Aktifkan core untuk mencegah fleksi lateral",
+        "Jaga bahu ke belakang dan bawah",
+        "Daya tahan kekuatan cengkeraman",
+        "Pernapasan terkontrol di bawah beban"
+      ],
+      "formCues": [
+        "\"Berdiri tegak seperti tentara\"",
+        "\"Jangan biarkan beban menarik ke samping\"",
+        "\"Kencangkan pegangan dengan erat\"",
+        "\"Langkah besar, jangan menyeret\"",
+        "\"Bernapas dengan stabil\""
+      ],
+      "commonMistakes": [
+        "Condong ke satu sisi saat carry unilateral",
+        "Mengangkat bahu ke telinga",
+        "Mengambil langkah kecil menyeret",
+        "Menahan napas saat carry",
+        "Postur kepala ke depan",
+        "Membiarkan tulang belakang fleksi atau ekstensi berlebihan"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Membangun kapasitas carry dasar dan kekuatan postural",
+          "exercises": [
+            "Farmers Walk (light)",
+            "Suitcase Carry (light)",
+            "Front-loaded Carry",
+            "Briefcase Carry"
+          ],
+          "focus": [
+            "Daya tahan postural",
+            "Kekuatan cengkeraman dasar",
+            "Stabilitas core",
+            "Kualitas gerakan"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Tingkatkan beban dan variasikan posisi carry",
+          "exercises": [
+            "Heavy Farmers Walk",
+            "Single-arm Carry",
+            "Overhead Carry",
+            "Mixed Carries"
+          ],
+          "focus": [
+            "Progres beban",
+            "Tantangan unilateral",
+            "Tuntutan stabilitas",
+            "Kapasitas kerja"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Carry kompleks dan beban maksimal",
+          "exercises": [
+            "Yoke Walk",
+            "Sandbag Carry",
+            "Keg Carry",
+            "Atlas Stone Carry"
+          ],
+          "focus": [
+            "Beban maksimal",
+            "Objek tidak beraturan",
+            "Persiapan kompetisi",
+            "Aplikasi khusus"
+          ]
+        }
+      ],
+      "exercises": [
+        "Farmers Walk",
+        "Suitcase Carry",
+        "Front-loaded Carry",
+        "Overhead Carry",
+        "Mixed Carry",
+        "Sandbag Carry",
+        "Keg Carry"
+      ],
+      "benefits": [
+        "Mengembangkan kekuatan fungsional",
+        "Meningkatkan kekuatan cengkeraman dan lengan bawah",
+        "Membangun stabilitas dan daya tahan core",
+        "Memperkuat kekuatan postural",
+        "Transfer kekuatan dunia nyata",
+        "Meningkatkan kapasitas kerja"
+      ]
+    },
+    {
+      "id": "rotation-pattern",
+      "name": "Pola Rotasi",
+      "description": "Gerakan yang melibatkan rotasi di sekitar sumbu tubuh. Penting untuk performa atletik, kekuatan core, dan gerakan fungsional sehari-hari.",
+      "primaryMuscles": [
+        "Core",
+        "Oblique",
+        "Glutes",
+        "Bahu"
+      ],
+      "keyPrinciples": [
+        "Rotasi dari core, bukan hanya lengan",
+        "Menjaga dasar penyangga yang stabil",
+        "Kontrol kedua arah rotasi",
+        "Jaga tulang belakang netral saat rotasi",
+        "Hasilkan daya dari pinggul dan core"
+      ],
+      "formCues": [
+        "\"Rotasi dari pusar\"",
+        "\"Jaga pinggul tetap persegi\"",
+        "\"Putar seluruh torso, bukan hanya lengan\"",
+        "\"Rasakan core bekerja\"",
+        "\"Kontrol kembali ke tengah\""
+      ],
+      "commonMistakes": [
+        "Rotasi hanya di bahu, bukan core",
+        "Fleksi tulang belakang berlebihan saat rotasi",
+        "Tidak mengontrol fase eksentrik",
+        "Menggunakan momentum alih-alih kekuatan",
+        "Menahan napas saat gerakan",
+        "Rotasi terlalu jauh melampaui rentang alami"
+      ],
+      "progressions": [
+        {
+          "level": "Beginner",
+          "description": "Pelajari mekanik rotasi yang tepat dan aktivasi core",
+          "exercises": [
+            "Seated Russian Twist",
+            "Standing Wood Chop",
+            "Bird Dog Rotations",
+            "Dead Bug Variations"
+          ],
+          "focus": [
+            "Pola gerakan",
+            "Aktivasi core",
+            "Stabilitas",
+            "Rentang gerak"
+          ]
+        },
+        {
+          "level": "Intermediate",
+          "description": "Tambahkan resistensi dan gerakan dinamis",
+          "exercises": [
+            "Cable Wood Chop",
+            "Medicine Ball Slams",
+            "Landmine Rotations",
+            "Russian Twists with Weight"
+          ],
+          "focus": [
+            "Progres beban",
+            "Pengembangan daya",
+            "Stabilitas dinamis",
+            "Koordinasi"
+          ]
+        },
+        {
+          "level": "Advanced",
+          "description": "Pola rotasi kompleks dan gerakan spesifik olahraga",
+          "exercises": [
+            "Turkish Get-up",
+            "Rotational Throws",
+            "Single-arm Overhead Press",
+            "Windmills"
+          ],
+          "focus": [
+            "Pola kompleks",
+            "Daya spesifik olahraga",
+            "Stabilitas lanjutan",
+            "Integrasi"
+          ]
+        }
+      ],
+      "exercises": [
+        "Russian Twist",
+        "Wood Chop",
+        "Turkish Get-up",
+        "Landmine Rotation",
+        "Medicine Ball Slam",
+        "Windmill",
+        "Half-kneeling Chop"
+      ],
+      "benefits": [
+        "Mengembangkan kekuatan core rotasional",
+        "Meningkatkan performa atletik",
+        "Memperkuat mobilitas tulang belakang",
+        "Membangun pola gerakan fungsional",
+        "Mengurangi risiko cedera",
+        "Meningkatkan koordinasi"
+      ]
+    }
+  ],
+  "trainingPrinciples": [
+    {
+      "id": "progressive-overload",
+      "name": "Beban Progresif",
+      "category": "Beban Progresif",
+      "description": "Prinsip dasar bahwa untuk terus mengalami peningkatan, Anda harus secara bertahap meningkatkan tuntutan yang diberikan pada tubuh dari waktu ke waktu.",
+      "keyPoints": [
+        "Peningkatan stimulus latihan secara bertahap",
+        "Dapat dicapai melalui berbagai variabel",
+        "Harus konsisten dan sistematis",
+        "Membentuk fondasi dari semua adaptasi latihan",
+        "Mencegah plateau dan meningkatkan kemajuan berkelanjutan"
+      ],
+      "application": [
+        "Tingkatkan beban 1-2 kg per minggu untuk pemula",
+        "Tambahkan 1-2 repetisi per set bila memungkinkan",
+        "Kurangi waktu istirahat antar set",
+        "Tingkatkan volume latihan (set x repetisi)",
+        "Perbaiki rentang gerak atau waktu di bawah tekanan",
+        "Tingkatkan frekuensi latihan"
+      ],
+      "examples": [
+        "Minggu 1: Bench Press 3x8 @ 60kg",
+        "Minggu 2: Bench Press 3x8 @ 62,5kg",
+        "Minggu 3: Bench Press 3x9 @ 62,5kg",
+        "Minggu 4: Bench Press 3x8 @ 65kg",
+        "Bodyweight: Minggu 1: 10 push-up, Minggu 2: 12 push-up",
+        "Lari: Minggu 1: 3 km, Minggu 2: 3,5 km"
+      ],
+      "commonMistakes": [
+        "Meningkatkan beban terlalu cepat (lebih dari 10% per minggu)",
+        "Hanya fokus pada beban, mengabaikan variabel lain",
+        "Tidak melacak kemajuan dengan benar",
+        "Melewatkan minggu deload",
+        "Menambah volume dan intensitas bersamaan",
+        "Mengabaikan penurunan teknik demi beban lebih berat"
+      ],
+      "relatedPrinciples": [
+        "Spesifisitas",
+        "Pemulihan",
+        "Variasi Individual"
+      ]
+    },
+    {
+      "id": "specificity",
+      "name": "Spesifisitas (Prinsip SAID)",
+      "category": "Adaptasi",
+      "description": "Adaptasi Spesifik terhadap Tuntutan yang Diberikan - tubuh Anda beradaptasi secara khusus terhadap jenis stres yang Anda berikan padanya.",
+      "keyPoints": [
+        "Adaptasi spesifik terhadap stimulus latihan",
+        "Spesifisitas sistem energi sangat penting",
+        "Spesifisitas pola gerakan sangat berpengaruh",
+        "Spesifisitas kecepatan dan beban berlaku",
+        "Latihan harus sesuai dengan tujuan Anda"
+      ],
+      "application": [
+        "Latih pola gerakan yang ingin Anda tingkatkan",
+        "Gunakan sistem energi yang mirip dengan olahraga/tujuan Anda",
+        "Berlatih pada kecepatan yang relevan dengan aktivitas Anda",
+        "Sertakan keterampilan khusus olahraga dalam latihan",
+        "Sesuaikan beban latihan dengan tuntutan performa"
+      ],
+      "examples": [
+        "Pelari maraton fokus pada pembangunan dasar aerobik",
+        "Powerlifter berlatih squat, bench press, deadlift secara khusus",
+        "Perenang menghabiskan sebagian besar waktu di kolam",
+        "Pemain basket berlatih lompat dan perubahan arah cepat",
+        "Atlet CrossFit berlatih gerakan bervariasi intensitas tinggi"
+      ],
+      "commonMistakes": [
+        "Berlatih kebugaran umum padahal ada tujuan spesifik",
+        "Hanya berlatih dalam satu rentang repetisi untuk tujuan kekuatan",
+        "Mengabaikan kualitas gerakan untuk keterampilan kompleks",
+        "Tidak berlatih dalam kondisi kompetisi",
+        "Fokus pada kelemahan sambil mengabaikan kekuatan"
+      ],
+      "relatedPrinciples": [
+        "Beban Progresif",
+        "Variasi Individual"
+      ]
+    },
+    {
+      "id": "recovery",
+      "name": "Pemulihan dan Superkompensasi",
+      "category": "Pemulihan",
+      "description": "Adaptasi terjadi selama periode istirahat. Pemulihan yang tepat memungkinkan tubuh membangun kembali lebih kuat dari sebelumnya.",
+      "keyPoints": [
+        "Pertumbuhan terjadi saat istirahat, bukan saat latihan",
+        "Superkompensasi memerlukan waktu pemulihan yang cukup",
+        "Tidur adalah alat pemulihan paling penting",
+        "Waktu nutrisi mempengaruhi pemulihan",
+        "Pemulihan aktif dapat meningkatkan adaptasi"
+      ],
+      "application": [
+        "Tidur berkualitas 7-9 jam setiap malam",
+        "Rencanakan hari istirahat di antara sesi intensif",
+        "Gunakan pemulihan aktif (jalan kaki, gerakan ringan)",
+        "Kelola stres hidup untuk meningkatkan pemulihan latihan",
+        "Atur nutrisi pasca latihan dalam 2 jam",
+        "Dengarkan sinyal kelelahan tubuh Anda"
+      ],
+      "examples": [
+        "Tidur 8+ jam untuk produksi hormon optimal",
+        "Beri jeda 48-72 jam antara latihan kelompok otot yang sama",
+        "Yoga ringan atau jalan kaki pada hari libur",
+        "Makanan pasca latihan dengan protein dan karbohidrat",
+        "Kurangi volume latihan saat stres hidup tinggi"
+      ],
+      "commonMistakes": [
+        "Berlatih meski lelah tanpa istirahat yang cukup",
+        "Tidur kurang dari 6 jam secara teratur",
+        "Melakukan latihan intensitas tinggi setiap hari",
+        "Mengabaikan stres dari kehidupan di luar gym",
+        "Tidak makan cukup untuk mendukung pemulihan",
+        "Mengira nyeri otot sama dengan latihan yang efektif"
+      ],
+      "relatedPrinciples": [
+        "Beban Progresif",
+        "Variasi Individual"
+      ]
+    },
+    {
+      "id": "periodization",
+      "name": "Periodisasi",
+      "category": "Periodisasi",
+      "description": "Perencanaan latihan sistematis yang memvariasikan intensitas, volume, dan spesifisitas dari waktu ke waktu untuk mengoptimalkan performa dan mencegah overtraining.",
+      "keyPoints": [
+        "Memvariasikan stimulus latihan dari waktu ke waktu",
+        "Mencegah kejenuhan dan plateau",
+        "Memuncakkan performa untuk waktu tertentu",
+        "Mengelola akumulasi kelelahan",
+        "Menyeimbangkan siklus stres dan pemulihan"
+      ],
+      "application": [
+        "Rencanakan latihan dalam mesosiklus (4-6 minggu)",
+        "Variasikan intensitas dan volume secara terbalik",
+        "Sertakan minggu deload setiap 4-6 minggu",
+        "Puncak untuk kompetisi atau tes",
+        "Gunakan fase latihan berbeda (hipertrofi, kekuatan, power)",
+        "Sesuaikan latihan berdasarkan keadaan hidup"
+      ],
+      "examples": [
+        "Blok 1: Volume tinggi, intensitas sedang (hipertrofi)",
+        "Blok 2: Volume sedang, intensitas tinggi (kekuatan)",
+        "Blok 3: Volume rendah, intensitas sangat tinggi (puncak)",
+        "Minggu 1-3: Membangun, Minggu 4: Deload (kurangi volume 40-60%)",
+        "Off-season: Kebugaran umum, In-season: Spesifik olahraga"
+      ],
+      "commonMistakes": [
+        "Berlatih dengan intensitas tinggi sepanjang tahun",
+        "Tidak pernah mengambil minggu deload",
+        "Tidak merencanakan puncak untuk acara penting",
+        "Mengubah program secara acak tanpa tujuan",
+        "Mengabaikan hubungan volume-intensitas"
+      ],
+      "relatedPrinciples": [
+        "Beban Progresif",
+        "Pemulihan",
+        "Variasi Individual"
+      ]
+    },
+    {
+      "id": "individual-variation",
+      "name": "Variasi Individual",
+      "category": "Pemrograman",
+      "description": "Setiap orang merespon latihan secara berbeda berdasarkan genetik, pengalaman, gaya hidup, dan kapasitas pemulihan.",
+      "keyPoints": [
+        "Tidak ada satu program yang cocok untuk semua orang",
+        "Kebutuhan pemulihan sangat bervariasi",
+        "Usia latihan mempengaruhi tingkat adaptasi",
+        "Genetik mempengaruhi respon terhadap stimulus berbeda",
+        "Faktor gaya hidup mempengaruhi kapasitas latihan"
+      ],
+      "application": [
+        "Mulai konservatif dan sesuaikan berdasarkan respon",
+        "Lacak metrik individual (tidur, stres, performa)",
+        "Modifikasi program berdasarkan keadaan hidup",
+        "Pertimbangkan riwayat latihan saat programming",
+        "Perhitungkan kekuatan dan kelemahan individual",
+        "Sesuaikan kebutuhan pemulihan berdasarkan usia dan pengalaman"
+      ],
+      "examples": [
+        "Pemula: Kemajuan dengan 3x/minggu, Lanjutan: Butuh 5-6x/minggu",
+        "Beberapa merespon lebih baik pada volume tinggi, lainnya pada intensitas tinggi",
+        "Stres dari pekerjaan mungkin memerlukan pengurangan beban latihan",
+        "Atlet yang lebih tua membutuhkan lebih banyak waktu pemulihan",
+        "Tipe tubuh berbeda unggul dalam latihan berbeda"
+      ],
+      "commonMistakes": [
+        "Mengikuti program tanpa modifikasi",
+        "Membandingkan kemajuan Anda dengan orang lain",
+        "Tidak menyesuaikan dengan stres hidup atau usia",
+        "Mengabaikan kekuatan dan kelemahan individual",
+        "Menggunakan program yang sama tanpa mempertimbangkan tingkat pengalaman"
+      ],
+      "relatedPrinciples": [
+        "Pemulihan",
+        "Beban Progresif",
+        "Periodisasi"
+      ]
+    },
+    {
+      "id": "reversibility",
+      "name": "Reversibilitas (Gunakan atau Hilang)",
+      "category": "Adaptasi",
+      "description": "Adaptasi latihan bersifat reversibel. Ketika Anda berhenti berlatih, Anda akan kehilangan adaptasi yang telah diperoleh.",
+      "keyPoints": [
+        "Adaptasi memudar tanpa stimulus berkelanjutan",
+        "Kualitas berbeda memudar pada tingkat berbeda",
+        "Penghentian total menyebabkan penurunan lebih cepat",
+        "Pemeliharaan memerlukan volume lebih sedikit daripada membangun",
+        "Beberapa adaptasi lebih tahan terhadap kehilangan"
+      ],
+      "application": [
+        "Rencanakan fase pemeliharaan selama istirahat",
+        "Gunakan dosis efektif minimum selama periode sibuk",
+        "Prioritaskan kualitas gerakan selama fase volume rendah",
+        "Rencanakan sesi latihan singkat daripada istirahat total",
+        "Fokus pada mempertahankan kekuatan dan pola gerakan"
+      ],
+      "examples": [
+        "Kekuatan menurun 10-15% setelah 2 minggu tidak latihan",
+        "Kebugaran kardio menurun lebih cepat daripada kekuatan",
+        "Adaptasi berbasis keterampilan memudar cepat tanpa latihan",
+        "1-2 sesi/minggu dapat mempertahankan sebagian besar adaptasi",
+        "Kualitas gerakan memburuk tanpa latihan teratur"
+      ],
+      "commonMistakes": [
+        "Mengambil istirahat panjang tanpa latihan pemeliharaan",
+        "Mengasumsikan dapat kembali ke level sebelumnya dengan cepat",
+        "Tidak merencanakan keadaan hidup yang mengganggu latihan",
+        "Mentalitas semua atau tidak sama sekali (latihan keras atau tidak sama sekali)",
+        "Mengabaikan pentingnya pemeliharaan gerakan"
+      ],
+      "relatedPrinciples": [
+        "Beban Progresif",
+        "Spesifisitas"
+      ]
+    },
+    {
+      "id": "minimum-effective-dose",
+      "name": "Dosis Efektif Minimum",
+      "category": "Pemrograman",
+      "description": "Jumlah latihan terkecil yang menghasilkan adaptasi yang diinginkan. Lebih banyak tidak selalu lebih baik.",
+      "keyPoints": [
+        "Kualitas lebih penting daripada kuantitas dalam latihan",
+        "Volume berlebihan dapat mengganggu pemulihan",
+        "Efisiensi memungkinkan prioritas hidup lainnya",
+        "Dosis minimum individual bervariasi",
+        "Fokus pada aktivitas berdampak tertinggi"
+      ],
+      "application": [
+        "Mulai dengan gerakan compound dasar",
+        "Gunakan aturan 80/20 - fokus pada latihan berdampak terbesar",
+        "Prioritaskan konsistensi daripada kesempurnaan",
+        "Mulai dengan 2-3 hari latihan per minggu",
+        "Fokus pada beban progresif daripada volume latihan",
+        "Beri pemulihan yang cukup antar sesi"
+      ],
+      "examples": [
+        "2-3 sesi full-body/minggu untuk pemula",
+        "3-5 gerakan compound per sesi",
+        "45-60 menit termasuk pemanasan dan pendinginan",
+        "Kekuatan: 3x5 lift utama, 2-3x/minggu",
+        "Kardio: 20-30 menit, 2-3x/minggu"
+      ],
+      "commonMistakes": [
+        "Berpikir lebih banyak latihan selalu lebih baik",
+        "Menambah volume sebelum menguasai dasar-dasar",
+        "Berlatih meski lelah secara konsisten",
+        "Menyalin program atlet lanjutan sebagai pemula",
+        "Tidak memberi waktu untuk adaptasi terjadi"
+      ],
+      "relatedPrinciples": [
+        "Pemulihan",
+        "Variasi Individual"
+      ]
+    },
+    {
+      "id": "nutrition-timing",
+      "name": "Nutrisi untuk Latihan",
+      "category": "Nutrisi",
+      "description": "Waktu dan komposisi nutrisi yang tepat mendukung adaptasi latihan, performa, dan pemulihan.",
+      "keyPoints": [
+        "Bahan bakar performa dan pemulihan melalui makanan",
+        "Waktu penting untuk optimisasi",
+        "Asupan protein mendukung perkembangan otot",
+        "Karbohidrat menjadi bahan bakar latihan intensitas tinggi",
+        "Hidrasi mempengaruhi performa secara signifikan"
+      ],
+      "application": [
+        "Makan protein sepanjang hari (20-30g per makanan)",
+        "Konsumsi karbohidrat di sekitar sesi latihan",
+        "Makanan pasca latihan dalam 2 jam setelah latihan",
+        "Tetap terhidrasi sebelum, selama, dan setelah olahraga",
+        "Sesuaikan kalori dengan tuntutan latihan dan tujuan"
+      ],
+      "examples": [
+        "Pra-latihan: Pisang dan kopi 30-60 menit sebelumnya",
+        "Pasca-latihan: Protein shake dan karbohidrat dalam 30 menit",
+        "Harian: 2,2g protein per kg berat badan",
+        "Hari latihan: Lebih banyak karbohidrat, hari pemulihan: lebih banyak lemak",
+        "Hidrasi: Urin jernih sebagai indikator hidrasi"
+      ],
+      "commonMistakes": [
+        "Berlatih dalam keadaan puasa saat performa penting",
+        "Tidak makan cukup untuk mendukung tuntutan latihan",
+        "Mengabaikan jendela nutrisi pasca latihan",
+        "Asupan protein tidak cukup untuk pembentukan otot",
+        "Dehidrasi mempengaruhi performa dan pemulihan"
+      ],
+      "relatedPrinciples": [
+        "Pemulihan",
+        "Variasi Individual"
+      ]
+    }
+  ],
+  "progressionRules": [
+    {
+      "id": "linear-weight",
+      "name": "Linear Weight Progression",
+      "description": "Increase weight by a fixed amount each successful session",
+      "type": "linear",
+      "parameters": {
+        "increment": 2.5,
+        "incrementType": "weight",
+        "failureThreshold": 3
+      }
+    },
+    {
+      "id": "linear-reps",
+      "name": "Linear Rep Progression",
+      "description": "Increase reps by 1-2 each session until max, then increase weight",
+      "type": "linear",
+      "parameters": {
+        "increment": 1,
+        "incrementType": "reps",
+        "failureThreshold": 2
+      }
+    },
+    {
+      "id": "double-progression",
+      "name": "Double Progression",
+      "description": "Increase reps first, then weight when rep range is maxed",
+      "type": "double_progression",
+      "parameters": {
+        "minReps": 8,
+        "maxReps": 12,
+        "increment": 5,
+        "incrementType": "weight",
+        "failureThreshold": 3
+      }
+    },
+    {
+      "id": "percentage-based",
+      "name": "Percentage-Based Progression",
+      "description": "Increase weight based on percentage of current max",
+      "type": "percentage",
+      "parameters": {
+        "increment": 2.5,
+        "incrementType": "percentage",
+        "failureThreshold": 2
+      }
+    },
+    {
+      "id": "rpe-based",
+      "name": "RPE-Based Progression",
+      "description": "Progress based on Rate of Perceived Exertion feedback",
+      "type": "rpe_based",
+      "parameters": {
+        "targetRPE": 8,
+        "increment": 2.5,
+        "incrementType": "weight",
+        "failureThreshold": 2
+      }
+    },
+    {
+      "id": "time-progression",
+      "name": "Time-Based Progression",
+      "description": "Increase duration or reduce rest time progressively",
+      "type": "time_based",
+      "parameters": {
+        "increment": 15,
+        "incrementType": "time",
+        "failureThreshold": 3
+      }
+    }
+  ],
+  "nutrition": {
+    "tips": [
+      {
+        "id": "pre-1",
+        "title": "Isi Energi 30-60 Menit Sebelumnya",
+        "description": "Makan makanan ringan dengan karbohidrat dan protein sedang 30-60 menit sebelum workout untuk energi optimal.",
+        "category": "pre-workout",
+        "priority": "high",
+        "timing": "30-60 menit sebelum workout"
+      },
+      {
+        "id": "pre-2",
+        "title": "Hindari Lemak Berat Sebelum Latihan",
+        "description": "Lewati makanan berlemak tinggi sebelum workout karena butuh waktu lama dicerna dan dapat menyebabkan ketidaknyamanan.",
+        "category": "pre-workout",
+        "priority": "medium",
+        "timing": "2-3 jam sebelum workout"
+      },
+      {
+        "id": "pre-3",
+        "title": "Sumber Energi Cepat",
+        "description": "Camilan pre-workout yang baik: pisang dengan madu, oatmeal, atau energy bar kecil.",
+        "category": "pre-workout",
+        "priority": "medium",
+        "timing": "15-30 menit sebelum workout"
+      },
+      {
+        "id": "post-1",
+        "title": "Protein dalam 30 Menit",
+        "description": "Konsumsi 20-40g protein dalam 30 menit setelah latihan untuk memaksimalkan sintesis protein otot.",
+        "category": "post-workout",
+        "priority": "high",
+        "timing": "Dalam 30 menit setelah workout"
+      },
+      {
+        "id": "post-2",
+        "title": "Pengisian Karbohidrat",
+        "description": "Sertakan karbohidrat setelah workout untuk mengisi kembali cadangan glikogen, terutama setelah latihan intensif.",
+        "category": "post-workout",
+        "priority": "high",
+        "timing": "Dalam 2 jam setelah workout"
+      },
+      {
+        "id": "post-3",
+        "title": "Ide Makanan Pemulihan",
+        "description": "Makanan post-workout yang bagus: protein shake dengan buah, ayam dengan nasi, atau Greek yogurt dengan berry.",
+        "category": "post-workout",
+        "priority": "medium",
+        "timing": "Dalam 1-2 jam setelah workout"
+      },
+      {
+        "id": "hydration-1",
+        "title": "Minum Air Sepanjang Hari",
+        "description": "Targetkan minimal 8-10 gelas air harian, lebih banyak jika latihan intensif atau cuaca panas.",
+        "category": "hydration",
+        "priority": "high"
+      },
+      {
+        "id": "hydration-2",
+        "title": "Hidrasi Awal",
+        "description": "Minum 500-600ml air 2-3 jam sebelum olahraga dan 250ml 15-20 menit sebelumnya.",
+        "category": "hydration",
+        "priority": "high",
+        "timing": "2-3 jam sebelum workout"
+      },
+      {
+        "id": "hydration-3",
+        "title": "Keseimbangan Elektrolit",
+        "description": "Untuk workout lebih dari 60 menit atau berkeringat intensif, pertimbangkan penggantian elektrolit.",
+        "category": "hydration",
+        "priority": "medium"
+      },
+      {
+        "id": "general-1",
+        "title": "Makan Beraneka Warna",
+        "description": "Sertakan berbagai buah dan sayuran berwarna untuk memastikan asupan mikronutrien yang cukup.",
+        "category": "general",
+        "priority": "high"
+      },
+      {
+        "id": "general-2",
+        "title": "Prioritaskan Makanan Utuh",
+        "description": "Basarkan diet pada makanan utuh dan minim proses untuk kepadatan nutrisi dan rasa kenyang yang lebih baik.",
+        "category": "general",
+        "priority": "high"
+      },
+      {
+        "id": "general-3",
+        "title": "Konsistensi Waktu Makan",
+        "description": "Usahakan makan pada waktu yang konsisten setiap hari untuk mengatur metabolisme dan tingkat energi.",
+        "category": "general",
+        "priority": "medium"
+      },
+      {
+        "id": "general-4",
+        "title": "Jangan Lewatkan Sarapan",
+        "description": "Mulai hari dengan sarapan seimbang termasuk protein untuk memulai metabolisme.",
+        "category": "general",
+        "priority": "medium"
+      },
+      {
+        "id": "supplements-1",
+        "title": "Kreatin untuk Daya",
+        "description": "3-5g kreatin monohidrat harian dapat meningkatkan kekuatan dan output daya pada latihan intensitas tinggi.",
+        "category": "supplements",
+        "priority": "medium"
+      },
+      {
+        "id": "supplements-2",
+        "title": "Vitamin D untuk Pemulihan",
+        "description": "Banyak atlet kekurangan Vitamin D, yang penting untuk kesehatan tulang dan fungsi imun.",
+        "category": "supplements",
+        "priority": "medium"
+      },
+      {
+        "id": "supplements-3",
+        "title": "Pendekatan Makanan Pertama",
+        "description": "Usahakan mendapatkan nutrisi dari makanan utuh terlebih dahulu sebelum mempertimbangkan suplementasi.",
+        "category": "supplements",
+        "priority": "high"
+      }
+    ],
+    "mealPlans": [
+      {
+        "id": "performance-1",
+        "name": "Rencana Performa Atletik",
+        "description": "Rencana makan berenergi tinggi dirancang untuk latihan intensif dan performa optimal",
+        "type": "performance",
+        "duration": "1 week",
+        "calories": 2800,
+        "macros": {
+          "protein": 35,
+          "carbs": 45,
+          "fats": 20
+        },
+        "meals": [
+          {
+            "name": "Sarapan",
+            "time": "7:00 AM",
+            "foods": [
+              "Oatmeal dengan pisang dan berry",
+              "Greek yogurt",
+              "Madu",
+              "Almond"
+            ],
+            "calories": 520
+          },
+          {
+            "name": "Camilan Pre-Workout",
+            "time": "9:30 AM",
+            "foods": [
+              "Pisang",
+              "Kopi kecil"
+            ],
+            "calories": 120
+          },
+          {
+            "name": "Post-Workout",
+            "time": "11:30 AM",
+            "foods": [
+              "Protein shake",
+              "Apel"
+            ],
+            "calories": 280
+          },
+          {
+            "name": "Makan Siang",
+            "time": "1:00 PM",
+            "foods": [
+              "Dada ayam panggang",
+              "Nasi merah",
+              "Sayuran campuran",
+              "Minyak zaitun"
+            ],
+            "calories": 650
+          },
+          {
+            "name": "Camilan Sore",
+            "time": "4:00 PM",
+            "foods": [
+              "Greek yogurt dengan kacang"
+            ],
+            "calories": 200
+          },
+          {
+            "name": "Makan Malam",
+            "time": "7:00 PM",
+            "foods": [
+              "Fillet salmon",
+              "Ubi jalar",
+              "Brokoli",
+              "Alpukat"
+            ],
+            "calories": 720
+          },
+          {
+            "name": "Camilan Malam",
+            "time": "9:00 PM",
+            "foods": [
+              "Casein protein shake",
+              "Berry"
+            ],
+            "calories": 310
+          }
+        ]
+      },
+      {
+        "id": "cutting-1",
+        "name": "Rencana Penurunan Lemak",
+        "description": "Rencana terkontrol kalori untuk penurunan lemak sambil mempertahankan massa otot",
+        "type": "cutting",
+        "duration": "4 weeks",
+        "calories": 2000,
+        "macros": {
+          "protein": 40,
+          "carbs": 30,
+          "fats": 30
+        },
+        "meals": [
+          {
+            "name": "Sarapan",
+            "time": "7:00 AM",
+            "foods": [
+              "Putih telur dengan sayuran",
+              "Roti gandum utuh",
+              "Irisan alpukat"
+            ],
+            "calories": 350
+          },
+          {
+            "name": "Pagi Tengah",
+            "time": "10:00 AM",
+            "foods": [
+              "Protein shake",
+              "Segenggam berry"
+            ],
+            "calories": 200
+          },
+          {
+            "name": "Makan Siang",
+            "time": "1:00 PM",
+            "foods": [
+              "Salad ayam panggang",
+              "Dressing minyak zaitun",
+              "Quinoa"
+            ],
+            "calories": 450
+          },
+          {
+            "name": "Pre-Workout",
+            "time": "4:00 PM",
+            "foods": [
+              "Apel dengan selai almond"
+            ],
+            "calories": 180
+          },
+          {
+            "name": "Post-Workout",
+            "time": "6:30 PM",
+            "foods": [
+              "Protein shake"
+            ],
+            "calories": 150
+          },
+          {
+            "name": "Makan Malam",
+            "time": "8:00 PM",
+            "foods": [
+              "Ikan tanpa lemak",
+              "Sayuran kukus",
+              "Ubi jalar kecil"
+            ],
+            "calories": 480
+          },
+          {
+            "name": "Malam",
+            "time": "10:00 PM",
+            "foods": [
+              "Greek yogurt dengan kayu manis"
+            ],
+            "calories": 190
+          }
+        ]
+      },
+      {
+        "id": "bulking-1",
+        "name": "Rencana Pembentukan Otot",
+        "description": "Rencana kalori tinggi fokus pada pertumbuhan otot dan peningkatan kekuatan",
+        "type": "bulking",
+        "duration": "8 weeks",
+        "calories": 3200,
+        "macros": {
+          "protein": 30,
+          "carbs": 50,
+          "fats": 20
+        },
+        "meals": [
+          {
+            "name": "Sarapan",
+            "time": "7:00 AM",
+            "foods": [
+              "Mangkuk besar oatmeal",
+              "Susu murni",
+              "Pisang",
+              "Selai kacang",
+              "Protein powder"
+            ],
+            "calories": 680
+          },
+          {
+            "name": "Pagi Tengah",
+            "time": "10:00 AM",
+            "foods": [
+              "Campuran kacang",
+              "Protein bar"
+            ],
+            "calories": 400
+          },
+          {
+            "name": "Makan Siang",
+            "time": "1:00 PM",
+            "foods": [
+              "Dada ayam besar",
+              "Nasi merah",
+              "Kacang hitam",
+              "Keju",
+              "Sayuran"
+            ],
+            "calories": 750
+          },
+          {
+            "name": "Pre-Workout",
+            "time": "4:00 PM",
+            "foods": [
+              "Pisang",
+              "Kurma",
+              "Kopi"
+            ],
+            "calories": 200
+          },
+          {
+            "name": "Post-Workout",
+            "time": "6:30 PM",
+            "foods": [
+              "Protein shake dengan susu",
+              "Buah"
+            ],
+            "calories": 350
+          },
+          {
+            "name": "Makan Malam",
+            "time": "8:00 PM",
+            "foods": [
+              "Daging sapi tanpa lemak",
+              "Pasta",
+              "Saus marinara",
+              "Roti bawang putih",
+              "Salad"
+            ],
+            "calories": 820
+          }
+        ]
+      }
+    ]
+  }
+}
