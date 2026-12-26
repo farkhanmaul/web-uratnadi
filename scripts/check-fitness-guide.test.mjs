@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { filterExercises, exercisesForMuscle, guideMuscleRegions } from '../src/lib/guide.js';
+import { filterExercises, exercisesForMuscle, guideMuscleRegions, difficultyTone } from '../src/lib/guide.js';
 import {
   calculateTdee,
   calculateOneRm,
@@ -41,6 +41,11 @@ test('guide.json covers all 4 holistic health pillars and practical templates', 
 test('filterExercises and SVG muscle regions map accurately', () => {
   assert.ok(filterExercises(exercises, { query: 'squat' }).length >= 2);
   assert.ok(filterExercises(exercises, { category: 'Push' }).length >= 4);
+  assert.ok(filterExercises(exercises, { difficulty: 'Pemula' }).length >= 3);
+  assert.ok(filterExercises(exercises, { muscle: 'chest' }).length >= 2);
+  assert.equal(difficultyTone('Pemula'), 'pill-ok');
+  assert.equal(difficultyTone('Menengah'), 'pill-warn');
+  assert.equal(difficultyTone('Lanjutan'), 'pill-danger');
   for (const [id] of guideMuscleRegions) {
     assert.ok(exercisesForMuscle(exercises, id).length >= 1, `missing exercises for ${id}`);
   }
@@ -73,9 +78,18 @@ test('all 6 interactive health calculators return accurate values', () => {
   assert.equal(sleep.cycles[1].bedtime, '21:45');
   assert.equal(sleep.caffeineCutoff, '12:45');
 
-  // Edge cases: TDEE cut never exceeds maintain, 1RM Brzycki stays bounded at high reps
+  // Edge cases: TDEE cut never exceeds maintain, 1RM reps=1 & 36, female US Navy, WHtR bands, Karvonen & invalid inputs
   const smallTdee = calculateTdee({ sex: 'female', age: 25, weightKg: 35, heightCm: 140, activityFactor: 1.2 });
   assert.ok(smallTdee.cut <= smallTdee.tdee, `cut (${smallTdee.cut}) must not exceed tdee (${smallTdee.tdee})`);
+  assert.equal(calculateOneRm(0, 5), null);
+  assert.equal(calculateOneRm(100, 1).estimated, 100);
   const highRepRm = calculateOneRm(60, 36);
   assert.ok(highRepRm.estimated < 200, `1RM at 36 reps exploded: ${highRepRm.estimated}`);
+  assert.equal(calculateRunningPace(0, 1800), null);
+  assert.equal(calculateHrZones(26, null).method, 'Tanaka (% Max HR)');
+  assert.equal(calculateBodyMetrics({ sex: 'female', heightCm: 160, weightKg: 55, waistCm: 70, neckCm: 32, hipCm: 95 }).whtr, 0.44);
+  assert.equal(calculateBodyMetrics({ sex: 'male', heightCm: 170, weightKg: 95, waistCm: 105, neckCm: 40 }).whtrStatus, 'Risiko tinggi (≥ 0.60)');
+  assert.equal(calculateBodyMetrics({ sex: 'male', heightCm: 170, weightKg: 80, waistCm: 90, neckCm: 38 }).whtrStatus, 'Perlu perhatian (0.50–0.59)');
+  assert.equal(calculateBodyMetrics({ sex: 'male', heightCm: 175, weightKg: 60, waistCm: 65, neckCm: 38 }).whtrStatus, 'Sangat ramping (< 0.40)');
+  assert.equal(calculateSleepSchedule('invalid'), null);
 });

@@ -13,8 +13,8 @@ jobs:
   build-and-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -33,6 +33,8 @@ jobs:
         run: npx --yes html-validate@9 dist/index.html dist/tools/index.html dist/tools/*/index.html dist/exercises/index.html dist/exercises/*/index.html dist/guide/index.html dist/about/index.html dist/404.html
       - name: Dependency audit (high/critical)
         run: npm audit --omit=dev --audit-level=high
+      - name: Generate CycloneDX SBOM
+        run: npm sbom --sbom-format cyclonedx --omit=dev > sbom.cdx.json && test -s sbom.cdx.json
       - name: Run Lighthouse CI (Mobile)
         run: npx --yes @lhci/cli@0.15.x autorun
       - name: Run Lighthouse CI (Desktop)
