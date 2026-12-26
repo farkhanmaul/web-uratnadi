@@ -41,7 +41,7 @@ jobs:
         run: npx --yes @lhci/cli@0.15.x autorun --collect.settings.preset=desktop
 
       - name: Deploy production to Cloudflare Pages (main only)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_CF_ACTIONS_DEPLOY == 'true'
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
