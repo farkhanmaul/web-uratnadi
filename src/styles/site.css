@@ -72,7 +72,7 @@ html[data-theme='dark'] {
 
 * { box-sizing: border-box; }
 svg { display: block; }
-html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--line-hover) transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: 68px; scrollbar-width: thin; scrollbar-color: var(--line-hover) transparent; }
 body {
   margin: 0;
   background-color: var(--bg);
@@ -534,4 +534,10 @@ footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .top-nav, .skip, .theme-btn, .controls-bar, .row-gap-sm, .chip-group, .breadcrumb { display: none !important; }
+  main { max-width: 100%; padding: 0; }
+  .card { break-inside: avoid; box-shadow: none; border-color: #ccc; }
 }
