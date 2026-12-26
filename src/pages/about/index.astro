@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const references = [
+  {
+    topic: 'BMR & TDEE',
+    citation: 'Mifflin MD, St Jeor ST, et al. (1990). A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition.',
+  },
+  {
+    topic: 'Kebutuhan Protein Harian',
+    citation: 'Jäger R, Kerksick CM, et al. (2017). International Society of Sports Nutrition Position Stand: protein and exercise. JISSN (1,6–2,2 g/kg/hari untuk massa otot).',
+  },
+  {
+    topic: 'Estimasi 1-Rep Max (1RM)',
+    citation: 'Epley B (1985) Poundage Chart & Brzycki M (1993) Strength Testing: Predicting a One-Rep Max from Reps-to-Fatigue. JOPERD.',
+  },
+  {
+    topic: 'Prediksi Pace & Zona Detak Jantung',
+    citation: 'Riegel PS (1981) Athletic Records and Human Endurance; Tanaka H et al. (2001) Age-predicted maximal heart rate revisited (JACC); Karvonen MJ (1957).',
+  },
+  {
+    topic: 'Komposisi Tubuh (US Navy & WHtR)',
+    citation: 'Hodgdon JA & Beckett MB (1984) Naval Health Research Center body fat equations; Ashwell M et al. (2012) Waist-to-height ratio (< 0,50) meta-analysis.',
+  },
+  {
+    topic: 'Pernapasan & Regulasi Stres',
+    citation: 'Balban MY, Neri E, et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine (Stanford).',
+  },
+  {
+    topic: 'Tidur & Batas Kafein',
+    citation: 'Drake C, Roehrs T, et al. (2013). Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. Journal of Clinical Sleep Medicine.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: 'Tentang UratNadi — Metodologi, Disclaimer Medis & Privasi',
+      url: 'https://uratnadi.id/about/',
+      inLanguage: 'id',
+      dateModified: '2026-12-27',
+    },
+    {
+      '@type': 'Organization',
+      name: 'UratNadi',
+      url: 'https://uratnadi.id/',
+      founder: {
+        '@type': 'Person',
+        name: 'Farkhan Maul',
+        url: 'https://farkhanmaul.id/',
+        sameAs: [
+          'https://github.com/farkhanmaul',
+          'https://www.linkedin.com/in/farkhanmaul/',
+        ],
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://uratnadi.id/' },
+        { '@type': 'ListItem', position: 2, name: 'Tentang & Privasi', item: 'https://uratnadi.id/about/' },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Tentang UratNadi — Metodologi, Disclaimer & Privasi"
+  description="Metodologi ilmiah 6 kalkulator kesehatan UratNadi, daftar referensi literatur, disclaimer medis, serta kebijakan privasi tanpa cookie sesuai UU PDP."
+  path="/about/"
+  activeNav="about"
+  schema={schema}
+>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <span>Tentang, Disclaimer &amp; Privasi</span>
+  </nav>
+
+  <header class="page-head">
+    <div>
+      <h1>Tentang UratNadi</h1>
+      <p class="page-sub">
+        Proyek independen untuk menyediakan alat bantu dan panduan kesehatan menyeluruh — <strong>Tubuh, Makanan, Pikiran, dan Kebiasaan</strong> — yang cepat, bebas iklan, bebas mitos, dan menghormati privasi pengguna.
+      </p>
+    </div>
+    <span class="meta-pill">Diperbarui 27 Des 2026</span>
+  </header>
+
+  <section id="pengelola" aria-labelledby="author-heading">
+    <div class="section-head">
+      <h2 id="author-heading">01 / Pengelola &amp; Pendekatan</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Dibangun &amp; Dikelola Secara Independen</h3>
+        <p class="desc mt-xs">
+          UratNadi dibangun dan dikelola oleh <strong>Farkhan Maul</strong> (<a class="link-accent" href="https://farkhanmaul.id/" target="_blank" rel="noopener noreferrer">farkhanmaul.id ↗</a>), seorang software engineer yang mendokumentasikan praktik latihan, komposisi tubuh, dan kebiasaan sehat secara terbuka di <a class="link-accent" href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer">log.uratnadi.id ↗</a>.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Transparansi Kode &amp; Rumus</h3>
+        <p class="desc mt-xs">
+          Seluruh kode sumber dan rumus kalkulator bersifat terbuka di <a class="link-accent" href="https://github.com/farkhanmaul/web-uratnadi" target="_blank" rel="noopener noreferrer">GitHub ↗</a> sehingga siapa pun dapat memeriksa formula, mengusulkan perbaikan, atau melaporkan kesalahan perhitungan.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="metodologi" aria-labelledby="ref-heading">
+    <div class="section-head">
+      <h2 id="ref-heading">02 / Metodologi &amp; Referensi Ilmiah</h2>
+      <span class="mono-meta">{references.length} referensi utama</span>
+    </div>
+    <div class="card">
+      <ul class="clean-list">
+        {references.map((r) => (
+          <li>
+            <strong>{r.topic}:</strong> {r.citation}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="disclaimer" aria-labelledby="disclaimer-heading">
+    <div class="section-head">
+      <h2 id="disclaimer-heading">03 / Disclaimer Medis</h2>
+    </div>
+    <article class="card">
+      <p class="desc">
+        Seluruh artikel, panduan gerakan, dan hasil kalkulator di <strong>uratnadi.id</strong> serta <strong>log.uratnadi.id</strong> disediakan semata-mata untuk <strong>tujuan informasi dan edukasi kebugaran umum</strong>. Konten ini <strong>bukan merupakan nasihat medis, diagnosis, maupun pengganti konsultasi</strong> dengan dokter, fisioterapis, atau ahli gizi berlisensi.
+      </p>
+      <p class="desc mt-sm">
+        Jika kamu memiliki riwayat cedera, penyakit jantung, gangguan metabolik, kehamilan, atau kondisi medis tertentu, konsultasikan rencana latihan maupun pola makan dengan tenaga medis profesional sebelum menerapkannya.
+      </p>
+    </article>
+  </section>
+
+  <section id="privasi" aria-labelledby="privacy-heading">
+    <div class="section-head">
+      <h2 id="privacy-heading">04 / Kebijakan Privasi (UU PDP No. 27/2022)</h2>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <h3>Zero Data Pribadi di Server</h3>
+        <p class="desc mt-xs">
+          Seluruh kalkulator di UratNadi berjalan <strong>100% di sisi perangkat (client-side)</strong>. Angka berat badan, tinggi, usia, lingkar pinggang, maupun hasil perhitunganmu <strong>tidak pernah dikirim, disimpan, atau dijual</strong> ke server mana pun.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Tanpa Cookie Pelacakan</h3>
+        <p class="desc mt-xs">
+          UratNadi tidak menggunakan cookie iklan atau pixel pelacakan pihak ketiga. Penyimpanan browser (<code>localStorage</code>) hanya digunakan untuk menyimpan pilihan tema terang/gelap (<code>un-theme</code>). Pengukuran kunjungan agregat memakai <strong>Cloudflare Web Analytics</strong> yang bersifat tanpa cookie (<em>privacy-first</em>).
+        </p>
+      </article>
+    </div>
+    <p class="note-text mt-sm">
+      Laporan celah keamanan dapat dikirim sesuai standar RFC 9116 melalui <a class="link-accent" href="/.well-known/security.txt">/.well-known/security.txt</a>.
+    </p>
+  </section>
+</BaseLayout>

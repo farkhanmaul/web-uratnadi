@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { calculateTdee } from '../../../lib/calculators.js';
+
+const init = calculateTdee({ sex: 'male', age: 26, weightKg: 72, heightCm: 172, activityFactor: 1.55 });
+const fmtId = new Intl.NumberFormat('id-ID');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -93,37 +97,37 @@ const schema = {
         <div class="result-grid">
           <div class="result-box is-highlight">
             <span class="result-lbl">TDEE (Maintain)</span>
-            <strong class="result-val" id="out-tdee">2.600 kkal</strong>
+            <strong class="result-val" id="out-tdee">{fmtId.format(init.tdee)} kkal</strong>
             <span class="result-sub">Kalori bertahan per hari</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Target Protein</span>
-            <strong class="result-val" id="out-protein">115–158 g</strong>
+            <strong class="result-val" id="out-protein">{init.proteinMin}–{init.proteinMax} g</strong>
             <span class="result-sub">1,6–2,2 g / kg berat badan</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Cutting (Turun Lemak)</span>
-            <strong class="result-val" id="out-cut">2.200 kkal</strong>
+            <strong class="result-val" id="out-cut">{fmtId.format(init.cut)} kkal</strong>
             <span class="result-sub">Defisit moderat −400 kkal</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Lean Bulk (Naik Otot)</span>
-            <strong class="result-val" id="out-bulk">2.850 kkal</strong>
+            <strong class="result-val" id="out-bulk">{fmtId.format(init.leanBulk)} kkal</strong>
             <span class="result-sub">Surplus bersih +250 kkal</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">BMR (Istirahat Total)</span>
-            <strong class="result-val" id="out-bmr">1.675 kkal</strong>
+            <strong class="result-val" id="out-bmr">{fmtId.format(init.bmr)} kkal</strong>
             <span class="result-sub">Energi dasar fungsi tubuh</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Cairan Dasar</span>
-            <strong class="result-val" id="out-water">2,5 L</strong>
+            <strong class="result-val" id="out-water">{init.waterLiters} L</strong>
             <span class="result-sub">Tambah 0,5–1 L saat berkeringat</span>
           </div>
         </div>
         <p class="note-text mt-sm">
-          Gunakan angka ini sebagai titik awal selama 2 minggu, lalu sesuaikan ±150–200 kkal berdasarkan tren rata-rata berat badan mingguan.
+          Gunakan angka ini sebagai titik awal selama 2 minggu, lalu sesuaikan ±150–200 kkal berdasarkan tren rata-rata berat badan mingguan. Untuk individu dengan IMT ≥ 30 atau kadar lemak tinggi, hitung target protein berbasis <strong>berat badan ideal/target</strong> (bukan berat aktual).
         </p>
       </div>
     </div>

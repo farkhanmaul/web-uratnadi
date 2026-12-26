@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { calculateBodyMetrics } from '../../../lib/calculators.js';
+
+const init = calculateBodyMetrics({ sex: 'male', heightCm: 172, weightKg: 75, waistCm: 84, neckCm: 38, hipCm: 0 });
 
 const schema = {
   '@context': 'https://schema.org',
@@ -92,22 +95,22 @@ const schema = {
         <div class="result-grid">
           <div class="result-box is-highlight">
             <span class="result-lbl">WHtR (Pinggang ÷ Tinggi)</span>
-            <strong class="result-val" id="out-whtr">0.49</strong>
-            <span class="result-sub" id="out-whtr-status">Ideal (&lt; 0.50)</span>
+            <strong class="result-val" id="out-whtr">{init.whtr}</strong>
+            <span class="result-sub" id="out-whtr-status">{init.whtrStatus}</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Estimasi Body Fat</span>
-            <strong class="result-val" id="out-bf">17.8%</strong>
+            <strong class="result-val" id="out-bf">{init.bodyFat}%</strong>
             <span class="result-sub">Metode US Navy (±3%)</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">Lean Body Mass</span>
-            <strong class="result-val" id="out-lbm">61.7 kg</strong>
+            <strong class="result-val" id="out-lbm">{init.leanMass} kg</strong>
             <span class="result-sub">Massa bebas lemak</span>
           </div>
           <div class="result-box">
             <span class="result-lbl">FFMI / BMI</span>
-            <strong class="result-val" id="out-ffmi">20.8 / 25.4</strong>
+            <strong class="result-val" id="out-ffmi">{init.ffmi} / {init.bmi}</strong>
             <span class="result-sub">Indeks massa otot / BMI</span>
           </div>
         </div>

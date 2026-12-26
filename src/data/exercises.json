@@ -151,7 +151,29 @@
         "Tekan barbel dalam garis lurus",
         "Kerutkan gluteus di bagian atas untuk stabilitas"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "ohp-1",
+          "title": "Kunci Core & Glutes",
+          "description": "Kencangkan perut dan bokong sebelum mendorong beban ke atas agar tulang belakang tidak melengkung berlebihan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "ohp-2",
+          "title": "Jalur Barbel Vertikal",
+          "description": "Tarik dagu sedikit ke belakang saat barbel melewati wajah, lalu dorong kepala masuk ke depan di puncak gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "ohp-3",
+          "title": "Hindari Hiper-Ekstensi Punggung Bawah",
+          "description": "Jangan membusungkan pinggang ke belakang demi mengangkat beban terlalu berat — turunkan beban dan jaga tulang rusuk tetap terkunci.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Dumbbell Press",
         "Single-arm Press",
@@ -221,6 +243,13 @@
           "description": "Turunkan diri perlahan dan terkontrol - jangan sekadar jatuh.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "pullup-4",
+          "title": "Hindari Kipping / Mengayun Kaki",
+          "description": "Jangan mengayunkan lutut atau pinggul untuk mencuri momentum; kontrol fase naik dan turun agar latissimus bekerja penuh.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -273,7 +302,29 @@
         "Jangan biarkan punggung bawah melengkung",
         "Fokus pada meremas tulang belikat"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "row-1",
+          "title": "Tarik Siku ke Arah Pinggul",
+          "description": "Bayangkan mendorong siku ke belakang menuju pinggul dan meremas tulang belikat di puncak kontraksi.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "row-2",
+          "title": "Engsel Pinggul Stabil",
+          "description": "Pertahankan sudut torso sekitar 45 derajat dengan punggung netral sepanjang set.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "row-3",
+          "title": "Hindari Membungkuk & Sentakan Torso",
+          "description": "Jangan membulatkan punggung bawah atau menghentak bahu ke atas untuk mengangkat beban yang terlalu berat.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "T-Bar Row",
         "Single-arm Dumbbell Row",
@@ -345,6 +396,13 @@
           "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "squat-4",
+          "title": "Hindari Lutut Masuk ke Dalam (Knee Valgus)",
+          "description": "Jangan biarkan lutut kolaps ke arah tengah saat bangkit dari bawah; dorong lutut searah jari kaki dan tekan seluruh telapak kaki.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -396,25 +454,32 @@
       ],
       "formTips": [
         {
-          "id": "squat-1",
+          "id": "airsquat-1",
           "title": "Lutut Sejajar Jari Kaki",
           "description": "Jaga lutut sejajar dengan jari kaki sepanjang gerakan untuk mencegah cedera.",
           "type": "safety",
           "priority": "high"
         },
         {
-          "id": "squat-2",
+          "id": "airsquat-2",
           "title": "Hip Hinge Terlebih Dahulu",
           "description": "Mulai gerakan dengan mendorong pinggul ke belakang, bukan menekuk lutut terlebih dahulu.",
           "type": "cue",
           "priority": "high"
         },
         {
-          "id": "squat-3",
+          "id": "airsquat-3",
           "title": "Dada Tegak, Core Aktif",
           "description": "Jaga dada tegak dan core kencang untuk menjaga alignment tulang belakang yang tepat.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "airsquat-4",
+          "title": "Hindari Tumit Terangkat di Dasar Squat",
+          "description": "Jangan memindahkan seluruh beban ke ujung jari kaki; jaga tumit menempel rata di lantai atau latih mobilitas pergelangan kaki.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -491,6 +556,13 @@
           "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "deadlift-4",
+          "title": "Hindari Menarik dengan Punggung Membulat",
+          "description": "Jangan menghentak barbel dari lantai dengan punggung bawah melengkung; ambil napas bracing, hilangkan slack barbel, lalu dorong lantai dengan kaki.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -543,25 +615,32 @@
       ],
       "formTips": [
         {
-          "id": "deadlift-1",
+          "id": "rdl-1",
           "title": "Jaga Bar Dekat",
           "description": "Bar harus tetap dekat dengan tubuh sepanjang seluruh gerakan.",
           "type": "cue",
           "priority": "high"
         },
         {
-          "id": "deadlift-2",
+          "id": "rdl-2",
           "title": "Tulang Belakang Netral",
           "description": "Pertahankan posisi tulang belakang netral - hindari membungkukkan punggung.",
           "type": "safety",
           "priority": "high"
         },
         {
-          "id": "deadlift-3",
+          "id": "rdl-3",
           "title": "Dorong Melalui Tumit",
           "description": "Dorong melalui tumit dan aktifkan glutes untuk mengangkat beban.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "rdl-4",
+          "title": "Hindari Menurunkan Barbel Terlalu Rendah dengan Punggung Membulat",
+          "description": "Hentikan fase turun segera setelah pinggul tidak lagi mundur; memaksa turun melewati mobilitas hamstring hanya membebani punggung bawah.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -632,6 +711,13 @@
           "description": "Mulai dengan hold 15-30 detik dan tingkatkan waktu secara bertahap.",
           "type": "progression",
           "priority": "low"
+        },
+        {
+          "id": "plank-4",
+          "title": "Hindari Pinggul Melorot atau Terlalu Tinggi",
+          "description": "Jika punggung bawah mulai melengkung ke bawah saat lelah, akhiri set lebih awal dan prioritaskan kualitas postur.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -701,6 +787,13 @@
           "description": "Temukan ritme yang berkelanjutan daripada terburu-buru melakukan gerakan.",
           "type": "cue",
           "priority": "medium"
+        },
+        {
+          "id": "burpee-4",
+          "title": "Hindari Pinggul Membanting ke Lantai saat Plank",
+          "description": "Kencangkan core saat melompat ke posisi plank agar punggung bawah tidak terhentak turun.",
+          "type": "common-mistake",
+          "priority": "high"
         }
       ],
       "variations": [
@@ -755,7 +848,29 @@
         "Jaga inti tetap kencang sepanjang gerakan",
         "Latih front squat dan overhead press secara terpisah terlebih dahulu"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "thruster-1",
+          "title": "Siku Tinggi di Posisi Front Rack",
+          "description": "Pertahankan siku mengarah ke depan saat squat agar beban tidak menarik tubuh condong ke depan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "thruster-2",
+          "title": "Salurkan Dorongan Kaki ke Press",
+          "description": "Mulai mendorong beban ke atas tepat saat pinggul menuntaskan ekstensi eksplosif agar bahu tidak cepat lelah.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "thruster-3",
+          "title": "Hindari Menekan Beban Sebelum Berdiri Penuh",
+          "description": "Mendorong lengan terlalu awal memutus transfer tenaga dari kaki dan membebani bahu serta punggung bawah.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Dumbbell Thruster",
         "Single-arm Thruster",
@@ -804,7 +919,29 @@
         "Tangkap bola dengan tangan yang lembut",
         "Jaga ritme yang konsisten"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "wallball-1",
+          "title": "Jaga Bola di Depan Dada & Siku ke Bawah",
+          "description": "Pegang bola medis di bawah dagu dengan siku dekat tubuh agar bahu tidak cepat tegang.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "wallball-2",
+          "title": "Serap Bola Langsung ke Squat Berikutnya",
+          "description": "Tangkap bola dengan tangan lembut lalu langsung turun ke squat dalam satu aliran ritme yang hemat energi.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "wallball-3",
+          "title": "Hindari Berdiri Terlalu Jauh dari Dinding",
+          "description": "Jarak terlalu jauh memaksa tubuh condong ke depan saat menangkap bola; jaga jarak sekitar satu panjang lengan dari dinding.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Single-arm Wall Ball",
         "Wall Ball Sit-up",
@@ -855,7 +992,29 @@
         "Jaga inti tetap terlibat",
         "Jangan biarkan sled berhenti bergerak"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "sled-1",
+          "title": "Sudut Tubuh 45 Derajat & Langkah Mantap",
+          "description": "Condongkan tubuh ke depan dengan lengan terkunci lurus atau ditekuk rapat, lalu dorong lantai menggunakan dorongan kaki penuh.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "sled-2",
+          "title": "Punggung Netral & Pandangan ke Bawah",
+          "description": "Jaga garis lurus dari kepala hingga pinggul agar tenaga kaki tersalurkan optimal ke sled.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "sled-3",
+          "title": "Hindari Mengayunkan Pinggul & Punggung Melengkung",
+          "description": "Jangan membiarkan pinggul turun atau mendorong hanya dengan lengan; seluruh tenaga utama harus berasal dari kaki dan glutes.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "High Handle Push",
         "Low Handle Push",
@@ -906,7 +1065,29 @@
         "Fokus pada postur daripada kecepatan",
         "Gunakan kapur untuk cengkeraman yang lebih baik jika diperlukan"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "carry-1",
+          "title": "Bahu Ditarik ke Bawah & Belakang",
+          "description": "Aktifkan latissimus dan trapezius dengan menarik bahu menjauh dari telinga, berdiri tinggi seolah kepala ditarik ke langit-langit.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "carry-2",
+          "title": "Langkah Pendek & Stabil",
+          "description": "Berjalan dengan langkah cepat tapi terkendali tanpa mengayunkan beban ke samping.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "carry-3",
+          "title": "Hindari Bahu Merosot ke Depan & Torso Miring",
+          "description": "Jangan biarkan beban menarik bahu membungkuk atau membuat tubuh miring saat kelelahan; akhiri set sebelum genggaman lepas.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Single-arm Carry",
         "Front-loaded Carry",
@@ -956,7 +1137,29 @@
         "Jaga pinggul tidak bergoyang ke samping",
         "Bernapas secara teratur"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "bear-1",
+          "title": "Lutut Melayang 2–5 cm di Atas Lantai",
+          "description": "Pertahankan punggung rata seperti meja dengan lutut selalu dekat lantai sepanjang gerakan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "bear-2",
+          "title": "Gerak Kontralateral Terkoordinasi",
+          "description": "Majukan tangan kanan bersamaan dengan kaki kiri dalam langkah kecil yang stabil.",
+          "type": "cue",
+          "priority": "medium"
+        },
+        {
+          "id": "bear-3",
+          "title": "Hindari Pinggul Terangkat Tinggi atau Bergoyang",
+          "description": "Jangan menaikkan bokong terlalu tinggi atau memutar pinggul ke kiri-kanan karena mengurangi aktivasi core.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Lateral Bear Crawl",
         "Reverse Bear Crawl",
@@ -1006,7 +1209,29 @@
         "Mulai dengan barbel kosong saja",
         "Latih setiap komponen secara terpisah"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "cj-1",
+          "title": "Triple Extension Penuh Sebelum Masuk ke Bawah Barbel",
+          "description": "Ekstensikan pergelangan kaki, lutut, dan pinggul penuh secara eksplosif sebelum memutar siku cepat ke posisi front rack.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "cj-2",
+          "title": "Dip Vertikal Singkat untuk Jerk",
+          "description": "Saat fase jerk, tekuk lutut lurus ke bawah sekitar 10–15 cm dengan torso tegak sebelum mendorong eksplosif ke atas kepala.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "cj-3",
+          "title": "Hindari Menarik Barbel dengan Lengan Terlalu Awal",
+          "description": "Menekuk siku sebelum pinggul ekstensi menghilangkan tenaga ledak dan membebani pergelangan serta bahu; latih dulu dengan barbel ringan.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Power Clean",
         "Hang Clean",
@@ -1058,7 +1283,29 @@
         "Kerjakan mobilitas terlebih dahulu",
         "Kuasai overhead squat sebelum mencoba"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "snatch-1",
+          "title": "Genggaman Lebar & Jalur Barbel Dekat Tubuh",
+          "description": "Jaga barbel menempel dekat tulang kering hingga pangkal paha sebelum ekstensi eksplosif agar tidak terlempar ke depan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "snatch-2",
+          "title": "Kunci Bahu Aktif di Overhead Squat",
+          "description": "Dorong barbel kuat ke atas dengan ketiak mengarah ke depan saat menangkap beban di posisi squat.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "snatch-3",
+          "title": "Hindari Menambah Beban Sebelum Mobilitas Overhead Matang",
+          "description": "Kurangnya mobilitas bahu dan toraks saat snatch berat berisiko cedera bahu dan punggung; kuasai dulu dengan PVC pipe atau barbel kosong.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Power Snatch",
         "Hang Snatch",
@@ -1110,7 +1357,29 @@
         "Latih transisi secara terpisah",
         "Gunakan false grip pada ring"
       ],
-      "formTips": [],
+      "formTips": [
+        {
+          "id": "mu-1",
+          "title": "Tarik Bar ke Dada Bawah / Perut Atas",
+          "description": "Fokus melakukan high explosive pull hingga bar mencapai dada bawah, bukan sekadar melewati dagu.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "mu-2",
+          "title": "Transisi Cepat Dada di Atas Palang",
+          "description": "Putar pergelangan tangan dan condongkan dada cepat melewati palang begitu mencapai puncak tarikan.",
+          "type": "cue",
+          "priority": "high"
+        },
+        {
+          "id": "mu-3",
+          "title": "Hindari Chicken-Winging (Satu Siku Naik Duluan)",
+          "description": "Memaksa transisi dengan satu siku naik lebih dulu memberi tekanan ekstrem pada sendi bahu; bangun dulu kekuatan strict chest-to-bar pull-up dan straight bar dip.",
+          "type": "common-mistake",
+          "priority": "high"
+        }
+      ],
       "variations": [
         "Ring Muscle-up",
         "Bar Muscle-up",
@@ -1152,7 +1421,7 @@
         "Turunkan kepala menuju lantai",
         "Tekan kembali ke posisi awal",
         "Jaga garis tubuh tetap lurus",
-        "Kontrol gerakan"
+        "Jaga kontrol penuh saat naik dan turun tanpa membanting kepala ke matras"
       ],
       "tips": [
         "Kuasai handstand dengan support dinding terlebih dahulu",

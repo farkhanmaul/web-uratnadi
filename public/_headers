@@ -22,6 +22,7 @@ https://*.uratnadi-web.pages.dev/*
 
 /og-image.png
   Cache-Control: public, max-age=604800
+  ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
 
 /apple-touch-icon.png

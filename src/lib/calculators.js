@@ -8,7 +8,7 @@ export function calculateTdee({ sex, age, weightKg, heightCm, activityFactor }) 
   return {
     bmr,
     tdee,
-    cut: Math.max(1200, tdee - 400),
+    cut: Math.min(tdee, Math.max(1200, tdee - 400)),
     maintain: tdee,
     leanBulk: tdee + 250,
     proteinMin: Math.round(weightKg * 1.6),
@@ -24,7 +24,7 @@ export function calculateOneRm(weightKg, reps) {
     return { epley: rm, brzycki: rm, estimated: rm, table: buildLoadTable(rm) };
   }
   const epley = weightKg * (1 + reps / 30);
-  const brzycki = reps < 37 ? weightKg * (36 / (37 - reps)) : epley;
+  const brzycki = reps <= 15 ? weightKg * (36 / (37 - reps)) : epley;
   const estimated = Math.round(((epley + brzycki) / 2) * 10) / 10;
   return {
     epley: Math.round(epley * 10) / 10,

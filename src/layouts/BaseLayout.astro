@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  activeNav?: 'home' | 'tools' | 'exercises' | 'guide';
+  activeNav?: 'home' | 'tools' | 'exercises' | 'guide' | 'about';
   noindex?: boolean;
   schema?: Record<string, unknown>;
 }
@@ -110,10 +110,13 @@ const themeScript = `!function(){var d=document.documentElement,k="un-theme",s;t
           <a href="/tools/">Tools &amp; Kalkulator</a>
           <a href="/exercises/">Exercise Library</a>
           <a href="/guide/">Panduan 4 Pilar</a>
+          <a href="/about/">Tentang &amp; Referensi</a>
+          <a href="/about/#disclaimer">Disclaimer Medis</a>
+          <a href="/about/#privasi">Privasi</a>
           <a href="https://log.uratnadi.id/" target="_blank" rel="noopener noreferrer">UratNadi Log ↗</a>
           <a href="https://farkhanmaul.id/" target="_blank" rel="noopener noreferrer">farkhanmaul.id ↗</a>
         </div>
-        <span class="colophon">UratNadi · Kesehatan Tubuh, Makanan, Pikiran &amp; Kebiasaan · Gratis, Tanpa Iklan, Tanpa Login · Astro 7</span>
+        <span class="colophon">UratNadi · Edukasi Kebugaran Umum (Bukan Pengganti Konsultasi Medis) · Tanpa Iklan &amp; Tanpa Cookie · Astro 7</span>
       </footer>
     </main>
   </body>

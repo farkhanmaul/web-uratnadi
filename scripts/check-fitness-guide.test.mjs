@@ -25,6 +25,8 @@ test('exercises.json has 25 clean, non-boilerplate exercises with English names 
     assert.ok(!/^Strength exercise targeting/i.test(ex.description), `boilerplate desc in ${ex.id}`);
     assert.ok(Array.isArray(ex.instructions) && ex.instructions.length >= 3, ex.id);
     assert.ok(Array.isArray(ex.muscleRegions) && ex.muscleRegions.length >= 1, ex.id);
+    assert.ok(Array.isArray(ex.formTips) && ex.formTips.length >= 2, `missing formTips on ${ex.id}`);
+    assert.ok(ex.formTips.some((t) => t.type === 'common-mistake'), `missing common-mistake on ${ex.id}`);
   }
 });
 
@@ -70,4 +72,10 @@ test('all 6 interactive health calculators return accurate values', () => {
   assert.equal(sleep.cycles.length, 3);
   assert.equal(sleep.cycles[1].bedtime, '21:45');
   assert.equal(sleep.caffeineCutoff, '12:45');
+
+  // Edge cases: TDEE cut never exceeds maintain, 1RM Brzycki stays bounded at high reps
+  const smallTdee = calculateTdee({ sex: 'female', age: 25, weightKg: 35, heightCm: 140, activityFactor: 1.2 });
+  assert.ok(smallTdee.cut <= smallTdee.tdee, `cut (${smallTdee.cut}) must not exceed tdee (${smallTdee.tdee})`);
+  const highRepRm = calculateOneRm(60, 36);
+  assert.ok(highRepRm.estimated < 200, `1RM at 36 reps exploded: ${highRepRm.estimated}`);
 });
